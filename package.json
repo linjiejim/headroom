@@ -1,14 +1,15 @@
 {
-  "name": "ohmwork",
+  "name": "shardwork",
   "version": "0.1.0",
-  "description": "Ohmwork · 交互式电子电路学堂",
+  "description": "Shardwork · 交互式系统设计课",
   "scripts": {
     "dev": "vite",
-    "dev:worker": "node worker/dev-server.mjs",
+    "dev:worker": "PORT=8797 node worker/dev-server.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "dev:account": "VITE_ACCOUNT_BASE=http://127.0.0.1:8797 vite"
   },
   "private": true,
   "type": "module",

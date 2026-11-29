@@ -1,5 +1,5 @@
 /**
- * Ohmwork's sign-in and progress sync against the real account service (worker/, in-memory SQLite):
+ * Shardwork's sign-in and progress sync against the real account service (worker/, in-memory SQLite):
  * login button and lesson prompt, the round trip to the account center, guest progress merge, sync,
  * refusing return codes this tab did not ask for, sign-out.
  */
@@ -26,7 +26,7 @@ let inFlight = 0
 function installAccountService(opts: { patchDelayMs?: number } = {}) {
   const { db, close } = createSqliteD1(":memory:")
   closers.push(close)
-  const env: Env = { DB: db, APPS: { ohmwork: { name: "Ohmwork", origins: [window.location.origin] } } }
+  const env: Env = { DB: db, APPS: { shardwork: { name: "Shardwork", origins: [window.location.origin] } } }
 
   // paths listed here fail like a dropped connection; PATCH can be slowed down so requests would overlap
   const offline = new Set<string>()
@@ -81,7 +81,7 @@ function installAccountService(opts: { patchDelayMs?: number } = {}) {
     const verifier = randomToken(32)
     const redirectUri = `${window.location.origin}/`
     const authorize = `${ACCOUNT}/authorize?${new URLSearchParams({
-      app: "ohmwork",
+      app: "shardwork",
       redirect_uri: redirectUri,
       state: randomToken(16),
       code_challenge: await pkceChallenge(verifier),
@@ -93,7 +93,7 @@ function installAccountService(opts: { patchDelayMs?: number } = {}) {
       new Request(`${ACCOUNT}/v1/token`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Origin: window.location.origin },
-        body: JSON.stringify({ app: "ohmwork", code, code_verifier: verifier, redirect_uri: redirectUri }),
+        body: JSON.stringify({ app: "shardwork", code, code_verifier: verifier, redirect_uri: redirectUri }),
       }),
       env,
     )
@@ -104,7 +104,7 @@ function installAccountService(opts: { patchDelayMs?: number } = {}) {
     const r = await db
       .prepare(
         `SELECT p.item_key FROM progress p JOIN users u ON u.id = p.user_id
-         WHERE u.username_lower = ? AND p.app = 'ohmwork' ORDER BY p.item_key`,
+         WHERE u.username_lower = ? AND p.app = 'shardwork' ORDER BY p.item_key`,
       )
       .bind(username)
       .all<{ item_key: string }>()
@@ -114,7 +114,7 @@ function installAccountService(opts: { patchDelayMs?: number } = {}) {
   return { db, env, offline, patches, navigations, accountCenter, issueToken, serverDone }
 }
 
-function renderApp(initialUrl = "/learn/basics/ohms-law") {
+function renderApp(initialUrl = "/learn/queueing/utilization") {
   return render(
     <TooltipProvider>
       <MemoryRouter initialEntries={[initialUrl]}>
@@ -131,7 +131,7 @@ function renderApp(initialUrl = "/learn/basics/ohms-law") {
 }
 
 /** The browser coming back to a URL (same localStorage and sessionStorage, fresh app state). */
-function loadPage(url: URL | string, route = "/learn/basics/ohms-law") {
+function loadPage(url: URL | string, route = "/learn/queueing/utilization") {
   const u = new URL(url, window.location.origin)
   window.history.replaceState(null, "", `${u.pathname}${u.search}${u.hash}`)
   cleanup()
@@ -139,11 +139,11 @@ function loadPage(url: URL | string, route = "/learn/basics/ohms-law") {
   return renderApp(route)
 }
 
-const localDone = () => Object.keys(JSON.parse(localStorage.getItem("ohmwork:done") ?? "{}")).sort()
+const localDone = () => Object.keys(JSON.parse(localStorage.getItem("shardwork:done") ?? "{}")).sort()
 
 function signInBrowserAs(acc: { token: string; user: unknown }) {
-  localStorage.setItem("ohmwork:token", acc.token)
-  localStorage.setItem("ohmwork:user", JSON.stringify(acc.user))
+  localStorage.setItem("shardwork:token", acc.token)
+  localStorage.setItem("shardwork:user", JSON.stringify(acc.user))
 }
 
 beforeEach(() => {
@@ -171,7 +171,7 @@ afterEach(async () => {
 
 describe("optional sign-in & cloud sync", () => {
   it("stays completely hidden when the account service is unconfigured", async () => {
-    renderApp("/learn/basics/ohms-law")
+    renderApp("/learn/queueing/utilization")
     expect(screen.queryByRole("button", { name: "登录同步进度" })).toBeNull()
     expect(screen.queryByText("后可以保存学习进度")).toBeNull()
     fireEvent.click(screen.getByRole("button", { name: "完成本课" }))
@@ -180,7 +180,7 @@ describe("optional sign-in & cloud sync", () => {
 
   it("ends each lesson with one quiet line for guests, and nothing pops up on completion", async () => {
     const svc = installAccountService()
-    renderApp("/learn/basics/ohms-law")
+    renderApp("/learn/queueing/utilization")
 
     // there from the start, the same before and after 完成本课; no dialog, nothing to dismiss
     const line = (await screen.findByText("后可以保存学习进度")).closest("p")!
@@ -197,22 +197,22 @@ describe("optional sign-in & cloud sync", () => {
 
     // signed in, the line is gone
     signInBrowserAs(await svc.issueToken("reader"))
-    loadPage("/learn/basics/ohms-law")
+    loadPage("/learn/queueing/utilization")
     await waitFor(() => expect(screen.getByRole("button", { name: "reader" })).toBeTruthy())
     expect(screen.queryByText("后可以保存学习进度")).toBeNull()
   })
 
   it("signs in through the account center, merges this device's guest progress, and syncs toggles", async () => {
     const svc = installAccountService()
-    setLessonDone("basics/voltage-current-resistance", true)
-    renderApp("/learn/basics/ohms-law")
+    setLessonDone("request-life/anatomy", true)
+    renderApp("/learn/queueing/utilization")
 
     // the site never shows a password field: it hands over to the account center
     fireEvent.click(await screen.findByRole("button", { name: "登录同步进度" }))
     await waitFor(() => expect(svc.navigations).toHaveLength(1))
     const authorize = new URL(svc.navigations[0])
     expect(`${authorize.origin}${authorize.pathname}`).toBe(`${ACCOUNT}/authorize`)
-    expect(authorize.searchParams.get("app")).toBe("ohmwork")
+    expect(authorize.searchParams.get("app")).toBe("shardwork")
     expect(authorize.searchParams.get("redirect_uri")).toBe(`${window.location.origin}/`)
     expect(authorize.searchParams.get("code_challenge_method")).toBe("S256")
     expect(document.querySelector('input[type="password"]')).toBeNull()
@@ -227,12 +227,12 @@ describe("optional sign-in & cloud sync", () => {
 
     await waitFor(() => expect(screen.getByRole("button", { name: "alice_ee" })).toBeTruthy())
     expect(window.location.hash).toBe("")
-    await waitFor(async () => expect(await svc.serverDone("alice_ee")).toEqual(["basics/voltage-current-resistance"]))
+    await waitFor(async () => expect(await svc.serverDone("alice_ee")).toEqual(["request-life/anatomy"]))
 
     fireEvent.click(screen.getByRole("button", { name: "完成本课" }))
-    await waitFor(async () => expect(await svc.serverDone("alice_ee")).toContain("basics/ohms-law"))
+    await waitFor(async () => expect(await svc.serverDone("alice_ee")).toContain("queueing/utilization"))
     fireEvent.click(screen.getByRole("button", { name: "标记为未学" }))
-    await waitFor(async () => expect(await svc.serverDone("alice_ee")).not.toContain("basics/ohms-law"))
+    await waitFor(async () => expect(await svc.serverDone("alice_ee")).not.toContain("queueing/utilization"))
   })
 
   it("drops a return code this tab did not ask for, so nobody can sign this browser into their account", async () => {
@@ -254,14 +254,14 @@ describe("optional sign-in & cloud sync", () => {
     await waitFor(() => expect(screen.getAllByText("这个登录链接已失效，请重新登录").length).toBeGreaterThan(0))
     // refused in the browser, before the server's PKCE check would also refuse it
     expect(exchanges()).toBe(0)
-    expect(localStorage.getItem("ohmwork:token")).toBeNull()
+    expect(localStorage.getItem("shardwork:token")).toBeNull()
   })
 
   it("keeps guest progress when the first merge fails, and uploads it on the next load", async () => {
     const svc = installAccountService()
-    setLessonDone("basics/voltage-current-resistance", true)
-    setLessonDone("basics/power-energy", true)
-    renderApp("/learn/basics/ohms-law")
+    setLessonDone("request-life/anatomy", true)
+    setLessonDone("request-life/latency-numbers", true)
+    renderApp("/learn/queueing/utilization")
 
     fireEvent.click(await screen.findByRole("button", { name: "登录同步进度" }))
     await waitFor(() => expect(svc.navigations).toHaveLength(1))
@@ -278,40 +278,40 @@ describe("optional sign-in & cloud sync", () => {
     await waitFor(() => expect(screen.getByRole("button", { name: /flaky_net/ })).toBeTruthy())
     await screen.findByText("已登录，本地进度稍后自动上传")
     expect(await svc.serverDone("flaky_net")).toEqual([])
-    expect(localDone()).toEqual(["basics/power-energy", "basics/voltage-current-resistance"])
+    expect(localDone()).toEqual(["request-life/anatomy", "request-life/latency-numbers"])
 
     // next visit, connection back: the queued lessons go up instead of being overwritten by the empty server copy
     svc.offline.clear()
-    loadPage("/learn/basics/ohms-law")
+    loadPage("/learn/queueing/utilization")
     await waitFor(async () =>
-      expect(await svc.serverDone("flaky_net")).toEqual(["basics/power-energy", "basics/voltage-current-resistance"]),
+      expect(await svc.serverDone("flaky_net")).toEqual(["request-life/anatomy", "request-life/latency-numbers"]),
     )
-    expect(localDone()).toEqual(["basics/power-energy", "basics/voltage-current-resistance"])
-    expect(localStorage.getItem("ohmwork:progress-pending")).toBeNull()
+    expect(localDone()).toEqual(["request-life/anatomy", "request-life/latency-numbers"])
+    expect(localStorage.getItem("shardwork:progress-pending")).toBeNull()
   })
 
   it("sends one progress update at a time and ends with the server matching the last click", async () => {
     const svc = installAccountService({ patchDelayMs: 40 })
     signInBrowserAs(await svc.issueToken("fast_clicker"))
-    renderApp("/learn/basics/ohms-law")
+    renderApp("/learn/queueing/utilization")
     await waitFor(() => expect(screen.getByRole("button", { name: "fast_clicker" })).toBeTruthy())
 
     // done, undone, done, undone, done: each click lands while the previous update is still on the wire
     for (let i = 0; i < 5; i++) {
-      act(() => setLessonDone("basics/ohms-law", i % 2 === 0))
+      act(() => setLessonDone("queueing/utilization", i % 2 === 0))
       await new Promise((r) => setTimeout(r, 15))
     }
-    await waitFor(() => expect(localStorage.getItem("ohmwork:progress-pending")).toBeNull(), { timeout: 2000 })
+    await waitFor(() => expect(localStorage.getItem("shardwork:progress-pending")).toBeNull(), { timeout: 2000 })
     expect(svc.patches.maxInFlight).toBe(1)
-    expect(await svc.serverDone("fast_clicker")).toEqual(["basics/ohms-law"])
-    expect(localDone()).toEqual(["basics/ohms-law"])
+    expect(await svc.serverDone("fast_clicker")).toEqual(["queueing/utilization"])
+    expect(localDone()).toEqual(["queueing/utilization"])
   })
 
   it("signs out here and passes through the account center to sign out there too", async () => {
     const svc = installAccountService()
     const acc = await svc.issueToken("leaving")
     signInBrowserAs(acc)
-    renderApp("/learn/basics/ohms-law")
+    renderApp("/learn/queueing/utilization")
 
     fireEvent.click(await screen.findByRole("button", { name: "leaving" }))
     const dialog = await screen.findByRole("dialog")
@@ -321,9 +321,9 @@ describe("optional sign-in & cloud sync", () => {
     await waitFor(() => expect(svc.navigations).toHaveLength(1))
     const out = new URL(svc.navigations[0])
     expect(`${out.origin}${out.pathname}`).toBe(`${ACCOUNT}/logout`)
-    expect(out.searchParams.get("app")).toBe("ohmwork")
+    expect(out.searchParams.get("app")).toBe("shardwork")
     expect(out.searchParams.get("return_to")).toBe(window.location.href)
-    expect(localStorage.getItem("ohmwork:token")).toBeNull()
+    expect(localStorage.getItem("shardwork:token")).toBeNull()
     // the site token is revoked on the server
     const me = await handleRequest(new Request(`${ACCOUNT}/v1/me`, { headers: { Authorization: `Bearer ${acc.token}` } }), svc.env)
     expect(me.status).toBe(401)

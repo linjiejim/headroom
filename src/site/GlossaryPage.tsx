@@ -24,7 +24,7 @@ export function GlossaryPage() {
       <PageHeader title="术语表" info="课程里出现的名词和缩写，每个一两句话。点课程名可以跳到讲它的那一课。" />
       <div className="relative mb-4">
         <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-faint-foreground" />
-        <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="例如：阻抗、PWM、pull-up" aria-label="搜索术语" className="pl-8" />
+        <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="例如：利用率、p99、SLO" aria-label="搜索术语" className="pl-8" />
       </div>
       {shown.length === 0 ? (
         <StateView kind="no-match" title="没有符合的术语" onClearFilters={() => setQuery("")} />

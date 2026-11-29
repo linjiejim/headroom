@@ -8,9 +8,8 @@ import { HomePage } from "@/site/HomePage"
 import { LessonPage } from "@/site/LessonPage"
 import { Shell } from "@/site/Shell"
 
-// Reference pages load on demand: the tools page pulls in the widget toolkit and KaTeX.
-const ToolsPage = React.lazy(() => import("@/site/ToolsPage").then((m) => ({ default: m.ToolsPage })))
-const SymbolsPage = React.lazy(() => import("@/site/SymbolsPage").then((m) => ({ default: m.SymbolsPage })))
+// Reference pages load on demand: the reference page pulls in its tables and KaTeX.
+const ReferencePage = React.lazy(() => import("@/site/ReferencePage").then((m) => ({ default: m.ReferencePage })))
 const GlossaryPage = React.lazy(() => import("@/site/GlossaryPage").then((m) => ({ default: m.GlossaryPage })))
 // development only: a contact sheet of a lesson film's frames (scripts/films/frames.mjs)
 const FilmSheet = import.meta.env.DEV ? React.lazy(() => import("@/films/FilmSheet")) : () => null
@@ -33,8 +32,7 @@ export function App() {
         <Route index element={<HomePage />} />
         <Route path="learn/:chapterId" element={<ChapterPage />} />
         <Route path="learn/:chapterId/:lessonSlug" element={<LessonPage />} />
-        <Route path="tools/:toolId?" element={later(<ToolsPage />)} />
-        <Route path="symbols" element={later(<SymbolsPage />)} />
+        <Route path="reference" element={later(<ReferencePage />)} />
         <Route path="glossary" element={later(<GlossaryPage />)} />
         <Route path="*" element={<NotFound />} />
       </Route>

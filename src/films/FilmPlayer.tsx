@@ -5,9 +5,10 @@ import { Spinner } from "@/components/ui/spinner"
 import { useDelayedFlag } from "@/hooks/use-delayed-flag"
 import { prefersReducedMotion } from "@/lab/hooks"
 import { cn } from "@/lib/utils"
+import { SITE } from "@/site/site.config"
 import type { FilmDef } from "./kit"
 
-const CAPTIONS_KEY = "ohmwork.film.captions"
+const CAPTIONS_KEY = `${SITE.storageKey}.film.captions`
 
 function clock(s: number) {
   const v = Math.max(0, Math.round(s))

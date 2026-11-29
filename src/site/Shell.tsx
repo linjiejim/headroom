@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Outlet, useLocation, useNavigate } from "react-router-dom"
-import { BookA, Calculator, Circle, CircleCheck, CloudOff, Home, Moon, Search, Shapes, Sun, User } from "lucide-react"
+import { BookA, Circle, CircleCheck, CircleDashed, CloudOff, Hash, Home, Moon, Search, Sun, TableProperties, User } from "lucide-react"
 import { AppShell, NavGroup, NavItem } from "@/components/ui/app-shell"
 import { CommandGroup, CommandItem, CommandPalette, useCommandPalette } from "@/components/ui/command-palette"
 import { Kbd } from "@/components/ui/kbd"
@@ -10,16 +10,18 @@ import { displayName, initAuth, openAccountDialog, startLogin, useAuth } from "@
 import { resolveAppearance, useAppearance } from "@/lib/appearance"
 import { LESSONS, STAGES, chapterPath, lessonPath } from "@/curriculum/curriculum"
 import { useProgress } from "@/curriculum/progress"
+import { isWritten } from "@/curriculum/written"
 import { GLOSSARY } from "@/site/glossary-data"
 import { preloadWhenIdle } from "@/site/lesson-modules"
 import { NOT_FOUND_TITLE, pageMeta } from "@/site/seo"
-import { TOOLS, toolPath } from "@/site/tools"
+import { REFERENCE_SECTIONS, referencePath } from "@/site/reference"
+import { SITE } from "@/site/site.config"
 
 export function BrandMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden className={className}>
       <rect width="24" height="24" rx="6" fill="currentColor" />
-      <path d="M3.5 12H7L8.5 7.5L11.5 16.5L14.5 7.5L16 12H20.5" fill="none" stroke="var(--background)" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={SITE.mark} fill="none" stroke="var(--background)" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
@@ -29,15 +31,14 @@ function Brand() {
   return (
     <button type="button" onClick={() => navigate("/")} className="flex items-center gap-2 rounded-md px-1 text-body font-semibold">
       <BrandMark className="size-5 shrink-0" />
-      Ohmwork
+      {SITE.name}
     </button>
   )
 }
 
 const PAGES = [
   { path: "/", label: "首页", icon: Home, keywords: ["home", "学习路线", "路线图"] },
-  { path: "/tools", label: "工具箱", icon: Calculator, keywords: ["tools", "calculator", "计算器"] },
-  { path: "/symbols", label: "符号速查", icon: Shapes, keywords: ["symbol", "原理图符号"] },
+  { path: "/reference", label: "速查", icon: TableProperties, keywords: ["reference", "cheat sheet", "速查表", "延迟数字", "几个 9", "公式"] },
   { path: "/glossary", label: "术语表", icon: BookA, keywords: ["glossary", "名词", "缩写"] },
 ]
 
@@ -85,13 +86,15 @@ function SideNav({ onSearch }: { onSearch: () => void }) {
                     <ul className="my-0.5 ml-4 flex flex-col gap-px border-l pl-1.5">
                       {chapter.lessons.map((lesson) => {
                         const key = `${chapter.id}/${lesson.slug}`
+                        const written = isWritten(key)
                         return (
                           <NavItem
                             key={key}
-                            icon={progress.isDone(key) ? <CircleCheck className="text-success" /> : <Circle className="text-faint-foreground" />}
+                            icon={progress.isDone(key) ? <CircleCheck className="text-success" /> : written ? <Circle className="text-faint-foreground" /> : <CircleDashed className="text-faint-foreground" />}
                             label={lesson.title}
                             active={activeLesson === lesson.slug}
                             onClick={() => navigate(lessonPath(key))}
+                            trailing={written ? undefined : <span className="text-caption text-faint-foreground">编写中</span>}
                           />
                         )
                       })}
@@ -107,8 +110,8 @@ function SideNav({ onSearch }: { onSearch: () => void }) {
   )
 }
 
-export const REPO_URL = "https://github.com/linjiejim/ohmwork"
-export const AUTHOR = { name: "Jim Lin", url: "https://jimlin.me" }
+export const REPO_URL = SITE.repo
+export const AUTHOR = SITE.author
 
 /** lucide dropped brand icons, so the GitHub mark is drawn here. */
 function GitHubMark({ className }: { className?: string }) {
@@ -206,10 +209,10 @@ function SidebarFooter() {
 function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const navigate = useNavigate()
   return (
-    <CommandPalette open={open} onOpenChange={onOpenChange} placeholder="搜索课程、工具和术语" label="搜索">
+    <CommandPalette open={open} onOpenChange={onOpenChange} placeholder="搜索课程、速查和术语" label="搜索">
       <CommandGroup heading="课程">
         {LESSONS.map(({ key, lesson, chapter }) => (
-          <CommandItem key={key} value={`${lesson.title} ${key}`} icon={<chapter.icon />} hint={chapter.title} keywords={[...(lesson.keywords ?? []), chapter.title, lesson.summary]} onSelect={() => navigate(lessonPath(key))}>
+          <CommandItem key={key} value={`${lesson.title} ${key}`} icon={<chapter.icon />} hint={isWritten(key) ? chapter.title : `${chapter.title} · 编写中`} keywords={[...(lesson.keywords ?? []), chapter.title, lesson.summary]} onSelect={() => navigate(lessonPath(key))}>
             {lesson.title}
           </CommandItem>
         ))}
@@ -221,10 +224,10 @@ function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenChange: (o
           </CommandItem>
         ))}
       </CommandGroup>
-      <CommandGroup heading="工具">
-        {TOOLS.map((t) => (
-          <CommandItem key={t.id} value={`tool ${t.title}`} icon={<t.icon />} keywords={t.keywords} onSelect={() => navigate(toolPath(t.id))}>
-            {t.title}
+      <CommandGroup heading="速查">
+        {REFERENCE_SECTIONS.map((r) => (
+          <CommandItem key={r.id} value={`reference ${r.title}`} icon={<Hash />} hint="速查" keywords={r.keywords} onSelect={() => navigate(referencePath(r.id))}>
+            {r.title}
           </CommandItem>
         ))}
       </CommandGroup>

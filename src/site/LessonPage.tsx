@@ -12,9 +12,9 @@ import { setLessonDone, useProgress } from "@/curriculum/progress"
 import { TocContext, mdxComponents } from "@/mdx/components"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useDelayedFlag } from "@/hooks/use-delayed-flag"
-import { cn } from "@/lib/utils"
 import { lessonFilm } from "@/films"
 import { lessonComponent, preloadWhenIdle } from "./lesson-modules"
+import { TocAside, useToc } from "./toc"
 
 /** What the lesson body looks like while its chunk loads: paragraphs, then a widget card. Appears after 300ms. */
 function LessonSkeleton() {
@@ -51,24 +51,13 @@ class LessonBoundary extends React.Component<{ children: React.ReactNode; resetK
   }
 }
 
-type TocItem = { id: string; text: string }
-
 export function LessonPage() {
   const { chapterId, lessonSlug } = useParams()
   const navigate = useNavigate()
   const progress = useProgress()
   const auth = useAuth()
   const ref = findLesson(chapterId, lessonSlug)
-  const [toc, setToc] = React.useState<TocItem[]>([])
-  const tocApi = React.useMemo(
-    () => ({
-      register: (id: string, text: string) => {
-        setToc((items) => (items.some((i) => i.id === id) ? items : [...items, { id, text }]))
-        return () => setToc((items) => items.filter((i) => i.id !== id))
-      },
-    }),
-    [],
-  )
+  const { toc, api: tocApi } = useToc()
 
   // the lessons either side are the likely next clicks: fetch them while the reader reads
   const at = ref?.index
@@ -142,7 +131,7 @@ export function LessonPage() {
             </React.Suspense>
           </LessonBoundary>
         ) : (
-          <StateView kind="empty" title="这节课还在编写中" description={lesson.summary} />
+          <StateView kind="empty" title="这节课还在编写中" description={`${lesson.summary}写好之后会出现在这里。`} />
         )}
 
         {/*
@@ -167,7 +156,8 @@ export function LessonPage() {
                 后可以保存学习进度
               </p>
             )}
-            {done ? (
+            {/* a lesson still being written has nothing to finish */}
+            {!Content ? null : done ? (
               // max-sm:-mr-3: on a phone a borderless button's text lines up with the edge, not its padding
               <Button variant="ghost" className="ml-auto max-sm:-mr-3 sm:order-1 sm:ml-0 sm:mr-auto" onClick={() => setLessonDone(key, false)}>
                 标记为未学
@@ -203,27 +193,7 @@ export function LessonPage() {
         </footer>
       </Page>
 
-      {toc.length > 1 && (
-        <aside className="sticky top-0 hidden h-dvh w-56 shrink-0 overflow-y-auto px-4 pt-24 xl:block">
-          <div className="mb-2 text-caption font-medium text-faint-foreground">本页内容</div>
-          <ul className="flex flex-col gap-0.5 border-l">
-            {toc.map((item) => (
-              <li key={item.id}>
-                <a
-                  href={`#${item.id}`}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth", block: "start" })
-                  }}
-                  className={cn("-ml-px block border-l border-transparent py-1 pl-3 text-small text-muted-foreground", "transition-colors duration-(--duration-fast) hover:border-input hover:text-foreground")}
-                >
-                  {item.text}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </aside>
-      )}
+      <TocAside toc={toc} />
     </div>
   )
 }

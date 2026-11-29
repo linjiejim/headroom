@@ -7,6 +7,7 @@ import { StateView } from "@/components/ui/state"
 import { findChapter, lessonPath } from "@/curriculum/curriculum"
 import { preloadLesson } from "./lesson-modules"
 import { useProgress } from "@/curriculum/progress"
+import { isWritten } from "@/curriculum/written"
 import { LEVEL_TONE } from "@/site/LessonPage"
 
 /** One chapter: its lessons in order, each with what it teaches. The page to skim when reviewing. */
@@ -54,8 +55,9 @@ export function ChapterPage() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center gap-2">
-                    <span className="text-body font-medium">{lesson.title}</span>
+                    <span className={isWritten(key) ? "text-body font-medium" : "text-body font-medium text-muted-foreground"}>{lesson.title}</span>
                     <Badge tone={LEVEL_TONE[lesson.level]}>{lesson.level}</Badge>
+                    {!isWritten(key) && <Badge>编写中</Badge>}
                   </span>
                   <span className="mt-0.5 block text-small text-muted-foreground">{lesson.summary}</span>
                 </span>

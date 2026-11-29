@@ -1,0 +1,20 @@
+/*
+ * The reference page's sections (src/reference/reference.mdx): their anchors, names and the words ⌘K
+ * matches. Kept apart from the page so the sidebar's palette doesn't pull in the page and KaTeX.
+ * Ids are URLs (/reference#<id>): don't rename one that has shipped.
+ */
+export interface ReferenceSection {
+  id: string
+  title: string
+  keywords: string[]
+}
+
+export const REFERENCE_SECTIONS: ReferenceSection[] = [
+  { id: "latency", title: "延迟数量级", keywords: ["latency numbers", "延迟数字", "纳秒", "微秒", "毫秒", "内存", "SSD", "机房", "跨洲", "RTT"] },
+  { id: "nines", title: "几个 9 与停机时间", keywords: ["availability", "可用性", "nines", "SLA", "SLO", "停机时间", "downtime", "错误预算"] },
+  { id: "estimation", title: "估算常用数", keywords: ["back-of-the-envelope", "估算", "QPS", "一天多少秒", "2 的幂", "KB", "MB", "GB", "TB"] },
+  { id: "single-machine", title: "一台机器大概能做多少", keywords: ["单机", "capacity", "容量", "数据库写入", "网卡", "带宽", "连接数"] },
+  { id: "formulas", title: "常用公式", keywords: ["formula", "公式", "利特尔定律", "Little's law", "M/M/1", "Erlang C", "串联", "并联", "扇出", "尾延迟"] },
+]
+
+export const referencePath = (id?: string) => (id ? `/reference#${id}` : "/reference")

@@ -1,5 +1,5 @@
 /**
- * Every lesson, chapter and tool has a page of its own for search and share cards; the
+ * Every lesson and chapter has a page of its own for search and share cards; the
  * build's HTML rewrite keeps working on the real index.html; unknown URLs stay out of search.
  */
 import fs from "node:fs"
@@ -7,42 +7,40 @@ import path from "node:path"
 import { describe, expect, it } from "vitest"
 import { CHAPTERS, LESSONS, chapterPath, lessonPath } from "@/curriculum/curriculum"
 import { NOT_FOUND_TITLE, SITE, SITE_PAGES, pageHtml, pageMeta, sitemapXml } from "@/site/seo"
-import { TOOLS, toolPath } from "@/site/tools"
 
 const indexHtml = fs.readFileSync(path.resolve(import.meta.dirname, "../../index.html"), "utf8")
 
 describe("site pages", () => {
-  it("lists every lesson, chapter and tool, plus the reference pages", () => {
+  it("lists every lesson and chapter, plus the reference pages", () => {
     const paths = new Set(SITE_PAGES.map((p) => p.path))
     for (const l of LESSONS) expect(paths, l.key).toContain(lessonPath(l.key))
     for (const c of CHAPTERS) expect(paths, c.id).toContain(chapterPath(c.id))
-    for (const t of TOOLS) expect(paths, t.id).toContain(toolPath(t.id))
-    for (const p of ["/", "/tools", "/symbols", "/glossary"]) expect(paths).toContain(p)
+    for (const p of ["/", "/reference", "/glossary"]) expect(paths).toContain(p)
     expect(paths.size).toBe(SITE_PAGES.length)
   })
 
   it("gives every page its own title and a description", () => {
     expect(new Set(SITE_PAGES.map((p) => p.title)).size).toBe(SITE_PAGES.length)
     for (const p of SITE_PAGES) {
-      expect(p.title, p.path).toMatch(/Ohmwork/)
+      expect(p.title, p.path).toContain(SITE.name)
       expect(p.description.length, p.path).toBeGreaterThan(10)
     }
   })
 
   it("names a lesson after itself", () => {
-    expect(pageMeta("/learn/basics/ohms-law")?.title).toBe("欧姆定律 · Ohmwork")
-    expect(pageMeta("/learn/basics/ohms-law/")?.title).toBe("欧姆定律 · Ohmwork")
-    expect(pageMeta("/learn/basics/nope")).toBeUndefined()
+    expect(pageMeta("/learn/queueing/utilization")?.title).toBe("利用率与等待：80% 那条线 · Shardwork")
+    expect(pageMeta("/learn/queueing/utilization/")?.title).toBe("利用率与等待：80% 那条线 · Shardwork")
+    expect(pageMeta("/learn/queueing/nope")).toBeUndefined()
   })
 })
 
 describe("page HTML", () => {
   it("retitles the real index.html with canonical URL and share card", () => {
-    const html = pageHtml(indexHtml, pageMeta("/learn/basics/ohms-law"))
-    expect(html).toContain("<title>欧姆定律 · Ohmwork</title>")
+    const html = pageHtml(indexHtml, pageMeta("/learn/queueing/utilization"))
+    expect(html).toContain("<title>利用率与等待：80% 那条线 · Shardwork</title>")
     expect(html.match(/<title>/g)).toHaveLength(1)
     expect(html.match(/<meta name="description"/g)).toHaveLength(1)
-    expect(html).toContain(`<link rel="canonical" href="${SITE.origin}/learn/basics/ohms-law" />`)
+    expect(html).toContain(`<link rel="canonical" href="${SITE.origin}/learn/queueing/utilization" />`)
     expect(html).toContain(`<meta property="og:image" content="${SITE.origin}/og.png" />`)
     expect(html).toContain('<meta property="og:type" content="article" />')
     expect(html).toContain('<meta name="twitter:card" content="summary_large_image" />')
@@ -64,7 +62,7 @@ describe("page HTML", () => {
   })
 
   it("fails the build loudly if index.html stops matching", () => {
-    const lesson = pageMeta("/learn/basics/ohms-law")
+    const lesson = pageMeta("/learn/queueing/utilization")
     expect(() => pageHtml("<html><head></head></html>", lesson)).toThrow(/index\.html/)
     // a formatter turning " />" into ">" would otherwise ship the home description on every page
     expect(() => pageHtml(indexHtml.replace(/(<meta name="description" content="[^"]*") \/>/, "$1>"), lesson)).toThrow(/description/)
@@ -85,6 +83,13 @@ describe("page HTML", () => {
   it("lists every page in the sitemap", () => {
     const xml = sitemapXml()
     expect(xml.match(/<url>/g)).toHaveLength(SITE_PAGES.length)
-    expect(xml).toContain(`<loc>${SITE.origin}/learn/basics/ohms-law</loc>`)
+    expect(xml).toContain(`<loc>${SITE.origin}/learn/queueing/utilization</loc>`)
+  })
+
+  it("keeps a lesson that is still being written out of search, with its share card intact", () => {
+    const html = pageHtml(indexHtml, pageMeta("/learn/cases/chat"), { noindex: true })
+    expect(html).toContain('<meta name="robots" content="noindex" />')
+    expect(html).toContain("<title>聊天 · Shardwork</title>")
+    expect(html).toContain("og:title")
   })
 })

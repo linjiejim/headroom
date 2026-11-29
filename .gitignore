@@ -8,3 +8,7 @@ dist/
 !.env.example
 .worker.sqlite*
 *.tsbuildinfo
+*.local
+worker/.wrangler/
+worker/.dev.vars
+worker/.env

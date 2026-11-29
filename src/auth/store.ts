@@ -1,5 +1,6 @@
 import * as React from "react"
 import { notify } from "@/components/ui/toast"
+import { SITE } from "@/site/site.config"
 import {
   onLocalProgressChange,
   readDoneSnapshot,
@@ -30,10 +31,10 @@ import {
  * Signing in leaves the page for the account center and comes back with #acct_code; see startLogin and initAuth.
  */
 
-const TOKEN_KEY = "ohmwork:token"
-const USER_KEY = "ohmwork:user"
+const TOKEN_KEY = `${SITE.storageKey}:token`
+const USER_KEY = `${SITE.storageKey}:user`
 /** sessionStorage: survives the round trip to the account center in this tab, and nowhere else. */
-const PENDING_LOGIN_KEY = "ohmwork:pending-login"
+const PENDING_LOGIN_KEY = `${SITE.storageKey}:pending-login`
 const PENDING_LOGIN_TTL_MS = 1000 * 60 * 15
 
 export type AuthStatus = "disabled" | "loading" | "guest" | "authenticated"

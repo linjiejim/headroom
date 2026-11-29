@@ -8,16 +8,9 @@
  * use relative paths, not the "@/" alias.
  */
 import { CHAPTERS, LESSONS, chapterPath, lessonPath } from "../curriculum/curriculum.ts"
-import { TOOLS, toolPath } from "./tools.ts"
+import { SITE } from "./site.config.ts"
 
-export const SITE = {
-  name: "Ohmwork",
-  origin: "https://ohmwork.linjiejim.com",
-  title: "Ohmwork · 交互式电子电路学堂",
-  description: "Ohmwork：用可以动手拨弄的仿真和动画学电子电路。从电压电流到传感器、射频与 PCB 设计，循序渐进。",
-  /** 1200 × 630, made by scripts/og-image.mjs */
-  image: "/og.png",
-}
+export { SITE }
 
 export interface PageMeta {
   /** "/learn/basics/ohms-law": no trailing slash. */
@@ -26,8 +19,6 @@ export interface PageMeta {
   description: string
 }
 
-const lessonTitle = (key: string) => LESSONS.find((l) => l.key === key)?.lesson.title
-
 /** Every page worth a URL of its own, in the order the course reads. */
 export const SITE_PAGES: PageMeta[] = [
   { path: "/", title: SITE.title, description: SITE.description },
@@ -35,29 +26,20 @@ export const SITE_PAGES: PageMeta[] = [
     {
       path: chapterPath(chapter.id),
       title: `${chapter.title} · ${SITE.name}`,
-      description: `${chapter.summary}共 ${chapter.lessons.length} 节课，每节配一个能动手调的交互仿真。`,
+      description: `${chapter.summary}共 ${chapter.lessons.length} 节课，每节配一个能拖能调、数值真算的小模型。`,
     },
     ...LESSONS.filter((l) => l.chapter === chapter).map(({ key, lesson }) => ({
       path: lessonPath(key),
       title: `${lesson.title} · ${SITE.name}`,
-      description: `${lesson.summary}「${chapter.title}」一章，${lesson.level}，约 ${lesson.minutes} 分钟，边拖边看的交互仿真。`,
+      description: `${lesson.summary}「${chapter.title}」一章，${lesson.level}，约 ${lesson.minutes} 分钟，边拖边看的交互模型。`,
     })),
   ]),
   {
-    path: "/tools",
-    title: `工具箱 · ${SITE.name}`,
-    description: `电子电路常用计算器：${TOOLS.map((t) => t.title).join("、")}。`,
+    path: "/reference",
+    title: `速查 · ${SITE.name}`,
+    description: "系统设计随手查：延迟数量级、几个 9 对应的停机时间、估算常用数，以及排队、可用性、尾延迟的公式。",
   },
-  ...TOOLS.map((t) => {
-    const lesson = t.lesson && lessonTitle(t.lesson)
-    return {
-      path: toolPath(t.id),
-      title: `${t.title} · 工具箱 · ${SITE.name}`,
-      description: `${t.title}：Ohmwork 工具箱里的在线计算器，改参数马上出结果。${lesson ? `原理见「${lesson}」一课。` : ""}`,
-    }
-  }),
-  { path: "/symbols", title: `符号速查 · ${SITE.name}`, description: "原理图上的常见符号：长什么样、位号用什么字母、怎么读。" },
-  { path: "/glossary", title: `术语表 · ${SITE.name}`, description: "电子电路课程里出现的名词和缩写，每个一两句话，附讲它的那一课。" },
+  { path: "/glossary", title: `术语表 · ${SITE.name}`, description: "系统设计课程里出现的名词和缩写，每个一两句话，附讲它的那一课。" },
 ]
 
 export const NOT_FOUND_TITLE = `没有这个页面 · ${SITE.name}`
@@ -75,7 +57,7 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").repl
  * The built index.html, retitled for one page: title and description replaced,
  * canonical URL and share-card tags added. No page → the 404 fallback: kept out of search.
  */
-export function pageHtml(html: string, page: PageMeta | undefined): string {
+export function pageHtml(html: string, page: PageMeta | undefined, opts: { /** A page that exists but isn't ready for search (a lesson still being written). */ noindex?: boolean } = {}): string {
   const title = page?.title ?? NOT_FOUND_TITLE
   const description = page?.description ?? SITE.description
   const url = page && SITE.origin + page.path
@@ -92,6 +74,7 @@ export function pageHtml(html: string, page: PageMeta | undefined): string {
         `<meta property="og:image:width" content="1200" />`,
         `<meta property="og:image:height" content="630" />`,
         `<meta name="twitter:card" content="summary_large_image" />`,
+        ...(opts.noindex ? [`<meta name="robots" content="noindex" />`] : []),
       ]
     : [`<meta name="robots" content="noindex" />`]
   const swaps: [RegExp, string][] = [

@@ -24,7 +24,7 @@ export function Quiz({
   const name = React.useId()
   const right = picked === answer
   return (
-    <div className="not-prose my-6 rounded-lg border text-body">
+    <div data-quiz className="not-prose my-6 rounded-lg border text-body">
       <div className="flex items-start gap-2 px-4 pt-3">
         <CircleQuestionMark aria-hidden className="mt-0.5 size-4 shrink-0 text-faint-foreground" />
         <p className="min-w-0 flex-1 font-medium">{question}</p>

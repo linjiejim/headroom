@@ -55,3 +55,40 @@ export function parseSI(text: string): number {
   if (!m) return Number.NaN
   return Number(m[1]) * (m[2] ? (map[m[2]] ?? 1) : 1)
 }
+
+/** A count the way Chinese text writes it: 8600, 1.2 万, 3.5 亿. formatCount(12000, "次") → "1.2 万次". */
+export function formatCount(value: number, unit = "", digits = 3): string {
+  const a = Math.abs(value)
+  const join = (n: string, big: string) => `${n}${big ? ` ${big}` : ""}${unit ? (big ? unit : ` ${unit}`) : ""}`
+  if (!Number.isFinite(value)) return join(sig(value), "")
+  if (a >= 1e12 * 0.9995) return join(sig(value / 1e12, digits), "万亿")
+  if (a >= 1e8 * 0.9995) return join(sig(value / 1e8, digits), "亿")
+  if (a >= 1e4 * 0.9995) return join(sig(value / 1e4, digits), "万")
+  return join(sig(value, digits), "")
+}
+
+/** Bytes with decimal prefixes, as estimates use them (1 KB = 1000 B): formatBytes(2.5e12) → "2.5 TB". */
+export function formatBytes(bytes: number, digits = 3): string {
+  const units = ["B", "KB", "MB", "GB", "TB", "PB", "EB"]
+  let v = bytes
+  let i = 0
+  while (Math.abs(v) >= 1000 * 0.9995 && i < units.length - 1) {
+    v /= 1000
+    i++
+  }
+  return `${sig(v, digits)} ${units[i]}`
+}
+
+/** A span of time in the largest unit that keeps it readable: 8.76 小时, 52.6 分钟, 31.5 秒, 4.3 毫秒. */
+export function formatDuration(seconds: number, digits = 3): string {
+  const a = Math.abs(seconds)
+  if (!Number.isFinite(seconds)) return sig(seconds)
+  if (a >= 86400 * 2) return `${sig(seconds / 86400, digits)} 天`
+  if (a >= 3600) return `${sig(seconds / 3600, digits)} 小时`
+  if (a >= 60) return `${sig(seconds / 60, digits)} 分钟`
+  if (a >= 1) return `${sig(seconds, digits)} 秒`
+  if (a >= 1e-3 * 0.9995) return `${sig(seconds * 1e3, digits)} 毫秒`
+  if (a >= 1e-6 * 0.9995) return `${sig(seconds * 1e6, digits)} 微秒`
+  if (a === 0) return "0 秒"
+  return `${sig(seconds * 1e9, digits)} 纳秒`
+}

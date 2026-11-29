@@ -1,14 +1,16 @@
 import * as React from "react"
+import { SITE } from "../site/site.config"
 import { LESSONS, type Chapter } from "./curriculum"
+import { isWritten } from "./written"
 
 /*
  * Which lessons the learner has finished. Kept in localStorage on this device;
  * when signed in, src/auth/store.ts mirrors changes to Cloudflare D1 and merges
  * across devices without delaying local interaction.
  */
-const KEY = "ohmwork:done"
-const OWNER_KEY = "ohmwork:progress-owner"
-const PENDING_KEY = "ohmwork:progress-pending"
+const KEY = `${SITE.storageKey}:done`
+const OWNER_KEY = `${SITE.storageKey}:progress-owner`
+const PENDING_KEY = `${SITE.storageKey}:progress-pending`
 
 export type DoneMap = Record<string, number>
 export type PendingChanges = Record<string, number | null>
@@ -132,8 +134,9 @@ export function useProgress() {
     const total = LESSONS.length
     const count = LESSONS.filter((l) => isDone(l.key)).length
     const chapterCount = (chapter: Chapter) => chapter.lessons.filter((l) => isDone(`${chapter.id}/${l.slug}`)).length
-    /** The first unfinished lesson in course order; the first lesson when everything is done. */
-    const next = LESSONS.find((l) => !isDone(l.key)) ?? LESSONS[0]
-    return { isDone, count, total, chapterCount, next, started: count > 0 }
+    const written = LESSONS.filter((l) => isWritten(l.key))
+    /** The first unfinished lesson that has its text, in course order; the first lesson when everything is done. */
+    const next = written.find((l) => !isDone(l.key)) ?? written[0] ?? LESSONS[0]
+    return { isDone, count, total, written: written.length, chapterCount, next, started: count > 0 }
   }, [done])
 }

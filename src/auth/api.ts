@@ -1,4 +1,5 @@
 import type { DoneMap, PendingChanges } from "@/curriculum/progress"
+import { SITE } from "@/site/site.config"
 
 /*
  * Client for Jim's shared account service (worker/, https://account.jimlin.me). Passwords are only typed on
@@ -49,15 +50,14 @@ export function getAccountBase(): string {
   if (accountBaseOverride !== null) return accountBaseOverride.replace(/\/+$/, "")
   const configured = (import.meta.env.VITE_ACCOUNT_BASE as string | undefined)?.trim()
   if (configured) return configured.replace(/\/+$/, "")
-  // `npm run dev` talks to `npm run dev:worker`. In tests, and in production builds without
-  // VITE_ACCOUNT_BASE, sign-in is off and the site stays local-only.
-  if (import.meta.env.DEV && import.meta.env.MODE !== "test") return "http://127.0.0.1:8787"
+  // Without VITE_ACCOUNT_BASE sign-in is off and the site stays local-only, in development too:
+  // `npm run dev:account` sets it to the local account service that `npm run dev:worker` starts.
   return ""
 }
 
 /** This site's id in the account service's registry (worker/wrangler.toml [vars.APPS]). */
 export function getAppId(): string {
-  return (import.meta.env.VITE_ACCOUNT_APP as string | undefined)?.trim() || "ohmwork"
+  return (import.meta.env.VITE_ACCOUNT_APP as string | undefined)?.trim() || SITE.accountApp
 }
 
 export function isSyncEnabled(): boolean {

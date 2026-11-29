@@ -1,19 +1,19 @@
 import * as React from "react"
 import { Link } from "react-router-dom"
-import { ArrowRight, BookA, Calculator, Shapes } from "lucide-react"
+import { ArrowRight, BookA, TableProperties } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Page, Section } from "@/components/ui/page"
 import { Progress } from "@/components/ui/progress"
 import { LESSONS, STAGES, chapterPath, lessonPath } from "@/curriculum/curriculum"
 import { useProgress } from "@/curriculum/progress"
+import { isWritten } from "@/curriculum/written"
 import { Skeleton } from "@/components/ui/skeleton"
 
 // The demo widget brings the lab toolkit and KaTeX with it; keep them out of the first download.
-const OhmsLawLab = React.lazy(() => import("@/widgets/basics/OhmsLawLab").then((m) => ({ default: m.OhmsLawLab })))
+const UtilizationLab = React.lazy(() => import("@/widgets/queueing/UtilizationLab").then((m) => ({ default: m.UtilizationLab })))
 
 const SHORTCUTS = [
-  { to: "/tools", icon: Calculator, title: "工具箱", text: "色环、分压、限流电阻、滤波器……常用的计算器都在这里。" },
-  { to: "/symbols", icon: Shapes, title: "符号速查", text: "原理图上的符号长什么样、叫什么、引脚怎么分。" },
+  { to: "/reference", icon: TableProperties, title: "速查", text: "延迟数量级、几个 9 对应的停机时间、估算常用数和公式，估算时摆在手边。" },
   { to: "/glossary", icon: BookA, title: "术语表", text: "遇到没见过的词和缩写，来这里查一句话解释。" },
 ]
 
@@ -25,9 +25,9 @@ export function HomePage() {
     <Page width="wide">
       <div className="grid items-start gap-x-12 gap-y-8 pb-4 pt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:pt-10">
         <div>
-          <h1 className="text-display font-semibold sm:text-hero">动手拨一拨，电路就看懂了</h1>
+          <h1 className="text-display font-semibold sm:text-hero">拖一拖，看懂系统为什么会慢、会挂</h1>
           <p className="mt-4 max-w-md text-reading text-muted-foreground">
-            每个概念都配一个能拖、能调、会动的小实验。从电压电流讲到传感器、射频和 PCB 设计，{LESSONS.length} 节课，一步一步来。
+            一节课、一个小模型、一条规律。排队、缓存、重试、复制、分片：仿真算出来的数字旁边列着公式给的理论值，讲清为什么要它、什么时候需要、代价是什么。
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Button asChild variant="primary" size="lg">
@@ -42,16 +42,16 @@ export function HomePage() {
               <div className="mb-1.5 flex justify-between text-small text-muted-foreground">
                 <span id="home-progress">学习进度</span>
                 <span className="tabular">
-                  {progress.count} / {progress.total} 课
+                  {progress.count} / {progress.written} 课
                 </span>
               </div>
-              <Progress value={progress.count} max={progress.total} aria-labelledby="home-progress" />
+              <Progress value={progress.count} max={progress.written} aria-labelledby="home-progress" />
             </div>
           ) : (
             <dl className="mt-8 flex gap-8 text-small text-muted-foreground">
               {[
                 [String(STAGES.length), "个阶段"],
-                [String(LESSONS.length), "节课"],
+                [String(progress.written), `节课已上线，共 ${LESSONS.length} 节`],
                 [`约 ${Math.round(minutes / 60)}`, "小时"],
               ].map(([n, label]) => (
                 <div key={label}>
@@ -63,7 +63,7 @@ export function HomePage() {
           )}
         </div>
         <React.Suspense fallback={<Skeleton className="h-[380px] w-full rounded-lg" />}>
-          <OhmsLawLab compact />
+          <UtilizationLab compact />
         </React.Suspense>
       </div>
 
@@ -89,7 +89,7 @@ export function HomePage() {
                   <p className="mt-1.5 text-small text-muted-foreground">{chapter.summary}</p>
                   <ul className="mt-3 flex flex-col gap-0.5 text-small text-muted-foreground">
                     {chapter.lessons.map((lesson) => (
-                      <li key={lesson.slug} className="flex items-center gap-2">
+                      <li key={lesson.slug} className={isWritten(`${chapter.id}/${lesson.slug}`) ? "flex items-center gap-2" : "flex items-center gap-2 text-faint-foreground"}>
                         <span aria-hidden className={progress.isDone(`${chapter.id}/${lesson.slug}`) ? "size-1.5 rounded-full bg-success" : "size-1.5 rounded-full bg-input"} />
                         <span className="truncate">{lesson.title}</span>
                       </li>
@@ -103,7 +103,7 @@ export function HomePage() {
       ))}
 
       <Section title="随手查">
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2">
           {SHORTCUTS.map((s) => (
             <Link key={s.to} to={s.to} className="rounded-lg border p-4 transition-colors duration-(--duration-fast) hover:border-input hover:bg-accent">
               <div className="flex items-center gap-2">

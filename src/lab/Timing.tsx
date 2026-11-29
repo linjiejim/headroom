@@ -1,6 +1,6 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
-import { trace } from "./colors"
+import { DEFAULT_SIGNAL } from "./colors"
 import { useWidth } from "./hooks"
 
 /** Level in one time slot: 0 low, 1 high, "z" released / floating, "x" unknown. */
@@ -100,7 +100,7 @@ export function Timing({
           const yHi = top + 9
           const yLo = top + ROW - 9
           const yMid = (yHi + yLo) / 2
-          const color = sig.color ?? trace.voltage
+          const color = sig.color ?? DEFAULT_SIGNAL
           let d = ""
           const floats: React.ReactNode[] = []
           let prev: number | null = null

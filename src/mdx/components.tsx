@@ -3,11 +3,12 @@ import { Link } from "react-router-dom"
 import { Lightbulb } from "lucide-react"
 import type { MDXComponents } from "mdx/types"
 import { Callout } from "@/components/ui/callout"
+import { Guess, Predict } from "@/lab/Guess"
 import { Quiz } from "@/lab/Quiz"
 
 /*
  * What lesson MDX can use without importing: <Note>, <Tip>, <Warn>, <Figure>,
- * <Quiz>. Plain markdown elements are styled by `.lesson` in index.css.
+ * <Quiz>, <Guess>, <Predict>. Plain markdown elements are styled by `.lesson` in index.css.
  */
 
 function Aside({ tone, icon, title, children }: { tone: "info" | "neutral" | "warning"; icon?: React.ReactNode; title?: React.ReactNode; children: React.ReactNode }) {
@@ -34,7 +35,7 @@ export function Warn(props: { title?: React.ReactNode; children: React.ReactNode
   return <Aside tone="warning" {...props} />
 }
 
-/** A static picture (usually a <Schematic>) with a caption. */
+/** A static picture (usually a <FlowMap> or a <Plot>) with a caption. */
 export function Figure({ caption, children }: { caption?: React.ReactNode; children: React.ReactNode }) {
   return (
     <figure className="not-prose my-6">
@@ -47,6 +48,9 @@ export function Figure({ caption, children }: { caption?: React.ReactNode; child
 /** Sections register here so the lesson page can list them ("本页内容"). */
 export const TocContext = React.createContext<{ register: (id: string, text: string) => () => void } | null>(null)
 
+/** A page that links to its sections by fixed ids (/reference#latency) maps a heading's text to its id here. */
+export const HeadingIdContext = React.createContext<(text: string) => string | undefined>(() => undefined)
+
 function textOf(node: React.ReactNode): string {
   if (node == null || typeof node === "boolean") return ""
   if (typeof node === "string" || typeof node === "number") return String(node)
@@ -57,7 +61,7 @@ function textOf(node: React.ReactNode): string {
 
 function H2({ children, ...props }: React.ComponentProps<"h2">) {
   const text = textOf(children)
-  const id = text.replace(/\s+/g, "-")
+  const id = React.useContext(HeadingIdContext)(text) ?? text.replace(/\s+/g, "-")
   const toc = React.useContext(TocContext)
   React.useEffect(() => toc?.register(id, text), [toc, id, text])
   return (
@@ -90,4 +94,6 @@ export const mdxComponents: MDXComponents = {
   Warn,
   Figure,
   Quiz,
+  Guess,
+  Predict,
 }
