@@ -51,6 +51,9 @@ export async function audit(prefix = "") {
     if (!l.key.startsWith(prefix)) continue
     history.pushState({}, "", "/learn/" + l.key)
     dispatchEvent(new PopStateEvent("popstate"))
+    // wait for this lesson's page (the previous one's widgets are still in the DOM for a moment), then for its body
+    const here = () => document.querySelector("main h1")?.textContent === l.lesson.title
+    for (let i = 0; i < 40 && !here(); i++) await sleep(50)
     const draft = () => document.querySelector("main")?.textContent?.includes("这节课还在编写中")
     for (let i = 0; i < 40 && !document.querySelector("article.lesson [data-lab]") && !draft(); i++) await sleep(100)
     // a lesson listed in the curriculum but not written yet: nothing to check
