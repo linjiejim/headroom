@@ -48,9 +48,13 @@ export const GLOSSARY: GlossaryEntry[] = [
   { term: "SLO", en: "Service level objective", text: "团队给自己定的服务目标，比如「99.9% 的请求在 300 ms 内成功返回」。", lesson: "estimation/nines" },
   { term: "SLA", en: "Service level agreement", text: "写进合同、对客户承诺的服务水平，达不到要赔偿。通常比内部 SLO 宽松。", lesson: "estimation/nines" },
   { term: "错误预算", en: "Error budget", text: "1 减去可用性目标：一段时间里允许失败的额度。用完之前可以冒险发布，用完就先修稳定性。", lesson: "estimation/nines" },
+  { term: "SLI", en: "Service level indicator", text: "实际量出来的服务指标，比如成功请求占全部请求的比例。SLO 是给它定的目标。", lesson: "estimation/nines" },
+  { term: "MTTR", en: "Mean time to recovery", text: "从出故障到恢复平均要多久，包括发现和回滚。缩短它通常是保住错误预算最便宜的办法。", lesson: "estimation/nines" },
   { term: "单点故障", en: "Single point of failure, SPOF", text: "坏了就会让整个系统不可用、又没有备份的那个部件。", lesson: "estimation/series-parallel" },
   { term: "冗余", en: "Redundancy", text: "多放几份同样的部件，坏一个还有别的顶上。只有在它们不会一起坏时才管用。", lesson: "estimation/series-parallel" },
   { term: "相关故障", en: "Correlated failure", text: "多个部件因为同一个原因一起坏：同一个机架断电、同一版有问题的代码、同一个过期的证书。", lesson: "estimation/correlated-failures" },
   { term: "故障域", en: "Failure domain", text: "会因为同一个原因一起出问题的一组东西：一台机器、一个机架、一个机房、一个地区。副本要跨故障域放。", lesson: "estimation/correlated-failures" },
+  { term: "可用区", en: "Availability zone", text: "同一地区里供电、制冷和网络互相独立的机房。副本跨可用区放，能躲开机房级的故障。", lesson: "estimation/correlated-failures" },
+  { term: "灰度发布", en: "Canary, staged rollout", text: "新版本先推给一小部分机器或用户，看没问题再推其余，把「一起坏」变成「先坏一个」。", lesson: "estimation/correlated-failures" },
   { term: "爆炸半径", en: "Blast radius", text: "一次故障或一次错误的发布最多能波及多少用户。灰度发布和分区部署都是为了把它缩小。", lesson: "estimation/correlated-failures" },
 ]
