@@ -51,7 +51,10 @@ export async function audit(prefix = "") {
     if (!l.key.startsWith(prefix)) continue
     history.pushState({}, "", "/learn/" + l.key)
     dispatchEvent(new PopStateEvent("popstate"))
-    for (let i = 0; i < 40 && !document.querySelector("article.lesson [data-lab]"); i++) await sleep(100)
+    const draft = () => document.querySelector("main")?.textContent?.includes("这节课还在编写中")
+    for (let i = 0; i < 40 && !document.querySelector("article.lesson [data-lab]") && !draft(); i++) await sleep(100)
+    // a lesson listed in the curriculum but not written yet: nothing to check
+    if (draft()) continue
     await sleep(300)
     const issues = new Set()
     const labs = [...document.querySelectorAll("article.lesson [data-lab]")]
