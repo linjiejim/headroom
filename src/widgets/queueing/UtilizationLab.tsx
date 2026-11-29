@@ -12,14 +12,15 @@ const LOOP = 120
 
 const ms = (s: number) => formatSI(s, "s")
 
-/** Sim points along the curve, computed once: the dots that land on the theory line. */
+/** Sim points along the curve: the dots that land on the theory line. Computed once per page load (~70 ms). */
+let simCurve: { x: number; y: number }[] | null = null
 function useSimCurve() {
   return React.useMemo(
     () =>
-      [0.2, 0.4, 0.6, 0.7, 0.8, 0.85, 0.9].map((rho) => {
+      (simCurve ??= [0.2, 0.4, 0.6, 0.7, 0.8, 0.85, 0.9].map((rho) => {
         const run = simulateQueue({ lambda: rho / S, service: dist.exponential(S), count: 60_000, seed: 3 })
         return { x: rho, y: run.stats.meanW * 1000 }
-      }),
+      })),
     [],
   )
 }
@@ -32,7 +33,7 @@ export function UtilizationLab({ compact }: { /** Shorter version for the home p
   const [rho, setRho] = React.useState(0.8)
   const playback = usePlayback()
   const t = useTime(playback.playing, SLOW)
-  const run = React.useMemo(() => simulateQueue({ lambda: rho / S, service: dist.exponential(S), count: 150_000, seed: 7 }), [rho])
+  const run = React.useMemo(() => simulateQueue({ lambda: rho / S, service: dist.exponential(S), count: 100_000, seed: 7 }), [rho])
   const theory = mm1(rho / S, S)
   const curve = useSimCurve()
   const now = T0 + (t % LOOP)
