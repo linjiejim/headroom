@@ -1,0 +1,362 @@
+# 课程编写规范
+
+一节课 = 一个 MDX 文件 + 它用到的交互组件。读者是没接触过大流量的工程师、学生和产品：零基础要能跟上，有经验的人回来查时要能快速扫到重点。
+
+先读示范课，照着它的结构和语气写：
+
+- `src/content/queueing/utilization.mdx` + `src/widgets/queueing/UtilizationLab.tsx`（排队动画用的 `QueueScene.tsx` 也在那个目录）
+
+## 这门课站在哪
+
+- **空地**：面试八股和真实线上事故之间。不背方案，讲**为什么要它、什么时候需要、代价是什么**。
+- **招牌**：一节课、一个小模型、一条规律。仿真值旁边列出理论值：公式看得见，数值是真算的。
+- **不写具体代码，不绑定云厂商。** 产品名（Redis、Kafka、PostgreSQL）可以当例子出现，结论不能依赖某一家。
+- **不做自由拖拽的架构沙盘。** 每个实验只讲一件事，两三个滑块就能看到规律。
+
+## 文件放哪
+
+| 内容 | 位置 |
+| --- | --- |
+| 课程正文 | `src/content/<章 id>/<课 slug>.mdx` |
+| 这一章的交互组件 | `src/widgets/<章 id>/<组件名>.tsx`，一个组件一个文件，具名导出 |
+| 课程目录（标题、摘要、难度、时长、关键词） | `src/curriculum/curriculum.ts`，标题和 slug 已定，不要改 |
+| 交互工具包 | `src/lab/`，从 `@/lab` 统一导入 |
+| 术语 | `src/site/glossary-data.ts`，`lesson` 填讲它的那一课 |
+| 速查页 | `src/reference/reference.mdx` |
+
+标题、难度、时长由页面从 `curriculum.ts` 读出来显示，**MDX 里不要再写一级标题和 frontmatter**。`curriculum.ts` 里列了、还没写正文的课，页面上显示「编写中」，不进搜索。
+
+工具包（`src/lab/`）、设计系统组件（`src/components/ui/`）、站点外壳（`src/site/`）是公共文件。写课程时不要改它们；缺什么零件，先在自己章节的 `widgets` 目录里做一个。
+
+## 一节课的合同
+
+- 约 10 分钟：正文 700–1300 个汉字，时长对得上 `curriculum.ts` 里的 `minutes`。
+- 至少 **1 个 `<Lab>` 实验**，核心规律必须能动手调，数值由模型真算。
+- 至少 **2 道 `<Quiz>`**，最后一节是 `## 小结`。
+- **结果值得猜的地方，先让人猜再揭晓**：在实验前放一个 `<Guess>`（猜一个数）或 `<Predict>`（猜一个选项）。
+- **每个方案都讲代价和失效方式**：它花什么（钱、延迟、复杂度），什么情况下不灵，坏的时候是什么样子。
+- **可扫读**：有经验的人只看小标题、表格、公式和小结就能复习，所以关键结论进表格和小结，不埋在长段落里。
+
+```mdx
+import { SomethingLab } from "@/widgets/<章 id>/SomethingLab"
+
+开头一段：这节课解决什么问题，为什么值得学。不寒暄。
+
+## 第一个概念
+
+先给画面和直觉，再给公式。每个公式后面跟一个带真实数字的算例。
+
+<Guess question="…" min={1} max={10} answer={5} explain="…" />
+
+<SomethingLab />
+
+实验之后用两三句话点破「刚才看到了什么」。
+
+<Quiz question="…" options={["…", "…", "…"]} answer={1} explain="…" />
+
+## 代价和失效方式
+
+## 小结
+
+- 三到五条，每条一句话。
+```
+
+### 小测：错误选项要是真实的误解
+
+小测考的是会不会拍板，不是会不会背。错误选项从真实的误解里来，读者选错时要能认出「我原来就是这么想的」。常见的误解：
+
+- 背方案，不会拍板（「加缓存」「上消息队列」当成万能答案）；
+- 估算算完，不改变任何决定；
+- 只看平均延迟；
+- 以为延迟和流量成正比；
+- 把 CAP 当三选二，给数据库贴 CP / AP 标签；
+- 以为加队列能解决过载；
+- 以为缓存只有好处（空缓存时后端被打穿，自己恢复不了）；
+- 以为重试无害；
+- 以为副本越多越可靠，不管它们会不会一起坏。
+
+`explain` 写清为什么，带数字的给出算式。
+
+### 核对来源
+
+写之前对照可靠来源核对概念和数字，用自己的话写，不抄原文：
+
+- Martin Kleppmann《Designing Data-Intensive Applications》第 2 版（2026，中文译本 <https://ddia.vonng.com/>）
+- Roberto Vitillo《Understanding Distributed Systems》
+- Google《Site Reliability Engineering》
+- MIT 6.5840 分布式系统课程
+- AWS Builders' Library、Marc Brooker 的博客（brooker.co.za）
+- Jeff Dean「The Tail at Scale」、Hello Interview
+
+拿不准的数值不要写。经验值（「普通业务高峰是平均的 2–3 倍」）要写明是经验值，给范围不给假精确。
+
+### 语气和格式
+
+- 直接、口语化、短句。不用「让我们」「首先……其次……」「值得注意的是」这类套话，不用感叹号。
+- 术语第一次出现时加粗并给一句解释，之后保持同一个叫法。英文缩写第一次出现时给中文。
+- 中文和英文、数字之间加空格；数字和单位之间加空格：`100 ms`、`10 Gbps`、`2.5 TB`；百分号不加：`80%`。大数用「万」「亿」：每秒 1.2 万次。
+- 用全角中文标点，引号用「」。
+- 不用 emoji。
+
+### MDX 里能直接用的组件
+
+| 组件 | 用途 |
+| --- | --- |
+| `<Note title="…">` | 补充知识、类比、为什么是这样 |
+| `<Tip title="…">` | 经验值、口算窍门 |
+| `<Warn title="…">` | 常见错误、事故里的坑 |
+| `<Figure caption="…">` | 静态插图（里面放一个 `<FlowMap>` 或 `<Plot>`） |
+| `<Quiz question options answer explain />` | 单选题，`answer` 是正确选项的下标（从 0 起）；答错可以重试，答对才显示解释 |
+| `<Guess question min max step? log? unit? format? initial? answer explain />` | 先猜一个数：拖滑块、点「揭晓答案」，再显示答案、差距和解释 |
+| `<Predict question options answer explain />` | 先猜一个选项：选了就揭晓，不论对错都给解释 |
+
+公式用 KaTeX：行内 `$W = S/(1-\rho)$`，独立成行用 `$$ … $$`（`$$` 各占一行）。表格用 GFM 语法。课程里要链到速查页的某一节时写 `[延迟数量级](/reference#latency)`。
+
+MDX 的坑：
+
+- 正文里的 `{`、`}`、`<` 会被当成代码。要写这些字符时用行内代码或公式，或者写成 `{"<"}`。「小于 5 ms」比「< 5 ms」安全。
+- 公式里的花括号没问题（`$W_{99}$` 可以）。
+- 组件标签的开闭要各占一行，标签不要缩进。组件属性里的字符串用 `"…"`，里面不要再出现英文双引号，中文引号用「」。
+- 表格单元格里不要用竖线。
+
+## 交互组件怎么写
+
+组件是普通的 React 函数组件（TypeScript），状态用 `useState`，全部零件从 `@/lab` 导入。
+
+好的交互组件：
+
+- **一个组件讲一件事。** 两三个滑块，一拖就能看到这节课的核心规律。
+- **模型是真的。** 数值由公式或仿真算出来，不是摆拍的动画。读数要和正文里的公式对得上。能仿真的地方，**仿真值和理论值并排**（`<VsReadout>`），对不齐时用 `<LabNote>` 说清为什么（样本不够、模型假设不成立）。
+- **可复现。** 随机数一律用 `rng(seed)`，不用 `Math.random()`。同一个设置每次打开都是同一组数。
+- **初始值就有看头**，而且是现实里常见的取值。范围覆盖「太小、合适、太大」，让人能拖到出问题的地方。
+- **用 `<LabNote>` 把当前状态说成人话**，超限时换 `tone="warn"` 或 `"bad"`（「利用率 95%：响应时间是处理时间的 20 倍」）。
+- 任何滑块拖到两端、任何开关拨到任何位置，都不能出现 `NaN`、`undefined`、除以零或图形飞出画面。利用率到 100% 以上时理论值是 `Infinity`，要显示成「无穷大」或「队伍无限变长」，不能显示成乱码。
+- 仿真要快：滑块每动一下都会重算，一次控制在 20 ms 以内（单队列 15 万个请求约 5 ms）。重的计算放 `React.useMemo`。
+
+### 外框
+
+| 零件 | 说明 |
+| --- | --- |
+| `<Lab title hint? onReset? actions?>` | 外框。`title` 是名词短语；`hint` 一句话告诉人拖什么、看什么；给了 `onReset` 就有「恢复初始值」按钮 |
+| `<LabStage>` | 放图的区域（下沉底色）。`plain` 去掉底色 |
+| `<LabControls columns={1\|2\|3}>` | 控件网格 |
+| `<LabReadouts>` + `<Readout label value color? sub?>` | 一排实时读数。`value` 传格式化好的字符串 |
+| `<VsReadout label sim theory color? note?>` | 仿真值和理论值并排，放在 `<LabReadouts>` 里 |
+| `<LabNote tone="neutral\|good\|warn\|bad">` | 一句随状态变化的解释 |
+
+`<Lab>` 的各部分之间自动有分隔线。不要在里面再套带边框的卡片。
+
+### 控件
+
+| 零件 | 说明 |
+| --- | --- |
+| `<SliderField label value onChange min max step? unit? log? color? format?>` | 主力控件。`log` 用于跨数量级的量（QPS、日活、延迟）；`unit` 是 `s`、`B`、`bps` 时自动加 SI 前缀（`0.1` + `s` 显示成 `100 ms`）；`format` 自定义显示 |
+| `<SwitchField label checked onChange hint?>` | 开关 |
+| `<ControlField label>` 里放 `<Segmented value onValueChange options={[{value, label}]} />` | 2–4 个互斥模式（各排各的 / 一条队） |
+| `<ControlField label>` 里放 `<Select options value onValueChange />` | 5–8 个选项 |
+| `<ControlField label>` 里放 `<Button onClick>` | 触发一次动作（「清空缓存」「剪断网络」）。按钮文字是动词加对象 |
+| `<PlayButton playback={playback} />` | 放进 `<Lab actions>`，配合 `usePlayback()` |
+
+### 画流量图：`<FlowMap>`
+
+这门课的舞台，相当于 Ohmwork 的电路图。节点是客户端、负载均衡、服务器、缓存、队列、数据库，请求是沿管道流动的点。
+
+坐标系：1 单位 = 1 px，原点在左上，按 20 的网格摆放。宽度尽量不超过 340（手机一屏放得下），最大 520；窄屏上先缩到 90%，再横向滚动。
+
+节点以 `(x, y)` 为中心，标准尺寸 72 × 44（`NODE`），`ports(x, y, w?, h?)` 返回四边中点（`left`、`right`、`top`、`bottom`），管道从这些点连。
+
+```tsx
+<FlowMap width={340} height={120} label="用户经负载均衡访问两台服务器">
+  <ClientNode x={36} y={60} w={56} h={36} label="用户" />
+  <BalancerNode x={130} y={60} label="LB" />
+  <ServerNode x={270} y={30} label="A" load={0.8} sub="ρ 80%" />
+  <ServerNode x={270} y={90} label="B" status="down" />
+  <Pipe points={[[64, 60], [94, 60]]} rate={800} scale={1000} />
+  <Pipe points={[[166, 60], [190, 60], [190, 30], [234, 30]]} rate={800} scale={1000} label="800 QPS" />
+</FlowMap>
+```
+
+| 零件 | 说明 |
+| --- | --- |
+| `ClientNode`（胶囊形）、`ServerNode`（方框）、`BalancerNode`（两头尖）、`CacheNode`（两层）、`DatabaseNode`（圆柱，默认 64 × 52） | 共同属性：`label`（框里的名字，四个字以内）、`sub` / `sub2`（框下的读数，`subSide="top"` 放到上面）、`load`（0–1 利用率条，到 1 变红）、`busy`（框里一个格子，表示正在处理一个请求）、`status="ok\|hot\|down"`（过载描红 / 宕机打叉变淡）、`dim`、`w`、`h` |
+| `QueueNode x y length slots? capacity? label? sub?` | 一排格子，右边是最早来的；`length` 个填满，超出的在左上角写「+N」；给了 `capacity` 就画成那么长，满了描红 |
+| `Pipe points rate? scale? label? dashed? arrow?` | 管道，末端有箭头。给了 `rate` 就有点流动：越忙点越密；`scale` 取这个组件里会出现的最大速率 |
+| `Packets points dots={[{ at, color?, hollow? }]}` | 仿真里真实的请求：每个点在路径上 `at`（0–1）的位置；`hollow` 表示会失败或已放弃的请求 |
+| `Label x y anchor? color? muted?`、`Arrow from to label?` | 文字标注和箭头 |
+| `along(points, p)`、`pathLength(points)` | 折线上某个比例处的坐标、折线长度 |
+
+摆放时自己核对坐标：管道端点要正好落在节点的端口上，文字不压文字、不压管道。画之前先在注释里列出每个节点的中心和端口。读数用文字写出来（「排队 3」「ρ 80%」），颜色不是唯一的信号。
+
+### 仿真：`simulateQueue`
+
+```tsx
+const run = React.useMemo(
+  () => simulateQueue({ lambda: 8, service: dist.exponential(0.1), servers: 1, count: 150_000, seed: 7 }),
+  [],
+)
+run.stats.meanW      // 平均响应时间（秒），去掉了开头 10% 的预热
+run.stats.p99        // 也有 p50、p90、p999、meanWq、utilization[]、throughput、rejected、waitedShare
+snapshot(run, t)     // t 时刻谁在排队（waiting[队列][]）、谁在被处理（serving[服务器]）、系统里一共几个
+```
+
+- 选项：`lambda`（每秒到达数）、`service`（服务时间分布）、`servers`、`routing`（`"shared"` 一条队；`"random"`、`"round-robin"`、`"least"`、`"two-choices"` 各排各的）、`speeds`（每台的快慢倍数）、`capacity`（每条队最多排几个，多了拒绝）、`count`、`seed`、`warmup`。
+- 同一个种子，改 `lambda` 只是把同一串到达按比例压缩：拖滑块时画面连续变化，不会整个跳掉。
+- 动画：`const t = useTime(playback.playing, 0.25)` 得到放慢 4 倍的仿真时钟，每帧用 `snapshot(run, T0 + (t % LOOP))` 画。`QueueScene`（`src/widgets/queueing/`）已经把「用户 → 队列 → 服务器」画好，单台和多台都行，排队相关的实验直接用。
+- 利用率越接近 1，仿真收敛越慢，读数会在理论值附近晃。这是真的，不要用加大样本把它藏起来；在 `LabNote` 里点一句。
+- `meanInSystem(run, from, to)` 在时间轴上均匀取点数系统里有几个请求，用来独立验证利特尔定律。
+
+### 随机数和分布：`@/lab` 的 `random.ts`
+
+| 零件 | 说明 |
+| --- | --- |
+| `rng(seed)` | 种子随机数，返回 `[0, 1)` |
+| `dist.fixed(m)`、`dist.exponential(m)`、`dist.lognormal(m, cv)`、`dist.withCv(m, cv)`、`dist.mixture([{ weight, dist }])` | 分布：都按平均值和变异系数（标准差 ÷ 平均值）定；有 `sample(r)`、`cdf(x)`、`quantile(p)`、`mean`、`cv` |
+| `zipf(n, s)` | 热度分布：`sample(r)` 抽一个排名，`topShare(k)` 是前 k 名占的请求比例 |
+| `normal(r)`、`normalCdf(x)`、`normalQuantile(p)` | 标准正态 |
+| `mean`、`sorted`、`quantileSorted(sorted, p)`、`histogram(xs, lo, hi, bins)` | 统计 |
+
+### 理论：`queueing.ts`
+
+`mm1(λ, S)`、`mg1(λ, S, cv)`、`mmc(λ, S, c)`、`separateQueues(λ, S, c)`、`erlangC(c, a)`、`slowdown(ρ)`。返回 `{ rho, stable, W, Wq, L, Lq, pWait, quantileW?, quantileWq? }`；不稳定（$\rho \ge 1$）时等待是 `Infinity`。
+
+### 画图：`<Plot>`
+
+```tsx
+<Plot
+  height={210}
+  x={{ min: 0, max: 1, label: "利用率", format: (v) => `${Math.round(v * 100)}%` }}
+  y={{ min: 0, max: 2000, label: "平均响应时间 (ms)" }}
+  series={[{ fn: (r) => 100 / (1 - r), label: "理论 S/(1−ρ)", color: trace.latency, dashed: true }]}
+  markers={[{ x: rho, y: simW, label: "509 ms", color: trace.latency }]}
+  lines={[{ x: 0.8, label: "80%" }]}
+/>
+```
+
+- 一条曲线用 `fn`（自动采样）或 `points`（`[x, y][]`，x 递增）；`step: true` 画成阶梯；`area: true` 填充到 0。
+- **理论曲线画虚线，仿真结果画实线或圆点**，图例写明「理论」「仿真」。
+- 每条曲线都要有 `label`，颜色不能是唯一的区分方式。
+- 坐标轴标题写成「量 (单位)」。范围自己定死，不要随数据自动缩放：轴不动，曲线变化才看得出来。跨数量级的量用 `log: true`。
+- 延迟分布、CDF、时间线都用它；重试、限流这类按时间片的开关量可以用 `<Timing>`。
+
+### 画时序图：`<Timing>`
+
+时间轴切成等宽的「格」，每路信号给出每一格的值（`0`、`1`、`"z"` 虚线、`"x"` 不确定）。`spans` 在上方给一段格子起名字，`marks` 是竖虚线，`cursor` 是「现在」。适合画令牌桶放行与拒绝、熔断器状态这类按时间片的开关量。
+
+### 动画
+
+- `const t = useTime(running, speed)`：秒表，只在组件出现在屏幕上时走。配合 `const playback = usePlayback()` 和 `<PlayButton>` 让人能暂停（系统开了「减少动态效果」时默认暂停）。
+- `useFrame((dt) => …, active)`：需要逐帧推进状态的仿真用它。
+- 先用 `React.useMemo` 把整段仿真跑完，再按 `t` 取一帧来画（画面是 `t` 的纯函数），比逐帧推进更稳，暂停和回放都对。
+- 动画只用来表现请求流动、排队、故障这些过程，不做装饰。
+
+### 数值工具
+
+`formatSI(0.0047, "s")` → `4.7 ms`；`formatCount(12000, "次")` → `1.2 万次`；`formatBytes(2.5e12)` → `2.5 TB`；`formatDuration(31536)` → `8.76 小时`；`sig(x, 3)`、`fixed(x, 2)`、`percent(0.25)`；`clamp`、`lerp`、`linspace`、`logspace`。
+
+### 公式：`<Tex>`
+
+组件里的公式和正文一样用 KaTeX 排：
+
+```tsx
+<LabNote>
+  <Tex>{`W = \\frac{S}{1-\\rho} = \\frac{100\\,\\mathrm{ms}}{1-${rho.toFixed(2)}} = ${w}\\,\\mathrm{ms}`}</Tex>
+</LabNote>
+```
+
+- `LabNote` 里用 `\frac`；`Readout` 的标签地方小，用斜杠 `S/(1−ρ)`。
+- 中文留在公式外面。SVG 里（`Plot`、`FlowMap` 的标签）不能用 KaTeX。
+- 课程冒烟测试会检查每节课没有 `.katex-error`。
+
+### 颜色
+
+颜色有固定含义，全站一致（定义在 `src/lab/colors.ts`，说明见 `docs/DESIGN.md`）：
+
+| 含义 | 取值 |
+| --- | --- |
+| 请求流量、吞吐、管道上的点 | `trace.request`（蓝） |
+| 延迟、等待、响应时间 | `trace.latency`（橙） |
+| 错误、丢弃、超时、白做的工作 | `trace.error`（红） |
+| 在 SLO 内、达标、健康 | `trace.good`（绿） |
+| 容量、上限、单机能力、预算线 | `trace.capacity`（紫） |
+| 第二、三、四个量 | `trace.second`（青）、`trace.third`（粉）、`trace.fourth`（琥珀） |
+| 理论曲线（画虚线）、参考线 | `trace.theory`、`trace.ref`（灰） |
+
+## 课前动画讲解
+
+课文开头可以放一段一分钟左右的配音动画，把这节课的要点先讲一遍。它是网页动画，不是视频文件：画面实时绘制，跟着声音走；声音只在点播放时才下载（一分钟约 470 KB）。示例是 `src/films/queueing/utilization/`。
+
+一段动画是一个目录 `src/films/<章 id>/<课 slug>/`，放进去课程页就会自动显示：
+
+| 文件 | 谁写 | 内容 |
+| --- | --- | --- |
+| `film.json` | 人 | 配音的嗓音和语速、每句旁白、句子里要对齐画面的词（beats）、音效 |
+| `audio.mp3`、`timing.json` | 脚本生成 | 配音加音效；每句、每个 beat、每条字幕的时间 |
+| `Film.tsx` | 人 | 画面：`Stage` 组件，按时间 `t` 画出这一刻 |
+
+改了 `film.json` 就重新生成（已生成过的句子有缓存，不重复计费）：
+
+```bash
+set -a; source ~/.config/letpot-film/minimax.env; set +a
+python3 scripts/films/build.py src/films/queueing/utilization
+```
+
+- 旁白用口语写。数字写成要念的汉字（「百分之八十」「一百毫秒」），屏幕上要显示成 80%、100 ms 的句子另写 `caption`。
+- `beats` 用句子里的词给画面定时：`"wait": "等待"` 就是念到「等待」的那一刻（同一个词出现两次，按顺序往后找）。画面里写 `b.wait`，音效也挂在 `"at": "wait"` 上，改了旁白两边一起跟着动。
+- 画面只能是 `t` 的函数，不用 state、不用定时器，这样拖进度条、暂停、重播都对。工具在 `src/films/kit.tsx`：`enter` / `span` / `glide` 管时间，`T` 放文字，`Svg` + `Draw` 画线，`V` / `M` / `Frac` 拼公式（和课文的 KaTeX 用同一套字体）。坐标是舞台宽度的百分比（100 × 56.25）。
+- 颜色和课文一致：请求蓝、延迟橙、错误红。一屏只讲一件事，旧的退场再上新的。
+- `src/tests/films.test.tsx` 会检查 `timing.json` 是否已按最新的 `film.json` 生成、每一帧有没有 `NaN`、画面有没有用到没定义的 beat。
+
+### 音效和混音
+
+音效是给画面「落点」的，不能和人声抢。`scripts/films/build.py` 按下面的规则混，规则写在代码里，`film.json` 只决定放不放、放在哪：
+
+- **少放。** 只在换场（`air`）和关键结论（`glass`）处放，开场可以放一个 `thump`。一分钟的片子 5–8 个，不给每个出现的元素配音效。`knock` 留给真正需要「点一下」的地方。
+- **按响度定电平，不按峰值。** 每个音效先量出它自己的响度（400 ms 窗口的最大瞬时响度，和 EBU R128 的 momentary 一致），再放到比人声整体响度低 18 dB 的位置。所有音效同一个电平，`film.json` 里不再写 `gain`。
+- **人声说话时自动压低。** 侧链闪避：人声响起时音效再降 6 dB，启动 50 ms、释放 300 ms。所以句子中间的音效比人声低约 24 dB，落在句间空档的低约 18 dB。
+- **起音变软。** 每个音效有 15 ms 的淡入（`attack` 可设 10–30 ms），整条音效总线过 6 kHz 低通；`glass` 的击打噪声和 `knock` 的高频 snap 都已减弱。
+- **整体响度** 两遍 `loudnorm` 到 −16 LUFS、真峰值 −1.5 dBTP，按测量值线性调整，不做动态压缩。
+
+每次构建结束，脚本用 `ffmpeg -af ebur128` 分别量人声段和每个音效所在位置的响度，打印出差值；有音效不在 −24 到 −18 dB 之间就报错退出。
+
+为什么定这些数：用同一把尺子（音效的最大瞬时响度减人声的整体响度）量 Ohmwork「欧姆定律」那段动画的旧混法，26 个音效、60 秒，音效比人声**高** 1.6 dB（中位数），开场那一下高 14 dB，难怪听起来突兀、抢人声。用新规则重混同一段（同样的 26 个音效），24 个落在 −18 到 −24 dB；剩下两个是开场同时响的 thump 和 glass，叠在一起到了 −15 dB，被自检拦下，这正是「少放、别叠」的理由。Shardwork 第一段动画「利用率与等待」只放 6 个，实测 −18.0 到 −24.1 dB，成片 −16.6 LUFS、峰值 −1.7 dBFS。
+
+### 看画面
+
+开着 `npm run dev`，把一段动画的画面拍成一张联系表（每 2 秒一帧），并检查文字有没有出舞台、有没有压在别的文字上：
+
+```bash
+node scripts/films/frames.mjs queueing/utilization                 # .cache/films/frames/queueing-utilization.png
+node scripts/films/frames.mjs queueing/utilization --t 21,22.5 --w 960 --cols 2   # 放大看几帧
+node scripts/films/frames.mjs queueing/utilization --dark
+```
+
+逐帧看一遍，过关的标准：
+
+- 旁白在讲的时候，画面不能空着超过 1.5 秒：讲到什么，画面上就要有它。
+- 每一帧和下面那行字幕说的是同一件事；画面跟着词出现，不提前也不落后。
+- 文字不压文字、不压线，不出舞台；底部留 3 个单位的边。
+- 一屏一个重点，元素不超过 6～8 个；舞台左右都用上，不挤在中间一小块。
+- 浅色和深色都看一遍（`--dark`）。
+
+## 设计守则（有自动检查）
+
+本站用 jim-uiux 设计系统，见 `docs/DESIGN.md`。写组件时：
+
+- 不写色值：不用 hex、`rgb()`、`bg-white`、`text-gray-500` 这类。只用语义类名（`text-foreground`、`text-muted-foreground`、`text-faint-foreground`、`bg-background`、`bg-sunken`、`bg-muted`、`border`）和上面的颜色变量。
+- 字号只用 `text-caption`（12）、`text-small`（13）、`text-body`（14）、`text-heading`（16）。不写 `text-[11px]`、`text-xs`。SVG 里的文字用 `<Label>`（最小 12）。
+- 字重只用 400、500、600（`font-medium`、`font-semibold`）。
+- 不用阴影，不在 `<Lab>` 里套卡片，不用 emoji（图标用 `lucide-react`）。
+- 组件内部要并排布局时，用容器查询而不是窗口断点：`@xl:grid-cols-2`、`@md:flex-row`（`<Lab>` 本身是容器）。手机上（约 310 px 宽）必须自动堆叠成一列。
+- 数字加 `tabular` 类。
+
+## 提交前检查
+
+```bash
+npx tsc --noEmit
+npx vitest run src/tests/lessons.test.tsx -t "<章 id>/"
+npx vitest run src/tests/design
+```
+
+第二条会渲染这一章的每节课，把每个滑块拖到两端、每个开关和按钮点一遍，检查有没有报错和 `NaN`，并检查至少 1 个实验、2 道小测、以「小结」结尾。三条都要通过。
+
+版面检查（文字重叠、出界、横向溢出）在浏览器里跑：开着开发服务器，在控制台执行 `(await import("/scripts/audit-layout.js")).audit("<章 id>/")`，桌面宽度和手机宽度（375）各跑一次。

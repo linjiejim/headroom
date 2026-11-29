@@ -1,6 +1,9 @@
-# GitHub Pages: https://ohmwork.linjiejim.com
+# GitHub Pages: https://shardwork.linjiejim.com (planned)
+# NOT ACTIVE: this file sits outside .github/workflows/ on purpose while the repo is private and no domain is set.
+# To turn it on: git mv .github/workflows-disabled/deploy.yml .github/workflows/deploy.yml, enable Pages
+# (source: GitHub Actions) in the repo settings, bind the custom domain, add the DNS record
+# CNAME shardwork → linjiejim.github.io. at DNSPod.
 # Pull requests run the checks only; a push to main also deploys.
-# Custom domain, DNS and HTTPS are set once on the repo (see README → 部署).
 name: Deploy
 
 on:
@@ -32,7 +35,7 @@ jobs:
         env:
           VITE_ACCOUNT_BASE: ${{ vars.VITE_ACCOUNT_BASE }}
       # without them every deep link is a bare 404: fail here, not in production
-      - run: test -f dist/404.html && test -f dist/learn/basics/ohms-law.html && test -f dist/learn/basics/index.html && test -f dist/sitemap.xml
+      - run: test -f dist/404.html && test -f dist/learn/queueing/utilization.html && test -f dist/learn/queueing/index.html && test -f dist/reference.html && test -f dist/sitemap.xml
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
