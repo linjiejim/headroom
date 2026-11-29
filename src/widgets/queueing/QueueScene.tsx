@@ -40,7 +40,8 @@ export function QueueScene({
   slots,
   label = "请求排队等待服务器处理",
   queueLabel = "队列",
-  serverLabel = (k: number, c: number) => (c === 1 ? "服务器" : `服务器 ${String.fromCharCode(65 + k)}`),
+  // with several servers the box is narrow and holds a busy cell too: a letter is all that fits
+  serverLabel = (k: number, c: number) => (c === 1 ? "服务器" : String.fromCharCode(65 + k)),
   serverSub,
 }: {
   run: QueueRun
