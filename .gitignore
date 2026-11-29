@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.cache/
+.claude/worktrees/
+.DS_Store
+.env
+.env.*
+!.env.example
+.worker.sqlite*
+*.tsbuildinfo
