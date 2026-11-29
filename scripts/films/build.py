@@ -7,21 +7,41 @@ Reads   <dir>/film.json    voice settings, the narration lines with their beats,
 Writes  <dir>/audio.mp3    voice + effects, -16 LUFS, mono
         <dir>/timing.json  when each line, caption and beat happens; the animation is keyed to this
 
+The mix keeps the effects under the voice (docs/AUTHORING.md → 音效和混音):
+  - every effect is levelled by loudness, not peak: its loudest 400 ms sits SFX_BELOW dB under the voice's
+    integrated loudness (BS.1770, scripts/films/loudness.py);
+  - a soft attack (ATTACK, 10-30 ms) and a low-pass on every effect, so nothing clicks;
+  - side-chain ducking: while the voice speaks the effects drop another DUCK_DB dB (50 ms attack, 300 ms release);
+  - gain to TARGET_LUFS, then a peak limiter 1 dB under PEAK_DBFS (MP3 encoding overshoots), see master();
+  - at the end ffmpeg's ebur128 meter re-measures voice and effects; an effect outside the range fails the build.
+
 Lines are cached in .cache/films by their text and voice settings, so only changed lines are
 paid for. A beat is a moment inside a line, named by the words it falls on ("电流") or by an
 offset in seconds; it is placed by the pauses MiniMax leaves at commas, then by character
 position inside the clause.
 """
-import hashlib, json, os, re, subprocess, sys, wave
+import hashlib, json, os, re, subprocess, sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
 import sfx as fx  # noqa: E402
+import loudness as L  # noqa: E402
 
 SR = fx.SR
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-CACHE = os.path.join(ROOT, ".cache", "films")
+# FILM_CACHE points elsewhere for one-off rebuilds (an A/B against another course's cached lines)
+CACHE = os.environ.get("FILM_CACHE") or os.path.join(ROOT, ".cache", "films")
 PUNCT = "，、：；。！？,.;:!?"
+
+TARGET_LUFS = -16.0
+PEAK_DBFS = -1.5
+# effects, relative to the voice's integrated loudness: SFX_BELOW in the pauses, DUCK_DB lower under speech
+SFX_BELOW = -18.0
+DUCK_DB = 6.0
+DUCK_ATTACK, DUCK_RELEASE = 0.05, 0.30
+ATTACK = 0.015
+SFX_LOWPASS = 6000
+TOLERANCE = 0.75  # dB: two loudness meters (ours, ffmpeg's) and overlapping reverb tails never agree exactly
 SENTENCE_END = "。！？!?"
 
 
@@ -100,6 +120,91 @@ def time_of(cl, idx):
     return cl[-1]["t1"]
 
 
+def place_effects(film, beats, voice, n):
+    """Synthesize each effect, soften it, add the room, and set its level by loudness under the voice."""
+    voice_lufs = L.integrated(voice)
+    bus = np.zeros(n)
+    events = []
+    for e in film.get("sfx", []):
+        at = e["at"]
+        if at not in beats:
+            sys.exit(f"sfx at '{at}': no such beat or line")
+        if "gain" in e:
+            sys.exit(f"sfx at '{at}': 'gain' is gone; every effect sits {SFX_BELOW:+.0f} dB under the voice (docs/AUTHORING.md)")
+        when = beats[at] + e.get("offset", 0)
+        params = {k: v for k, v in e.items() if k not in ("at", "offset", "kind", "send", "attack")}
+        s = fx.soften(fx.KINDS[e["kind"]](**params), min(0.03, max(0.01, e.get("attack", ATTACK))))
+        dry = np.concatenate([s, np.zeros(int(SR * 1.2))])
+        ev = fx.lowpass(dry + fx.room(dry * e.get("send", 0.4)) * 0.8, SFX_LOWPASS)
+        ev *= 10 ** ((voice_lufs + SFX_BELOW - L.momentary(ev).max()) / 20)
+        a = int(when * SR)
+        if a >= n:
+            continue
+        bus[a:a + len(ev)] += ev[: n - a]
+        events.append({"at": at, "kind": e["kind"], "when": when, "dur": len(s) / SR})
+    return bus, events
+
+
+def ducking(voice, hop=0.01):
+    """Gain for the effects bus: −DUCK_DB while the voice speaks, back to 0 in the pauses."""
+    h = int(SR * hop)
+    m = len(voice) // h
+    db = 20 * np.log10(np.sqrt((voice[: m * h].reshape(m, h) ** 2).mean(axis=1)) + 1e-9)
+    loud = db[db > -80]
+    speaking = db > (np.percentile(loud, 95) - 30 if len(loud) else 0)
+    att = 1 - np.exp(-hop / DUCK_ATTACK)
+    rel = 1 - np.exp(-hop / DUCK_RELEASE)
+    g = np.zeros(m)
+    cur = 0.0
+    for i, on in enumerate(speaking):
+        target = -DUCK_DB if on else 0.0
+        cur += (target - cur) * (att if target < cur else rel)
+        g[i] = cur
+    gs = np.interp(np.arange(len(voice)) / SR, (np.arange(m) + 0.5) * hop, g)
+    return 10 ** (gs / 20)
+
+
+def master(mix, out, tmp):
+    """Gain to TARGET_LUFS, a peak limiter that only catches the loudest syllables, then MP3.
+    Limiting shaves a little loudness, so the gain is re-measured and nudged until it lands within 0.2 LU.
+    The limiter sits below PEAK_DBFS because MP3 encoding overshoots peaks by up to about a decibel."""
+    os.makedirs(CACHE, exist_ok=True)
+    raw, lim = tmp + ".f32", tmp + "-limited.f32"
+    gain_db = TARGET_LUFS - L.integrated(mix)
+    try:
+        for _ in range(4):
+            (mix * 10 ** (gain_db / 20)).astype("<f4").tofile(raw)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", raw,
+                            "-af", f"alimiter=limit={10 ** ((PEAK_DBFS - 1.0) / 20):.4f}:attack=5:release=60:level=disabled",
+                            "-f", "f32le", lim], check=True)
+            err = TARGET_LUFS - L.integrated(np.fromfile(lim, dtype="<f4").astype(np.float64))
+            if abs(err) < 0.2:
+                break
+            gain_db += err
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", lim,
+                        "-ar", "44100", "-ac", "1", "-b:a", "64k", out], check=True)
+    finally:
+        for f in (raw, lim):
+            if os.path.exists(f):
+                os.remove(f)
+
+
+def report(voice, effects, events):
+    """Re-measure with ffmpeg: each effect's loudest moment against the voice. Returns how many are out of range."""
+    _, _, voice_i = L.ebur128(voice)
+    ts, ms, _ = L.ebur128(effects)
+    lo, hi = SFX_BELOW - DUCK_DB - TOLERANCE, SFX_BELOW + TOLERANCE
+    print(f"  voice {voice_i:.1f} LUFS integrated; effects relative to it (target {SFX_BELOW - DUCK_DB:+.0f}…{SFX_BELOW:+.0f} dB):")
+    bad = 0
+    for e in events:
+        sel = (ts >= e["when"] + 0.05) & (ts <= e["when"] + e["dur"] + 0.45)
+        rel = (ms[sel].max() if sel.any() else -120) - voice_i
+        ok = lo <= rel <= hi
+        bad += not ok
+        print(f"    {e['when']:6.2f}s  {e['kind']:<6} {e['at']:<10} {rel:+6.1f} dB{'' if ok else '   <-- out of range'}")
+    return bad
+
+
 def line_audio(line, film):
     v = {k: film.get(k) for k in ("voice", "speed", "pitch", "emotion")}
     v["speed"] = line.get("speed", v["speed"] or 1.0)
@@ -163,39 +268,20 @@ def build(d):
         a = int(start * SR)
         voice[a:a + len(x)] += x
 
-    dry = np.zeros(n)
-    send = np.zeros(n)
-    for e in film.get("sfx", []):
-        at = e["at"]
-        base = beats.get(at)
-        if base is None:
-            sys.exit(f"sfx at '{at}': no such beat or line")
-        when = base + e.get("offset", 0)
-        params = {k: v for k, v in e.items() if k not in ("at", "offset", "kind", "gain", "send")}
-        s = fx.KINDS[e["kind"]](**params) * e.get("gain", 0.2)
-        a = int(when * SR)
-        dry[a:a + len(s)] += s[: n - a]
-        send[a:a + len(s)] += s[: n - a] * e.get("send", 0.4)
-    effects = dry + fx.room(send) * 0.8
-    mix = voice * 0.9 + effects
-    mix = np.tanh(mix * 1.1) / np.tanh(1.1)
-    mix = mix[: int(total * SR)]
+    effects, events = place_effects(film, beats, voice, n)
+    gain = ducking(voice)
+    effects *= gain
+    mix = (voice + effects)[: int(total * SR)]
 
-    # one temp file per film: several films may be built at once
-    tmp = os.path.join(CACHE, "mix-" + hashlib.sha1(d.encode()).hexdigest()[:10] + ".wav")
-    os.makedirs(CACHE, exist_ok=True)
-    with wave.open(tmp, "wb") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(SR)
-        w.writeframes((np.clip(mix, -1, 1) * 32767).astype("<i2").tobytes())
     out = os.path.join(d, "audio.mp3")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100",
-                    "-ac", "1", "-b:a", "64k", out], check=True)
-    os.remove(tmp)
+    # one temp file per film: several films may be built at once
+    master(mix, out, os.path.join(CACHE, "mix-" + hashlib.sha1(d.encode()).hexdigest()[:10]))
+    problems = report(voice, effects, events)
     timing = {"duration": round(total, 3), "lines": lines, "beats": beats, "captions": captions}
     json.dump(timing, open(os.path.join(d, "timing.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"{out}: {total:.1f}s, {os.path.getsize(out) // 1024} KB, {len(lines)} lines, {len(beats)} beats")
+    print(f"{out}: {total:.1f}s, {os.path.getsize(out) // 1024} KB, {len(lines)} lines, {len(beats)} beats, {len(events)} effects")
+    if problems:
+        sys.exit(f"{problems} effect(s) outside {SFX_BELOW - DUCK_DB:+.0f}…{SFX_BELOW:+.0f} dB of the voice: fewer, further apart, or off speech")
 
 
 if __name__ == "__main__":
