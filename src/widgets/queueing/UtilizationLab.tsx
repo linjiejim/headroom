@@ -43,7 +43,7 @@ export function UtilizationLab({ compact }: { /** Shorter version for the home p
   return (
     <Lab
       title="一台服务器前的队伍"
-      hint={compact ? undefined : "拖动利用率。动画放慢了 4 倍：每个点是一个请求，平均要处理 100 毫秒。右图的圆点是仿真结果，虚线是公式。"}
+      hint={compact ? undefined : "拖动利用率。动画放慢了 4 倍：每个点是一个请求，平均要处理 100 毫秒。曲线图上的圆点是仿真结果，虚线是公式。"}
       actions={<PlayButton playback={playback} />}
       onReset={() => setRho(0.8)}
     >
@@ -52,7 +52,7 @@ export function UtilizationLab({ compact }: { /** Shorter version for the home p
           <QueueScene run={run} t={now} serverSub={() => `利用率 ${percent(rho)}`} />
           <Plot
             height={compact ? 180 : 210}
-            x={{ min: 0, max: 1, label: "利用率", format: (v) => `${Math.round(v * 100)}%`, ticks: [0, 0.2, 0.4, 0.6, 0.8, 1] }}
+            x={{ min: 0, max: 1, label: "利用率", format: (v) => `${Math.round(v * 100)}%`, ticks: [0, 0.2, 0.4, 0.6, 0.8] }}
             y={{ min: 0, max: 2000, label: "平均响应时间 (ms)" }}
             series={[{ fn: (x) => (x < 1 ? (S / (1 - x)) * 1000 : Number.NaN), label: "理论 S/(1−ρ)", color: trace.latency, dashed: true }]}
             markers={[
