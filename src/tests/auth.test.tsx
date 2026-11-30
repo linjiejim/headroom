@@ -1,5 +1,5 @@
 /**
- * Shardwork's sign-in and progress sync against the real account service (worker/, in-memory SQLite):
+ * Headroom's sign-in and progress sync against the real account service (worker/, in-memory SQLite):
  * login button and lesson prompt, the round trip to the account center, guest progress merge, sync,
  * refusing return codes this tab did not ask for, sign-out.
  */
@@ -26,7 +26,7 @@ let inFlight = 0
 function installAccountService(opts: { patchDelayMs?: number } = {}) {
   const { db, close } = createSqliteD1(":memory:")
   closers.push(close)
-  const env: Env = { DB: db, APPS: { shardwork: { name: "Shardwork", origins: [window.location.origin] } } }
+  const env: Env = { DB: db, APPS: { headroom: { name: "Headroom", origins: [window.location.origin] } } }
 
   // paths listed here fail like a dropped connection; PATCH can be slowed down so requests would overlap
   const offline = new Set<string>()
@@ -81,7 +81,7 @@ function installAccountService(opts: { patchDelayMs?: number } = {}) {
     const verifier = randomToken(32)
     const redirectUri = `${window.location.origin}/`
     const authorize = `${ACCOUNT}/authorize?${new URLSearchParams({
-      app: "shardwork",
+      app: "headroom",
       redirect_uri: redirectUri,
       state: randomToken(16),
       code_challenge: await pkceChallenge(verifier),
@@ -93,7 +93,7 @@ function installAccountService(opts: { patchDelayMs?: number } = {}) {
       new Request(`${ACCOUNT}/v1/token`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Origin: window.location.origin },
-        body: JSON.stringify({ app: "shardwork", code, code_verifier: verifier, redirect_uri: redirectUri }),
+        body: JSON.stringify({ app: "headroom", code, code_verifier: verifier, redirect_uri: redirectUri }),
       }),
       env,
     )
@@ -104,7 +104,7 @@ function installAccountService(opts: { patchDelayMs?: number } = {}) {
     const r = await db
       .prepare(
         `SELECT p.item_key FROM progress p JOIN users u ON u.id = p.user_id
-         WHERE u.username_lower = ? AND p.app = 'shardwork' ORDER BY p.item_key`,
+         WHERE u.username_lower = ? AND p.app = 'headroom' ORDER BY p.item_key`,
       )
       .bind(username)
       .all<{ item_key: string }>()
@@ -139,11 +139,11 @@ function loadPage(url: URL | string, route = "/learn/queueing/utilization") {
   return renderApp(route)
 }
 
-const localDone = () => Object.keys(JSON.parse(localStorage.getItem("shardwork:done") ?? "{}")).sort()
+const localDone = () => Object.keys(JSON.parse(localStorage.getItem("headroom:done") ?? "{}")).sort()
 
 function signInBrowserAs(acc: { token: string; user: unknown }) {
-  localStorage.setItem("shardwork:token", acc.token)
-  localStorage.setItem("shardwork:user", JSON.stringify(acc.user))
+  localStorage.setItem("headroom:token", acc.token)
+  localStorage.setItem("headroom:user", JSON.stringify(acc.user))
 }
 
 beforeEach(() => {
@@ -212,7 +212,7 @@ describe("optional sign-in & cloud sync", () => {
     await waitFor(() => expect(svc.navigations).toHaveLength(1))
     const authorize = new URL(svc.navigations[0])
     expect(`${authorize.origin}${authorize.pathname}`).toBe(`${ACCOUNT}/authorize`)
-    expect(authorize.searchParams.get("app")).toBe("shardwork")
+    expect(authorize.searchParams.get("app")).toBe("headroom")
     expect(authorize.searchParams.get("redirect_uri")).toBe(`${window.location.origin}/`)
     expect(authorize.searchParams.get("code_challenge_method")).toBe("S256")
     expect(document.querySelector('input[type="password"]')).toBeNull()
@@ -254,7 +254,7 @@ describe("optional sign-in & cloud sync", () => {
     await waitFor(() => expect(screen.getAllByText("这个登录链接已失效，请重新登录").length).toBeGreaterThan(0))
     // refused in the browser, before the server's PKCE check would also refuse it
     expect(exchanges()).toBe(0)
-    expect(localStorage.getItem("shardwork:token")).toBeNull()
+    expect(localStorage.getItem("headroom:token")).toBeNull()
   })
 
   it("keeps guest progress when the first merge fails, and uploads it on the next load", async () => {
@@ -287,7 +287,7 @@ describe("optional sign-in & cloud sync", () => {
       expect(await svc.serverDone("flaky_net")).toEqual(["request-life/anatomy", "request-life/latency-numbers"]),
     )
     expect(localDone()).toEqual(["request-life/anatomy", "request-life/latency-numbers"])
-    expect(localStorage.getItem("shardwork:progress-pending")).toBeNull()
+    expect(localStorage.getItem("headroom:progress-pending")).toBeNull()
   })
 
   it("sends one progress update at a time and ends with the server matching the last click", async () => {
@@ -301,7 +301,7 @@ describe("optional sign-in & cloud sync", () => {
       act(() => setLessonDone("queueing/utilization", i % 2 === 0))
       await new Promise((r) => setTimeout(r, 15))
     }
-    await waitFor(() => expect(localStorage.getItem("shardwork:progress-pending")).toBeNull(), { timeout: 2000 })
+    await waitFor(() => expect(localStorage.getItem("headroom:progress-pending")).toBeNull(), { timeout: 2000 })
     expect(svc.patches.maxInFlight).toBe(1)
     expect(await svc.serverDone("fast_clicker")).toEqual(["queueing/utilization"])
     expect(localDone()).toEqual(["queueing/utilization"])
@@ -321,9 +321,9 @@ describe("optional sign-in & cloud sync", () => {
     await waitFor(() => expect(svc.navigations).toHaveLength(1))
     const out = new URL(svc.navigations[0])
     expect(`${out.origin}${out.pathname}`).toBe(`${ACCOUNT}/logout`)
-    expect(out.searchParams.get("app")).toBe("shardwork")
+    expect(out.searchParams.get("app")).toBe("headroom")
     expect(out.searchParams.get("return_to")).toBe(window.location.href)
-    expect(localStorage.getItem("shardwork:token")).toBeNull()
+    expect(localStorage.getItem("headroom:token")).toBeNull()
     // the site token is revoked on the server
     const me = await handleRequest(new Request(`${ACCOUNT}/v1/me`, { headers: { Authorization: `Bearer ${acc.token}` } }), svc.env)
     expect(me.status).toBe(401)

@@ -4,9 +4,9 @@
  * .worker.sqlite at the repo root. No Cloudflare account needed.
  *
  * Optional env vars:
- *   PORT=8787                (Shardwork's `npm run dev:worker` passes 8797, so Ohmwork's can run beside it)
+ *   PORT=8787                (Headroom's `npm run dev:worker` passes 8797, so Ohmwork's can run beside it)
  *   DB_FILE=/path/to/local.sqlite
- *   APPS='{"shardwork":{"name":"Shardwork","origins":["http://localhost:5283"]}}'   # site registry (JSON)
+ *   APPS='{"headroom":{"name":"Headroom","origins":["http://localhost:5283"]}}'   # site registry (JSON)
  */
 import http from "node:http"
 import path from "node:path"
@@ -23,7 +23,7 @@ const { db: DB, close: closeDb } = createSqliteD1(dbFile)
 const env = {
   DB,
   APPS: process.env.APPS || {
-    shardwork: { name: "Shardwork", origins: ["http://localhost:5283", "http://127.0.0.1:5283"] },
+    headroom: { name: "Headroom", origins: ["http://localhost:5283", "http://127.0.0.1:5283"] },
   },
 }
 

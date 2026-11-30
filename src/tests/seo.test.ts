@@ -28,8 +28,8 @@ describe("site pages", () => {
   })
 
   it("names a lesson after itself", () => {
-    expect(pageMeta("/learn/queueing/utilization")?.title).toBe("利用率与等待：80% 那条线 · Shardwork")
-    expect(pageMeta("/learn/queueing/utilization/")?.title).toBe("利用率与等待：80% 那条线 · Shardwork")
+    expect(pageMeta("/learn/queueing/utilization")?.title).toBe("利用率与等待：80% 那条线 · Headroom")
+    expect(pageMeta("/learn/queueing/utilization/")?.title).toBe("利用率与等待：80% 那条线 · Headroom")
     expect(pageMeta("/learn/queueing/nope")).toBeUndefined()
   })
 })
@@ -37,7 +37,7 @@ describe("site pages", () => {
 describe("page HTML", () => {
   it("retitles the real index.html with canonical URL and share card", () => {
     const html = pageHtml(indexHtml, pageMeta("/learn/queueing/utilization"))
-    expect(html).toContain("<title>利用率与等待：80% 那条线 · Shardwork</title>")
+    expect(html).toContain("<title>利用率与等待：80% 那条线 · Headroom</title>")
     expect(html.match(/<title>/g)).toHaveLength(1)
     expect(html.match(/<meta name="description"/g)).toHaveLength(1)
     expect(html).toContain(`<link rel="canonical" href="${SITE.origin}/learn/queueing/utilization" />`)
@@ -89,7 +89,7 @@ describe("page HTML", () => {
   it("keeps a lesson that is still being written out of search, with its share card intact", () => {
     const html = pageHtml(indexHtml, pageMeta("/learn/cases/chat"), { noindex: true })
     expect(html).toContain('<meta name="robots" content="noindex" />')
-    expect(html).toContain("<title>聊天 · Shardwork</title>")
+    expect(html).toContain("<title>聊天 · Headroom</title>")
     expect(html).toContain("og:title")
   })
 })

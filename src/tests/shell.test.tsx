@@ -139,11 +139,11 @@ describe("appearance", () => {
 describe("page title", () => {
   it("names the page in the browser tab", () => {
     renderShell("/learn/queueing/utilization")
-    expect(document.title).toBe("利用率与等待：80% 那条线 · Shardwork")
+    expect(document.title).toBe("利用率与等待：80% 那条线 · Headroom")
   })
 
   it("says so when there is no such page", () => {
     renderShell("/learn/queueing/nope")
-    expect(document.title).toBe("没有这个页面 · Shardwork")
+    expect(document.title).toBe("没有这个页面 · Headroom")
   })
 })

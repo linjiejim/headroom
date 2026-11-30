@@ -1,6 +1,6 @@
 # 公共底座
 
-Shardwork 是系列课的第二门，底座从 Ohmwork **复制**过来，没有抽成公共包：两个线上仓库同时改风险大，先让第二门课跑通，再看哪些真的能共用。这份文件为以后抽包准备，写清三件事：哪些是复制来的、在这里改了什么、哪些是这门课自己的。
+Headroom 是系列课的第二门，底座从 Ohmwork **复制**过来，没有抽成公共包：两个线上仓库同时改风险大，先让第二门课跑通，再看哪些真的能共用。这份文件为以后抽包准备，写清三件事：哪些是复制来的、在这里改了什么、哪些是这门课自己的。
 
 - 来源：`linjiejim/ohmwork` 的 `aea0a01`（feat(auth): 可选登录与学习进度云同步，2026-11）。
 - 本仓库的提交 `ffa9fd7` 是原样复制、一个字没改的快照；之后的提交才是改动。看公共部分改了什么：
@@ -38,7 +38,7 @@ Shardwork 是系列课的第二门，底座从 Ohmwork **复制**过来，没有
 | `scripts/audit-layout.js` | 版面检查 | 无 |
 | `scripts/og-image.mjs` | 分享图、图标 | 品牌名和标志读 `site.config.ts` |
 | `src/tests/design/`、`setup.ts`、`shell.test.tsx`、`seo.test.ts`、`films.test.tsx`、`lessons.test.tsx`、`auth.test.tsx` | 设计守卫和测试 | 课名、存储键、app id 换成本课；课程冒烟测试要求至少 2 道小测、以「小结」结尾、第一阶段写全 |
-| `worker/`（只有 `src/`、`migrations/`、`dev-server.mjs`、`sqlite-d1.*`） | 共用账号服务的代码副本 | 只用于 `npm run dev:worker` 本地联调和 `auth.test.tsx`；默认登记 `shardwork`、端口 8797。**不从这里部署**，没有 `wrangler.toml` |
+| `worker/`（只有 `src/`、`migrations/`、`dev-server.mjs`、`sqlite-d1.*`） | 共用账号服务的代码副本 | 只用于 `npm run dev:worker` 本地联调和 `auth.test.tsx`；默认登记 `headroom`、端口 8797。**不从这里部署**，没有 `wrangler.toml` |
 | `.github/workflows-disabled/deploy.yml` | GitHub Pages 部署 | 放在不生效的目录里，仓库私有期间不启用 |
 | `design-guard.config.json`、`components.json`、`tsconfig.json`、`index.html`、`public/` | 配置和静态文件 | 品牌、标志、域名 |
 
@@ -56,7 +56,7 @@ Shardwork 是系列课的第二门，底座从 Ohmwork **复制**过来，没有
 
 ## 二、这门课的配置
 
-`src/site/site.config.ts`：名字、线上地址（预计 `https://shardwork.linjiejim.com`）、标题和描述、存储键前缀 `shardwork`、账号 app id `shardwork`、仓库、作者、标志的路径、开发端口 5283（Ohmwork 是 5273）、本地账号服务端口 8797（Ohmwork 是 8787）。
+`src/site/site.config.ts`：名字、线上地址（预计 `https://headroom.linjiejim.com`）、标题和描述、存储键前缀 `headroom`、账号 app id `headroom`、仓库、作者、标志的路径、开发端口 5283（Ohmwork 是 5273）、本地账号服务端口 8797（Ohmwork 是 8787）。
 
 ## 三、这门课自己的
 

@@ -1,7 +1,7 @@
 {
-  "name": "shardwork",
+  "name": "headroom",
   "version": "0.1.0",
-  "description": "Shardwork · 交互式系统设计课",
+  "description": "Headroom · 交互式系统设计课",
   "scripts": {
     "dev": "vite",
     "dev:worker": "PORT=8797 node worker/dev-server.mjs",

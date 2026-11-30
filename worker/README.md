@@ -14,7 +14,7 @@ npm run dev:worker    # 账号中心 http://127.0.0.1:8797（Ohmwork 的本地�
 npm run dev:account   # 站点 http://localhost:5283，VITE_ACCOUNT_BASE 指向上面的本地账号中心
 ```
 
-本地账号中心默认只登记了 `shardwork`（`http://localhost:5283`、`http://127.0.0.1:5283`），要改就设环境变量 `APPS`（JSON）。
+本地账号中心默认只登记了 `headroom`（`http://localhost:5283`、`http://127.0.0.1:5283`），要改就设环境变量 `APPS`（JSON）。
 
 只跑 `npm run dev` 时没有 `VITE_ACCOUNT_BASE`，站点是纯本地模式：进度存在浏览器里，侧栏和课程页都不出现登录入口。
 
@@ -23,9 +23,11 @@ npm run dev:account   # 站点 http://localhost:5283，VITE_ACCOUNT_BASE 指向�
 在 Ohmwork 仓库 `worker/wrangler.toml` 加一段登记，再 `npx wrangler deploy`：
 
 ```toml
-[vars.APPS.shardwork]
-name = "Shardwork"
-origins = ["https://shardwork.linjiejim.com", "http://localhost:5283"]
+[vars.APPS.headroom]
+name = "Headroom"
+origins = ["https://headroom.linjiejim.com"]
 ```
+
+照 Ohmwork 的约定，线上只登记线上地址，不登记 localhost；本地联调用上面的 `npm run dev:worker`，它自己登记了本地地址。
 
 然后在本仓库 Settings → Variables → Actions 加 `VITE_ACCOUNT_BASE = https://account.jimlin.me`，重新部署站点，登录入口才会出现。

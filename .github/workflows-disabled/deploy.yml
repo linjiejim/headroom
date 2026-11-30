@@ -1,8 +1,8 @@
-# GitHub Pages: https://shardwork.linjiejim.com (planned)
+# GitHub Pages: https://headroom.linjiejim.com (planned)
 # NOT ACTIVE: this file sits outside .github/workflows/ on purpose while the repo is private and no domain is set.
 # To turn it on: git mv .github/workflows-disabled/deploy.yml .github/workflows/deploy.yml, enable Pages
 # (source: GitHub Actions) in the repo settings, bind the custom domain, add the DNS record
-# CNAME shardwork → linjiejim.github.io. at DNSPod.
+# CNAME headroom → linjiejim.github.io. at DNSPod.
 # Pull requests run the checks only; a push to main also deploys.
 name: Deploy
 
