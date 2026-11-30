@@ -5,15 +5,13 @@ import { isWritten } from "./written"
 
 /*
  * Which lessons the learner has finished. Kept in localStorage on this device;
- * when signed in, src/auth/store.ts mirrors changes to Cloudflare D1 and merges
- * across devices without delaying local interaction.
+ * when signed in, src/auth/store.ts hands it to jim-learn's client, which mirrors
+ * changes to the account center and merges across devices without delaying local
+ * interaction. Lesson keys ("queueing/utilization") are the account's keys as they are.
  */
 const KEY = `${SITE.storageKey}:done`
-const OWNER_KEY = `${SITE.storageKey}:progress-owner`
-const PENDING_KEY = `${SITE.storageKey}:progress-pending`
 
 export type DoneMap = Record<string, number>
-export type PendingChanges = Record<string, number | null>
 
 let cache: DoneMap | null = null
 let cacheRaw: string | null = null
@@ -79,45 +77,9 @@ export function readDoneSnapshot(): DoneMap {
   return { ...read() }
 }
 
-export function readProgressOwner(): string | null {
-  try {
-    return localStorage.getItem(OWNER_KEY)
-  } catch {
-    return null
-  }
-}
-
-export function setProgressOwner(owner: string | null) {
-  try {
-    if (owner) localStorage.setItem(OWNER_KEY, owner)
-    else localStorage.removeItem(OWNER_KEY)
-  } catch {
-    // ignore storage errors
-  }
-}
-
 /** Replace local progress from the server without re-emitting local change events. */
-export function replaceProgress(done: DoneMap, owner: string) {
-  setProgressOwner(owner)
+export function replaceProgress(done: DoneMap) {
   write({ ...done })
-}
-
-export function readPendingChanges(): PendingChanges {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(PENDING_KEY) ?? "{}")
-    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? (parsed as PendingChanges) : {}
-  } catch {
-    return {}
-  }
-}
-
-export function writePendingChanges(changes: PendingChanges) {
-  try {
-    if (Object.keys(changes).length === 0) localStorage.removeItem(PENDING_KEY)
-    else localStorage.setItem(PENDING_KEY, JSON.stringify(changes))
-  } catch {
-    // ignore storage errors
-  }
 }
 
 export function onLocalProgressChange(cb: (key: string, value: number | null) => void) {

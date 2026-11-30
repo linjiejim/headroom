@@ -15,7 +15,7 @@ export const SITE = {
   image: "/og.png",
   /** Prefix for localStorage / sessionStorage keys ("headroom:done"), so courses on one origin never mix. */
   storageKey: "headroom",
-  /** This site's id in the shared account service (worker/README.md, [vars.APPS] in the deployed wrangler.toml). */
+  /** This site's id in the shared account service (jim-learn's courses.ts). */
   accountApp: "headroom",
   repo: "https://github.com/linjiejim/headroom",
   author: { name: "Jim Lin", url: "https://jimlin.me" },
@@ -26,6 +26,4 @@ export const SITE = {
   mark: "M4.5 15.5A7.5 7.5 0 0 1 19.5 15.5M12 15.5L15.5 10.5",
   /** `npm run dev`. Ohmwork uses 5273; every course in the series gets its own. */
   devPort: 5283,
-  /** `npm run dev:worker`, the local account service. Ohmwork's runs on 8787. */
-  accountDevPort: 8797,
 } as const

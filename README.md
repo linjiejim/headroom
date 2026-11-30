@@ -47,14 +47,14 @@ npm test           # 课程冒烟测试 + 仿真对理论 + 设计守卫 + 账�
 
 ### 登录与进度同步（可选）
 
-默认是纯本地模式：学习进度存在浏览器里，不显示登录入口。账号是 Jim 各站点共用的一套（`https://account.jimlin.me`），协议见 Ohmwork 的 `worker/README.md`。本地联调：
+默认是纯本地模式：学习进度存在浏览器里，不显示登录入口。账号是 Jim 各门课共用的一套（`https://account.jimlin.me`）。账号服务、协议和这里用的客户端核心都在 [jim-learn](https://github.com/linjiejim/jim-learn)；本仓库只有 `src/auth/`：界面、文案和进度的对接。本地联调：
 
 ```bash
-npm run dev:worker    # 本地账号中心 http://127.0.0.1:8797
-npm run dev:account   # 站点连上它
+npm run dev           # 纯本地，不连账号服务
+npm run dev:account   # 同上，再起一个本地账号中心 http://127.0.0.1:8787 并连上它（jim-learn 带的 jim-learn-account，数据存在 .account.sqlite）
 ```
 
-线上开通的步骤写在 [`worker/README.md`](worker/README.md)。
+线上开通：jim-learn 的 `courses.ts` 已经登记了 Headroom，从 jim-learn 部署一次账号服务；站点上线后在仓库变量里设 `VITE_ACCOUNT_BASE = https://account.jimlin.me`，构建时带上它。
 
 ## 内容
 
@@ -82,7 +82,6 @@ src/
   auth/          可选登录与进度同步客户端
   components/ui/ jim-uiux 设计系统组件
   tests/         课程冒烟测试、仿真对理论、设计守卫、账号与同步测试
-worker/          共用账号服务的本地副本（只用于联调和测试，不从这里部署）
 scripts/films/   配音、音效、混音和响度自检
 docs/
   AUTHORING.md   怎么写一节课、怎么写交互组件、配音动画和混音规则
