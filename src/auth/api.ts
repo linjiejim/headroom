@@ -18,7 +18,7 @@ export function getAccountBase(): string {
   const configured = (import.meta.env.VITE_ACCOUNT_BASE as string | undefined)?.trim()
   if (configured) return configured.replace(/\/+$/, "")
   // Without VITE_ACCOUNT_BASE sign-in is off and the site stays local-only, in development too:
-  // `npm run dev:account` sets it to the local account service that `npm run dev:worker` starts.
+  // `npm run dev:account` starts a local account center and sets it.
   return ""
 }
 

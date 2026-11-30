@@ -26,6 +26,4 @@ export const SITE = {
   mark: "M4.5 15.5A7.5 7.5 0 0 1 19.5 15.5M12 15.5L15.5 10.5",
   /** `npm run dev`. Ohmwork uses 5273; every course in the series gets its own. */
   devPort: 5283,
-  /** `npm run dev:worker`, jim-learn's local account service. Ohmwork's runs on 8787. */
-  accountDevPort: 8797,
 } as const

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Page } from "@/components/ui/page"
 import { StateView } from "@/components/ui/state"
 import { startLogin, useAuth } from "@/auth/store"
+import { accountText } from "@/auth/text"
 import { LESSONS, chapterPath, findLesson, lessonPath, type Level } from "@/curriculum/curriculum"
 import { setLessonDone, useProgress } from "@/curriculum/progress"
 import { TocContext, mdxComponents } from "@/mdx/components"
@@ -151,9 +152,9 @@ export function LessonPage() {
                   onClick={() => void startLogin()}
                   className="text-foreground underline decoration-input underline-offset-4 transition-colors duration-(--duration-fast) hover:decoration-foreground"
                 >
-                  登录
+                  {accountText.lessonSignIn}
                 </button>
-                后可以保存学习进度
+                {accountText.lessonSignInRest}
               </p>
             )}
             {/* a lesson still being written has nothing to finish */}

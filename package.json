@@ -4,12 +4,11 @@
   "description": "Headroom · 交互式系统设计课",
   "scripts": {
     "dev": "vite",
-    "dev:worker": "PORT=8797 jim-learn-account",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "dev:account": "VITE_ACCOUNT_BASE=http://127.0.0.1:8797 vite"
+    "dev:account": "jim-learn-account vite"
   },
   "private": true,
   "type": "module",

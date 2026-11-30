@@ -4,6 +4,7 @@ import { notify } from "@/components/ui/toast"
 import { SITE } from "@/site/site.config"
 import { onLocalProgressChange, readDoneSnapshot, replaceProgress } from "@/curriculum/progress"
 import { getAccountBase, getAppId, isSyncEnabled } from "./api"
+import { accountText } from "./text"
 
 /*
  * Optional sign-in through Jim's shared account center, and progress sync for this site. The sign-in round trip,
@@ -44,29 +45,29 @@ function publish() {
 }
 
 export function displayName(user: PublicUser): string {
-  return user.username || "学习者"
+  return user.username || accountText.learner
 }
 
 function tell(notice: AccountNotice) {
+  const t = accountText
   switch (notice.type) {
     case "storage-blocked":
-      return notify.error("浏览器禁止了本地存储，无法登录")
+      return notify.error(t.storageBlocked)
     case "signed-in":
-      return notify.success(notice.synced ? "已登录，学习进度已同步" : "已登录，本地进度稍后自动上传")
+      return notify.success(notice.synced ? t.signedInSynced : t.signedInPending)
     case "link-expired":
-      return notify.error("这个登录链接已失效，请重新登录")
+      return notify.error(t.linkExpired)
     case "sign-in-failed":
-      return notify.error(
-        notice.error.status === 0 ? "无法连接到账号服务，请检查网络后重试" : (notice.error.serverMessage ?? "登录失败，请重新登录"),
-      )
+      // the account center's own error text is Chinese only: say it in this page's words instead
+      return notify.error(notice.error.status === 0 ? t.unreachable : t.signInFailed)
     case "session-expired":
-      return notify.warning(notice.during === "sync" ? "登录状态已过期，进度已保存在本地" : "登录状态已过期，请重新登录")
+      return notify.warning(notice.during === "sync" ? t.expiredSaved : t.expired)
     case "synced":
-      return notify.success("学习进度已同步")
+      return notify.success(t.progressSynced)
     case "sync-failed":
-      return notify.error("同步失败，请检查网络后重试")
+      return notify.error(t.syncFailed)
     case "signed-out-offline":
-      return notify.info("已退出登录，本地进度仍保留")
+      return notify.info(t.signedOut)
   }
 }
 

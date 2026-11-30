@@ -7,6 +7,7 @@ import { Kbd } from "@/components/ui/kbd"
 import { IconButton } from "@/components/ui/button"
 import { AccountDialog } from "@/auth/AccountDialog"
 import { displayName, initAuth, openAccountDialog, startLogin, useAuth } from "@/auth/store"
+import { accountText } from "@/auth/text"
 import { resolveAppearance, useAppearance } from "@/lib/appearance"
 import { LESSONS, STAGES, chapterPath, lessonPath } from "@/curriculum/curriculum"
 import { useProgress } from "@/curriculum/progress"
@@ -139,7 +140,7 @@ function AccountFooterEntry() {
       >
         <User className="size-4 shrink-0 text-muted-foreground" />
         <span className="min-w-0 flex-1 truncate text-left">{label}</span>
-        {auth.syncState === "offline" && <CloudOff className="size-3.5 shrink-0 text-warning" aria-label="离线" />}
+        {auth.syncState === "offline" && <CloudOff className="size-3.5 shrink-0 text-warning" aria-label={accountText.offline} />}
       </button>
     )
   }
@@ -150,7 +151,7 @@ function AccountFooterEntry() {
       className="flex h-(--nav-item-h) w-full items-center gap-2 rounded-md px-2 text-body text-muted-foreground transition-colors duration-(--duration-fast) hover:bg-accent hover:text-foreground"
     >
       <User className="size-4 shrink-0" />
-      <span className="truncate">登录同步进度</span>
+      <span className="truncate">{accountText.signIn}</span>
     </button>
   )
 }
