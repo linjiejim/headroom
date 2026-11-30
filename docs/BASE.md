@@ -38,7 +38,7 @@ Headroom 是系列课的第二门，底座从 Ohmwork **复制**过来，没有�
 | `scripts/audit-layout.js` | 版面检查 | 无 |
 | `scripts/og-image.mjs` | 分享图、图标 | 品牌名和标志读 `site.config.ts` |
 | `src/tests/design/`、`setup.ts`、`shell.test.tsx`、`seo.test.ts`、`films.test.tsx`、`lessons.test.tsx`、`auth.test.tsx` | 设计守卫和测试 | 课名、存储键、app id 换成本课；课程冒烟测试要求至少 2 道小测、以「小结」结尾、第一阶段写全 |
-| `worker/`（只有 `src/`、`migrations/`、`dev-server.mjs`、`sqlite-d1.*`） | 共用账号服务的代码副本 | 只用于 `npm run dev:worker` 本地联调和 `auth.test.tsx`；默认登记 `headroom`、端口 8797。**不从这里部署**，没有 `wrangler.toml` |
+| ~~`worker/`~~ | 共用账号服务的代码副本 | 已删掉：账号服务、客户端核心和测试工具改由 [jim-learn](https://github.com/linjiejim/jim-learn) 提供（`npm run dev:worker` 跑它的 `jim-learn-account`，`auth.test.tsx` 用 `jim-learn/testing`），`src/auth/` 只剩界面、文案和进度的对接 |
 | `.github/workflows-disabled/deploy.yml` | GitHub Pages 部署 | 放在不生效的目录里，仓库私有期间不启用 |
 | `design-guard.config.json`、`components.json`、`tsconfig.json`、`index.html`、`public/` | 配置和静态文件 | 品牌、标志、域名 |
 

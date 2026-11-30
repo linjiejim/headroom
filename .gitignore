@@ -6,9 +6,7 @@ dist/
 .env
 .env.*
 !.env.example
-.worker.sqlite*
+# npm run dev:worker (jim-learn's local account service)
+.account.sqlite*
 *.tsbuildinfo
 *.local
-worker/.wrangler/
-worker/.dev.vars
-worker/.env

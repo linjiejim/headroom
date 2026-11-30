@@ -4,7 +4,7 @@
   "description": "Headroom · 交互式系统设计课",
   "scripts": {
     "dev": "vite",
-    "dev:worker": "PORT=8797 node worker/dev-server.mjs",
+    "dev:worker": "PORT=8797 jim-learn-account",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
@@ -19,6 +19,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
+    "jim-learn": "file:../../../../../../../../../../tmp/jim-learn-pack/jim-learn-0.1.0.tgz",
     "katex": "^0.16.47",
     "lucide-react": "^1.78.0",
     "radix-ui": "^1.8.1",

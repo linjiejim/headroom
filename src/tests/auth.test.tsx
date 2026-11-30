@@ -1,11 +1,12 @@
 /**
- * Headroom's sign-in and progress sync against the real account service (worker/, in-memory SQLite):
+ * Headroom's sign-in and progress sync against the real account service (jim-learn/testing, in-memory SQLite):
  * login button and lesson prompt, the round trip to the account center, guest progress merge, sync,
  * refusing return codes this tab did not ask for, sign-out.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react"
 import { MemoryRouter, Route, Routes } from "react-router-dom"
+import { createTestAccountService, type TestAccountService } from "jim-learn/testing"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { Toaster } from "@/components/ui/toast"
 import { setAccountBaseForTest } from "@/auth/api"
@@ -13,37 +14,30 @@ import { resetAuthForTest, setExternalNavigatorForTest } from "@/auth/store"
 import { setLessonDone } from "@/curriculum/progress"
 import { LessonPage } from "@/site/LessonPage"
 import { Shell } from "@/site/Shell"
-import { createSqliteD1 } from "../../worker/sqlite-d1.mjs"
-import { handleRequest } from "../../worker/src/app"
-import { pkceChallenge, randomToken } from "../../worker/src/crypto"
-import type { Env } from "../../worker/src/types"
 
 const ACCOUNT = "https://account.test"
-const closers: (() => void)[] = []
+const services: TestAccountService[] = []
 /** Requests to the account service still running; teardown waits for them (see afterEach). */
 let inFlight = 0
 
 function installAccountService(opts: { patchDelayMs?: number } = {}) {
-  const { db, close } = createSqliteD1(":memory:")
-  closers.push(close)
-  const env: Env = { DB: db, APPS: { headroom: { name: "Headroom", origins: [window.location.origin] } } }
+  const svc = createTestAccountService({
+    base: ACCOUNT,
+    apps: { headroom: { name: "Headroom", origins: [window.location.origin] } },
+  })
+  services.push(svc)
 
-  // paths listed here fail like a dropped connection; PATCH can be slowed down so requests would overlap
-  const offline = new Set<string>()
+  // paths listed in svc.offline fail like a dropped connection; PATCH can be slowed down so requests would overlap
   const patches = { inFlight: 0, maxInFlight: 0 }
   const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     inFlight++
     try {
-      const req = new Request(input, init)
-      // what the browser adds to a cross-origin fetch
-      req.headers.set("Origin", window.location.origin)
-      if (offline.has(new URL(req.url).pathname)) throw new TypeError("Failed to fetch")
-      if (req.method !== "PATCH") return await handleRequest(req, env)
+      if (init?.method !== "PATCH") return await svc.fetch(input, init)
       patches.inFlight++
       patches.maxInFlight = Math.max(patches.maxInFlight, patches.inFlight)
       try {
         if (opts.patchDelayMs) await new Promise((r) => setTimeout(r, opts.patchDelayMs))
-        return await handleRequest(req, env)
+        return await svc.fetch(input, init)
       } finally {
         patches.inFlight--
       }
@@ -58,60 +52,18 @@ function installAccountService(opts: { patchDelayMs?: number } = {}) {
   const navigations: string[] = []
   setExternalNavigatorForTest((url) => navigations.push(url))
 
-  /** What the visitor does on the account center page for this sign-in request; returns where it sends them. */
-  const accountCenter = async (authorizeUrl: string, form: Record<string, string>) => {
-    const q = new URL(authorizeUrl).searchParams
-    const fields = Object.fromEntries(
-      ["app", "redirect_uri", "state", "code_challenge", "code_challenge_method"].map((k) => [k, q.get(k) ?? ""]),
-    )
-    const res = await handleRequest(
-      new Request(`${ACCOUNT}/authorize`, {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded", Origin: ACCOUNT },
-        body: new URLSearchParams({ ...fields, ...form }).toString(),
-      }),
-      env,
-    )
-    expect(res.status).toBe(303)
-    return new URL(res.headers.get("Location")!)
+  return {
+    env: svc.env,
+    offline: svc.offline,
+    patches,
+    navigations,
+    /** What the visitor does on the account center page for this sign-in request; returns where it sends them. */
+    accountCenter: (authorizeUrl: string, form: Record<string, string>) => svc.submitAuthorize(authorizeUrl, form),
+    /** A token for this site without going through the UI (for tests about what happens after sign-in). */
+    issueToken: (username: string) => svc.issueToken("headroom", username),
+    serverDone: (username: string) => svc.serverDone("headroom", username),
+    handle: (req: Request) => svc.handle(req),
   }
-
-  /** A token for this site without going through the UI (for tests about what happens after sign-in). */
-  const issueToken = async (username: string) => {
-    const verifier = randomToken(32)
-    const redirectUri = `${window.location.origin}/`
-    const authorize = `${ACCOUNT}/authorize?${new URLSearchParams({
-      app: "headroom",
-      redirect_uri: redirectUri,
-      state: randomToken(16),
-      code_challenge: await pkceChallenge(verifier),
-      code_challenge_method: "S256",
-    })}`
-    const back = await accountCenter(authorize, { action: "register", username, password: "pass123456", confirm: "pass123456" })
-    const code = new URLSearchParams(back.hash.slice(1)).get("acct_code")!
-    const res = await handleRequest(
-      new Request(`${ACCOUNT}/v1/token`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Origin: window.location.origin },
-        body: JSON.stringify({ app: "headroom", code, code_verifier: verifier, redirect_uri: redirectUri }),
-      }),
-      env,
-    )
-    return { ...((await res.json()) as { token: string; user: unknown }), back }
-  }
-
-  const serverDone = async (username: string) => {
-    const r = await db
-      .prepare(
-        `SELECT p.item_key FROM progress p JOIN users u ON u.id = p.user_id
-         WHERE u.username_lower = ? AND p.app = 'headroom' ORDER BY p.item_key`,
-      )
-      .bind(username)
-      .all<{ item_key: string }>()
-    return r.results.map((x) => x.item_key)
-  }
-
-  return { db, env, offline, patches, navigations, accountCenter, issueToken, serverDone }
 }
 
 function renderApp(initialUrl = "/learn/queueing/utilization") {
@@ -166,7 +118,7 @@ afterEach(async () => {
   setAccountBaseForTest(null)
   setExternalNavigatorForTest(null)
   resetAuthForTest()
-  while (closers.length > 0) closers.pop()?.()
+  while (services.length > 0) services.pop()?.close()
 })
 
 describe("optional sign-in & cloud sync", () => {
@@ -325,7 +277,7 @@ describe("optional sign-in & cloud sync", () => {
     expect(out.searchParams.get("return_to")).toBe(window.location.href)
     expect(localStorage.getItem("headroom:token")).toBeNull()
     // the site token is revoked on the server
-    const me = await handleRequest(new Request(`${ACCOUNT}/v1/me`, { headers: { Authorization: `Bearer ${acc.token}` } }), svc.env)
+    const me = await svc.handle(new Request(`${ACCOUNT}/v1/me`, { headers: { Authorization: `Bearer ${acc.token}` } }))
     expect(me.status).toBe(401)
   })
 
