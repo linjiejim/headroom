@@ -1,7 +1,7 @@
 /*
- * Every word the optional account shows, in both languages: the same meaning as Ohmwork and Turnery (jim-learn's
- * README has the reference table). The site is Chinese only for now, so ACCOUNT_TEXT.zh is what shows; when an
- * English version comes, pick by locale here and the account follows.
+ * Every word the optional account shows, in both languages: the same meaning as Ohmwork and Turnery (the reference
+ * table is jim-learn's docs/consistency.md). The site is Chinese only for now, so ACCOUNT_TEXT.zh is what shows;
+ * when an English version comes, pick by locale here and the account follows.
  */
 const zh = {
   /** Sidebar entry for a guest. */
