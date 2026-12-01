@@ -33,7 +33,7 @@ Headroom 是系列课的第二门，底座从 Ohmwork **复制**过来，没有�
 | `src/curriculum/progress.ts` | 本地学习进度 | 存储键前缀读 `SITE.storageKey`；「继续学习」跳过没写的课，多返回 `written` |
 | `src/curriculum/written.ts` | 哪些课已经写了 | 新增（公共）：按 `src/content/*/*.mdx` 是否存在判断 |
 | `src/auth/` | 可选登录与进度同步客户端 | app id 读 `SITE.accountApp`，存储键读 `SITE.storageKey`；**开发环境不再自动连本地账号服务**：没配 `VITE_ACCOUNT_BASE` 就是纯本地 |
-| `src/films/FilmPlayer.tsx`、`FilmSheet.tsx`、`kit.tsx`、`index.ts` | 课前配音动画的播放器和画面工具 | 字幕开关的存储键读 `SITE.storageKey` |
+| `src/films/FilmPlayer.tsx`、`FilmSheet.tsx`、`kit.tsx`、`index.ts` | 课前配音动画的播放器和画面工具 | 字幕开关的存储键读 `SITE.storageKey`；`kit.tsx` 末尾追加 `spring`、`pulse`、`camera`、`World`（只加不改，原有函数不动） |
 | `scripts/films/build.py`、`sfx.py`、`minimax.py`、`frames.mjs` | 配音动画管线 | **混音重做**（见下）；新增 `loudness.py`；`frames.mjs` 端口读 `site.config.ts` |
 | `scripts/audit-layout.js` | 版面检查 | 无 |
 | `scripts/og-image.mjs` | 分享图、图标 | 品牌名和标志读 `site.config.ts` |
