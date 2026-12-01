@@ -10,7 +10,7 @@ import { ControlField, Lab, LabControls, LabNote, LabReadouts, LabStage, Readout
 
 export const MONTH_MINUTES = 30 * 24 * 60
 const MONTHS = 120
-const MAX_RELEASES = 60
+export const MAX_RELEASES = 60
 
 type Slo = "0.995" | "0.999" | "0.9995" | "0.9999"
 const SLOS: { value: Slo; label: string }[] = [
@@ -44,18 +44,23 @@ export function budgetTheory(releases: number, p: number, mttr: number, budget: 
   return { mean, over: Math.min(1, over), clean }
 }
 
-/** Uniforms deciding which release goes bad, and unit-mean exponentials for how long each lasts. */
+/**
+ * Uniforms deciding which release goes bad, and unit-mean exponentials for how long each lasts: release i of
+ * month m is entry m · MAX_RELEASES + i. Fewer months give a prefix of the same stream.
+ */
+export function budgetDraws(seed = 29, months = MONTHS) {
+  const r = rng(seed)
+  const bad = new Float64Array(months * MAX_RELEASES)
+  const len = new Float64Array(months * MAX_RELEASES)
+  for (let i = 0; i < bad.length; i++) {
+    bad[i] = r()
+    len[i] = -Math.log(1 - r())
+  }
+  return { bad, len }
+}
+
 function useDraws() {
-  return React.useMemo(() => {
-    const r = rng(29)
-    const bad = new Float64Array(MONTHS * MAX_RELEASES)
-    const len = new Float64Array(MONTHS * MAX_RELEASES)
-    for (let i = 0; i < bad.length; i++) {
-      bad[i] = r()
-      len[i] = -Math.log(1 - r())
-    }
-    return { bad, len }
-  }, [])
+  return React.useMemo(() => budgetDraws(), [])
 }
 
 export function simulateBudget(draws: { bad: Float64Array; len: Float64Array }, releases: number, p: number, mttr: number) {
