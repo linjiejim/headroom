@@ -27,4 +27,6 @@ export const course = defineCourse({
   accountApp: import.meta.env.VITE_ACCOUNT_APP,
   colors: { series: SERIES_COLORS, signal: DEFAULT_SIGNAL },
   mdx: { Guess, Predict },
+  // English isn't published yet: its pages show only in development
+  preview: import.meta.env.DEV,
 })
