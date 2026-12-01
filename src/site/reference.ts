@@ -15,6 +15,7 @@ export const REFERENCE_SECTIONS: ReferenceSection[] = [
   { id: "estimation", title: "估算常用数", keywords: ["back-of-the-envelope", "估算", "QPS", "一天多少秒", "2 的幂", "KB", "MB", "GB", "TB"] },
   { id: "single-machine", title: "一台机器大概能做多少", keywords: ["单机", "capacity", "容量", "数据库写入", "网卡", "带宽", "连接数"] },
   { id: "formulas", title: "常用公式", keywords: ["formula", "公式", "利特尔定律", "Little's law", "M/M/1", "Erlang C", "串联", "并联", "扇出", "尾延迟"] },
+  { id: "replication", title: "复制与一致性", keywords: ["replication", "复制", "主从", "同步复制", "异步复制", "quorum", "法定人数", "NWR", "一致性模型", "线性一致", "CAP", "PACELC"] },
 ]
 
 export const referencePath = (id?: string) => (id ? `/reference#${id}` : "/reference")
