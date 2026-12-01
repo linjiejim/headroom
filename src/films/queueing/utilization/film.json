@@ -5,17 +5,8 @@
   "gap": 0.5,
   "tail": 1.6,
   "lines": [
-    {
-      "id": "intro",
-      "text": "代码一行没改，流量只多了两成，接口却慢了好几倍。时间去哪了？",
-      "beats": { "code": "代码", "more": "两成", "slow": "慢了好几倍", "where": "时间去哪了" },
-      "gapAfter": 0.6
-    },
-    {
-      "id": "queue",
-      "text": "答案是排队。请求随机地来，有时扎堆，服务器忙不过来，后来的就得等。",
-      "beats": { "answer": "排队", "random": "随机", "burst": "扎堆", "wait": "得等" }
-    },
+    { "id": "intro", "text": "代码一行没改，流量只多了两成，接口却慢了好几倍。时间去哪了？", "beats": { "code": "代码", "more": "两成", "slow": "慢了好几倍", "where": "时间去哪了" }, "gapAfter": 0.6 },
+    { "id": "queue", "text": "答案是排队。请求随机地来，有时扎堆，服务器忙不过来，后来的就得等。", "beats": { "answer": "排队", "random": "随机", "burst": "扎堆", "wait": "得等" } },
     { "id": "rho", "text": "服务器有多少时间在干活，叫利用率。", "beats": { "busy": "干活", "util": "利用率" }, "gapAfter": 0.7 },
     {
       "id": "law",
@@ -32,13 +23,6 @@
       "gapAfter": 0.8
     },
     {
-      "id": "curve",
-      "text": "画成曲线，前半段很平，过了百分之八十，就开始往上翻。",
-      "caption": "画成曲线，前半段很平，过了 80%，就开始往上翻。",
-      "beats": { "axes": "画成曲线", "flat": "很平", "knee": "百分之八十", "up": "往上翻" },
-      "gapAfter": 0.7
-    },
-    {
       "id": "tail",
       "text": "这还只是平均。最慢的那百分之一，要等平均值的四倍多。",
       "caption": "这还只是平均。最慢的那 1%，要等平均值的 4 倍多。",
@@ -46,19 +30,35 @@
       "gapAfter": 0.7
     },
     {
-      "id": "headroom",
-      "text": "所以机器不能用满。留多少余量，要从延迟目标倒推，还要算上坏掉一台的时候。",
-      "beats": { "full": "用满", "target": "延迟目标", "broken": "坏掉一台" },
-      "gapAfter": 0.7
+      "id": "curve",
+      "text": "画成曲线，前半段很平，过了百分之八十，就开始往上翻。",
+      "caption": "画成曲线，前半段很平，过了 80%，就开始往上翻。",
+      "beats": { "axes": "画成曲线", "flat": "很平", "knee": "百分之八十", "up": "往上翻" },
+      "gapAfter": 0.8
     },
+    {
+      "id": "headroom",
+      "text": "所以机器不能用满。四台机器各忙七成，看着还有余量。",
+      "caption": "所以机器不能用满。四台机器各忙 70%，看着还有余量。",
+      "beats": { "full": "用满", "fourBox": "四台机器", "seventy": "七成", "spare": "还有余量" },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "broken",
+      "text": "坏掉一台，剩下三台各忙九成三，响应时间一下慢了四倍多。",
+      "caption": "坏掉一台，剩下三台各忙 93%，响应时间一下慢了四倍多。",
+      "beats": { "dies": "坏掉一台", "n93": "九成三", "slower": "慢了四倍多" },
+      "gapAfter": 0.8
+    },
+    { "id": "target", "text": "所以余量要从延迟目标倒推，而且按坏掉一台之后来算。", "beats": { "goal": "延迟目标", "back": "倒推", "after": "坏掉一台之后" }, "gapAfter": 1.6 },
     { "id": "outro", "text": "下面，拖动利用率，看看队伍怎么变长。", "beats": { "drag": "拖动" } }
   ],
   "sfx": [
     { "at": "intro", "offset": -0.5, "kind": "thump", "send": 0.3 },
-    { "at": "law", "offset": -0.45, "kind": "air", "dur": 0.6, "f0": 2400, "f1": 300, "send": 0.5 },
     { "at": "oneSec", "kind": "glass", "f": 784, "send": 0.5 },
-    { "at": "curve", "offset": -0.45, "kind": "air", "dur": 0.6, "f0": 300, "f1": 2400, "send": 0.5 },
     { "at": "four", "kind": "glass", "f": 659, "send": 0.5 },
+    { "at": "axes", "offset": -0.2, "kind": "air", "dur": 0.7, "f0": 2400, "f1": 300, "send": 0.5 },
+    { "at": "dies", "kind": "knock", "f": 150 },
     { "at": "outro", "offset": -0.4, "kind": "glass", "f": 880, "dur": 1.1, "bright": 0.5, "send": 0.6 }
   ]
 }

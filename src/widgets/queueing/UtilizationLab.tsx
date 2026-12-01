@@ -85,7 +85,7 @@ export function UtilizationLab({ compact }: { /** Shorter version for the home p
                 ? `利用率 ${percent(rho)}：响应时间已经是处理时间的 ${slow.toFixed(1)} 倍，多出来的都在排队。`
                 : rho < 0.9
                   ? `利用率 ${percent(rho)}：响应时间是处理时间的 ${slow.toFixed(1)} 倍。再加一点流量，等待就要翻倍。`
-                  : `利用率 ${percent(rho)}：响应时间是处理时间的 ${slow.toFixed(0)} 倍，p99 超过 ${ms(theory.quantileW!(0.99))}。仿真值也开始大幅晃动：队伍时长时短，很久才能平均下来。`}
+                  : `利用率 ${percent(rho)}：响应时间是处理时间的 ${slow.toFixed(0)} 倍，p99 达到 ${ms(theory.quantileW!(0.99))}。仿真值也开始大幅晃动：队伍时长时短，很久才能平均下来。`}
           </LabNote>
         </>
       )}

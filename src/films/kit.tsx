@@ -207,3 +207,65 @@ export function Sym({ x, y, scale, opacity, color, children }: { x: number; y: n
     </g>
   )
 }
+
+// ── motion: landings and a camera ────────────────────────────────────────────
+
+/**
+ * 0 → 1 from `at` with a little overshoot, for things that land (a number, a bar's end, a dot on a curve).
+ * The default overshoots about 12% and settles in roughly 0.6 s. Use it for scale or position, not opacity.
+ */
+export function spring(t: number, at: number, { freq = 2.2, damp = 0.55 }: { freq?: number; damp?: number } = {}) {
+  const x = t - at
+  if (x <= 0) return 0
+  const w = 2 * Math.PI * freq
+  const wd = w * Math.sqrt(1 - damp * damp)
+  return 1 - Math.exp(-damp * w * x) * (Math.cos(wd * x) + ((damp * w) / wd) * Math.sin(wd * x))
+}
+
+/** 0 → 1 → 0 over `dur` seconds from `at`: a flash, a highlight that comes and goes. */
+export const pulse = (t: number, at: number, dur = 0.6) => {
+  const p = (t - at) / dur
+  return p <= 0 || p >= 1 ? 0 : Math.sin(Math.PI * p)
+}
+
+export interface Cam {
+  /** The stage point at the centre of the view. */
+  x: number
+  y: number
+  zoom: number
+}
+
+/**
+ * A keyed camera: from each key's `t` it moves to that key's view over `dur` seconds (default 0.9), eased in and
+ * out, zoom in log space. The first key is where it starts. `still` (reduced motion) cuts instead of moving.
+ *
+ *   const cam = camera(t, [{ t: 0, x: 50, y: 28.125, zoom: 1 }, { t: b.hedge, x: 40, y: 20, zoom: 2.5 }], still)
+ *   <World cam={cam}>…</World>
+ */
+export function camera(t: number, keys: { t: number; x: number; y: number; zoom?: number; dur?: number }[], still = false): Cam {
+  const first = keys[0]
+  let x = first.x
+  let y = first.y
+  let lz = Math.log(first.zoom ?? 1)
+  for (const k of keys.slice(1)) {
+    const p = still ? (t >= k.t ? 1 : 0) : easeInOut((t - k.t) / (k.dur ?? 0.9))
+    if (p <= 0) continue
+    x = lerp(x, k.x, p)
+    y = lerp(y, k.y, p)
+    lz = lerp(lz, Math.log(k.zoom ?? 1), p)
+  }
+  return { x, y, zoom: Math.exp(lz) }
+}
+
+/** A layer seen through a camera: everything inside keeps stage units, and the camera moves and scales them together. */
+export function World({ cam, children }: { cam: Cam; children: React.ReactNode }) {
+  const still = Math.abs(cam.zoom - 1) < 1e-4 && Math.abs(cam.x - W / 2) < 1e-4 && Math.abs(cam.y - H / 2) < 1e-4
+  return (
+    <div
+      className="absolute inset-0"
+      style={still ? undefined : { transformOrigin: "0 0", transform: `translate(${W / 2}cqw, ${H / 2}cqw) scale(${cam.zoom}) translate(${-cam.x}cqw, ${-cam.y}cqw)` }}
+    >
+      {children}
+    </div>
+  )
+}

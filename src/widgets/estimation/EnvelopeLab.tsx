@@ -86,9 +86,10 @@ export function rows(p: EnvelopeInput): Row[] {
   ]
 }
 
-/** "2.3 倍", "23%", "不到 1%". */
+/** "2.3 倍", "1.39 万倍", "23%", "不到 1%". */
 export function ratioText(ratio: number): string {
   if (!Number.isFinite(ratio)) return "—"
+  if (ratio >= 1e4 * 0.9995) return formatCount(ratio, "倍")
   if (ratio >= 1) return `${sig(ratio, 3)} 倍`
   if (ratio >= 0.01) return percent(ratio)
   return "不到 1%"
@@ -204,7 +205,7 @@ export function EnvelopeLab() {
           />
         </ControlField>
         <SliderField label="日活（用户或设备）" value={input.dau} onChange={set("dau")} min={1e4} max={1e9} log format={(v) => formatCount(v)} color={trace.request} />
-        <SliderField label="每个每天请求几次" value={input.perUser} onChange={set("perUser")} min={1} max={10_000} log format={(v) => `${sig(v, 3)} 次`} color={trace.request} />
+        <SliderField label="每个每天请求几次" value={input.perUser} onChange={set("perUser")} min={1} max={10_000} log format={(v) => formatCount(v, "次")} color={trace.request} />
         <SliderField label="写的占比" value={input.writeShare} onChange={set("writeShare")} min={0.01} max={1} step={0.01} format={(v) => percent(v)} />
         <SliderField label="每条记录多大（读写都按它算）" value={input.bytes} onChange={set("bytes")} min={100} max={5e6} log format={(v) => formatBytes(v)} />
         <SliderField label="数据保存几年" value={input.years} onChange={set("years")} min={1} max={10} step={1} format={(v) => `${v} 年`} />
