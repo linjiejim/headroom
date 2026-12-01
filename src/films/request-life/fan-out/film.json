@@ -1,0 +1,75 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "一个后端，一百次调用里，只有一次会慢。",
+      "caption": "一个后端，100 次调用里，只有一次会慢。",
+      "beats": { "one": "一个后端", "hundred": "一百次", "slow": "一次会慢" },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "fan",
+      "text": "可打开一个页面，要同时问一百个后端，等最慢的那个回来，页面才能出来。",
+      "caption": "可打开一个页面，要同时问 100 个后端，等最慢的那个回来，页面才能出来。",
+      "beats": { "page": "打开一个页面", "many": "一百个后端", "slowest": "最慢的那个", "done": "页面才能出来" },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "burst",
+      "text": "多开几个页面看看：十个里，有六个是慢的。",
+      "caption": "多开几个页面看看：10 个里，有 6 个是慢的。",
+      "beats": { "more": "多开几个", "ten": "十个里", "six": "六个" },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "math",
+      "text": "算一下：一百个全都快，概率是零点九九的一百次方，只有三成七。",
+      "caption": "算一下：100 个全都快，概率是 0.99¹⁰⁰，只有 37%。",
+      "beats": { "allFast": "全都快", "pow": "零点九九", "only": "三成七" },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "tail",
+      "text": "剩下六成多的页面，都要等那个慢的。后端百分之一的慢，到了用户这里，成了家常便饭。",
+      "caption": "剩下 63% 的页面，都要等那个慢的。后端 1% 的慢，到了用户这里，成了家常便饭。",
+      "beats": { "rest": "剩下六成多", "backend": "后端百分之一", "user": "用户这里", "daily": "家常便饭" },
+      "gapAfter": 0.9
+    },
+    { "id": "hedge", "text": "补救的办法，叫对冲请求。", "beats": { "hedgeName": "对冲请求" }, "gapAfter": 0.4 },
+    {
+      "id": "copy",
+      "text": "一次调用，等过了九十五分位还没回来，就向另一台副本再发一份，谁先回来，用谁。",
+      "caption": "一次调用，等过了 p95 还没回来，就向另一台副本再发一份，谁先回来，用谁。",
+      "beats": { "p95": "九十五分位", "another": "另一台副本", "first": "谁先回来" },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "result",
+      "text": "这样，慢页面从六成多，降到百分之一左右，只多发了百分之五的请求。",
+      "caption": "这样，慢页面从 63% 降到 1% 左右，只多发了 5% 的请求。",
+      "beats": { "from63": "六成多", "to1": "百分之一", "extra": "百分之五" },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "caveat",
+      "text": "前提是，慢只是偶然。整层服务都过载的时候，再发一份也一样慢，还会更堵。",
+      "beats": { "luck": "偶然", "overload": "过载", "same": "一样慢", "worse": "更堵" },
+      "gapAfter": 0.8
+    },
+    { "id": "outro", "text": "下面的实验里，拖动扇出数，再打开对冲试试。", "beats": { "drag": "拖动" } }
+  ],
+  "sfx": [
+    { "at": "intro", "offset": -0.5, "kind": "thump", "send": 0.3 },
+    { "at": "done", "kind": "knock", "f": 180 },
+    { "at": "six", "kind": "glass", "f": 659, "send": 0.5 },
+    { "at": "hedge", "offset": -0.35, "kind": "air", "dur": 0.7, "f0": 300, "f1": 2400, "send": 0.5 },
+    { "at": "first", "kind": "glass", "f": 784, "send": 0.5 },
+    { "at": "overload", "kind": "knock", "f": 150 },
+    { "at": "outro", "offset": -0.4, "kind": "glass", "f": 880, "dur": 1.1, "bright": 0.5, "send": 0.6 }
+  ]
+}
