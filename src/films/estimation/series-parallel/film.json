@@ -1,0 +1,89 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "一个服务三个九，一年只停八个多小时。五个串起来，一年就要停将近四十四个小时。",
+      "caption": "一个服务三个 9，一年只停 8.76 小时。五个串起来，一年就要停将近 44 小时。",
+      "beats": { "one": "一个服务", "nines": "三个九", "h876": "八个多小时", "five": "五个串起来", "h44": "四十四" },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "chain",
+      "text": "网关、鉴权、应用、缓存、数据库，哪一个坏了，请求都会失败。",
+      "beats": { "gw": "网关", "auth": "鉴权", "app": "应用", "cache": "缓存", "db": "数据库", "broke": "坏了", "fail": "失败" },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "series",
+      "text": "这叫串联：可用性相乘，不可用差不多相加。五个千分之一，就是千分之五。",
+      "caption": "这叫串联：可用性相乘，不可用差不多相加。5 个 0.1%，就是 0.5%。",
+      "beats": { "serial": "串联", "mult": "相乘", "add": "相加", "each": "五个千分之一", "sum": "千分之五" },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "parallel",
+      "text": "补救的办法，是同一层放两台：坏一台，还有另一台顶着。",
+      "beats": { "fix": "补救", "two": "放两台", "down1": "坏一台", "other": "另一台顶着" },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "square",
+      "text": "两台同时坏的概率，是千分之一乘千分之一。三个九，变成了六个九。",
+      "caption": "两台同时坏的概率，是 0.1% × 0.1%。三个 9，变成了六个 9。",
+      "beats": { "both": "同时坏", "sq": "千分之一乘", "three": "三个九", "six": "六个九" },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "rest",
+      "text": "其余四层也放两台，一年只停两点六分钟。",
+      "caption": "其余四层也放两台，一年只停 2.6 分钟。",
+      "beats": { "others": "其余四层", "min26": "两点六分钟" },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "rule",
+      "text": "整个系统，就是层里算并联，层和层算串联。",
+      "beats": { "whole": "整个系统", "within": "层里算并联", "between": "层和层" },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "cost",
+      "text": "代价是机器翻倍，还得留余量；切换本身，也会失败。",
+      "beats": { "price": "代价", "double": "机器翻倍", "spare": "留余量", "failover": "切换本身", "ffail": "也会失败" },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "optional",
+      "text": "能缺的依赖，比如推荐，就别放在必经之路上。",
+      "beats": { "canSkip": "能缺的依赖", "rec": "推荐", "path": "必经之路" },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "caveat",
+      "text": "而这一切，都建立在副本各坏各的上面。它们一起坏，是下一课的事。",
+      "beats": { "all": "这一切", "indep": "各坏各的", "together": "一起坏", "next": "下一课" },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "outro",
+      "text": "下面的实验里，先把每层几台，从一台拖到两台。",
+      "caption": "下面的实验里，先把「每层几台」从 1 台拖到 2 台。",
+      "beats": { "drag": "每层几台" }
+    }
+  ],
+  "sfx": [
+    { "at": "intro", "offset": -0.5, "kind": "thump", "send": 0.3 },
+    { "at": "five", "offset": -0.35, "kind": "air", "dur": 0.7, "f0": 2400, "f1": 300, "send": 0.5 },
+    { "at": "broke", "kind": "knock", "f": 180 },
+    { "at": "sum", "kind": "glass", "f": 659, "send": 0.5 },
+    { "at": "six", "kind": "glass", "f": 784, "send": 0.5 },
+    { "at": "min26", "kind": "glass", "f": 659, "send": 0.5 },
+    { "at": "together", "kind": "knock", "f": 150 },
+    { "at": "outro", "offset": -0.4, "kind": "glass", "f": 880, "dur": 1.1, "bright": 0.5, "send": 0.6 }
+  ]
+}

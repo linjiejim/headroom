@@ -9,9 +9,9 @@ import { FlowMap, Lab, LabControls, LabNote, LabReadouts, LabStage, Label, Plot,
  * mean is carried by a few very slow requests that a run of 100 000 may barely meet.
  */
 
-const S = 0.1
-const COUNT = 100_000
-const SEED = 7
+export const S = 0.1
+export const COUNT = 100_000
+export const SEED = 7
 const Y_MAX = 4000
 /** Dots along the curve: shorter runs, cached per utilisation for the whole page. */
 const DOT_C = [0, 1, 2, 3, 4]

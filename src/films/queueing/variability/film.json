@@ -1,0 +1,83 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "两个接口，平均都要一百毫秒，都忙八成。",
+      "caption": "两个接口，平均都要 100 ms，都忙 80%。",
+      "beats": { "two": "两个接口", "mean": "一百毫秒", "busy": "忙八成" },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "hook",
+      "text": "可一个平均排队两百毫秒，另一个要排一秒。",
+      "caption": "可一个平均排队 200 ms，另一个要排 1 s。",
+      "beats": { "waitA": "两百毫秒", "other": "另一个", "waitB": "一秒" },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "why",
+      "text": "上面的每次都一百毫秒；下面的大多很快，偶尔来个特别慢的。",
+      "caption": "上面的每次都 100 ms；下面的大多很快，偶尔来个特别慢的。",
+      "beats": { "top": "上面的", "bottom": "下面的", "quick": "大多很快", "slowOne": "特别慢的" },
+      "gapAfter": 0.3
+    },
+    {
+      "id": "block",
+      "text": "它一开始，后面的再快也得等，队一下就排长了。",
+      "beats": { "starts": "它一开始", "behind": "后面的", "wait": "得等", "long": "排长了" },
+      "gapAfter": 0.9
+    },
+    {
+      "id": "cv",
+      "text": "这种忽快忽慢，叫变异系数：标准差除以平均值。零是固定，一是指数分布，大于一是长尾。",
+      "caption": "这种忽快忽慢，叫变异系数 C：标准差 ÷ 平均值。0 是固定，1 是指数分布，大于 1 是长尾。",
+      "beats": { "cvName": "变异系数", "sd": "标准差", "avg": "平均值", "c0": "零是固定", "c1": "一是指数", "c2": "大于一" },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "formula",
+      "text": "排队时间的公式，前一半是第一课的结果，后一半，是波动的放大倍数。",
+      "beats": { "fml": "排队时间的公式", "first": "前一半", "lesson1": "第一课", "second": "后一半", "factor": "放大倍数" },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "five",
+      "text": "变异系数从零到二，倍数从零点五变成二点五，排队正好变成五倍。",
+      "caption": "变异系数从 0 到 2，倍数从 0.5 变成 2.5，排队正好变成 5 倍。",
+      "beats": { "cFrom": "从零到二", "f05": "零点五", "f25": "二点五", "x5": "五倍" },
+      "gapAfter": 1.5
+    },
+    {
+      "id": "hol",
+      "text": "一个慢的堵住整条队，这叫队头阻塞：快的和慢的，平均等得一样久。",
+      "beats": { "block1": "一个慢的", "holName": "队头阻塞", "fastSlow": "快的和慢的", "equal": "一样久" },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "cut",
+      "text": "治法一是削掉长尾：超时、限制请求大小、大活改异步。",
+      "beats": { "tail": "削掉长尾", "timeout": "超时", "limit": "限制请求大小", "async": "改异步" },
+      "gapAfter": 0.4
+    },
+    {
+      "id": "split",
+      "text": "二是把慢活隔开，可要多花一台机器，它多数时候闲着。",
+      "beats": { "apart": "隔开", "extra": "多花一台", "idle": "闲着" },
+      "gapAfter": 0.8
+    },
+    { "id": "outro", "text": "下面，先拖动变异系数，看排队怎么涨。", "beats": { "drag": "拖动" } }
+  ],
+  "sfx": [
+    { "at": "intro", "offset": -0.5, "kind": "thump", "send": 0.3 },
+    { "at": "long", "kind": "knock", "f": 180 },
+    { "at": "x5", "kind": "glass", "f": 784, "send": 0.5 },
+    { "at": "block1", "offset": -0.4, "kind": "air", "dur": 0.7, "f0": 2400, "f1": 300, "send": 0.5 },
+    { "at": "equal", "kind": "glass", "f": 659, "send": 0.5 },
+    { "at": "outro", "offset": -0.4, "kind": "glass", "f": 880, "dur": 1.1, "bright": 0.5, "send": 0.6 }
+  ]
+}

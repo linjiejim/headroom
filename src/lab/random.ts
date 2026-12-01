@@ -148,20 +148,38 @@ export const dist = {
   },
 }
 
+export interface Zipf {
+  n: number
+  s: number
+  /** probs[k − 1] is the share of requests for item k. */
+  probs: Float64Array
+  share(k: number): number
+  topShare(top: number): number
+  /** An item number 1..n, drawn by popularity. */
+  sample(r: Rand): number
+}
+
 /**
  * Zipf popularity over n items: item k (1-based) is asked for in proportion to 1 / k^s.
  * s ≈ 0.8–1.2 fits web caches; s = 0 is uniform. Returns a sampler of item numbers 1..n and the shares.
  */
-export function zipf(n: number, s: number) {
-  const weights = Array.from({ length: n }, (_, k) => 1 / (k + 1) ** s)
-  const total = weights.reduce((a, b) => a + b, 0)
+export function zipf(n: number, s: number): Zipf {
+  const probs = new Float64Array(n)
+  let total = 0
+  for (let k = 0; k < n; k++) total += probs[k] = 1 / (k + 1) ** s
   const cum = new Float64Array(n)
   let acc = 0
   for (let k = 0; k < n; k++) {
-    acc += weights[k] / total
+    probs[k] /= total
+    acc += probs[k]
     cum[k] = acc
   }
   return {
+    n,
+    s,
+    probs,
+    /** Share of all requests that go to item k (1-based). */
+    share: (k: number) => (k >= 1 && k <= n ? probs[Math.floor(k) - 1] : 0),
     /** Share of all requests that go to the `top` most popular items. */
     topShare: (top: number) => (top <= 0 ? 0 : cum[Math.min(n, Math.floor(top)) - 1]),
     sample(r: Rand): number {
@@ -177,6 +195,43 @@ export function zipf(n: number, s: number) {
     },
   }
 }
+
+/**
+ * E[min(X, cap)]: how long a caller waits on average when it gives up at `cap`, i.e. ∫₀^cap P(X > x) dx.
+ * With a timeout, threads held = λ · meanCapped(latency, timeout) by Little's law.
+ */
+export function meanCapped(d: Dist, cap: number, steps = 2000): number {
+  if (!(cap > 0)) return 0
+  if (!Number.isFinite(cap)) return d.mean
+  // Simpson on the survival function; it jumps for fixed times and mixtures, so use plenty of steps
+  const h = cap / steps
+  let s = 1 - d.cdf(0) + (1 - d.cdf(cap))
+  for (let i = 1; i < steps; i++) s += (1 - d.cdf(i * h)) * (i % 2 ? 4 : 2)
+  return Math.min(d.mean, (s * h) / 3)
+}
+
+// ── hashing ──────────────────────────────────────────────────────────────────
+
+/** murmur3's 32-bit finaliser: every input bit flips about half the output bits. */
+function fmix32(h: number): number {
+  h ^= h >>> 16
+  h = Math.imul(h, 0x85ebca6b)
+  h ^= h >>> 13
+  h = Math.imul(h, 0xc2b2ae35)
+  h ^= h >>> 16
+  return h >>> 0
+}
+
+/** A well-mixed unsigned 32-bit hash of one or two integers (a key; a node and its replica number). */
+export function hash32(a: number, b = 0, seed = 0): number {
+  let h = fmix32((seed ^ 0x811c9dc5) >>> 0)
+  h = fmix32((h ^ Math.imul(a | 0, 0xcc9e2d51)) >>> 0)
+  h = fmix32((h ^ Math.imul((b | 0) + 0x27d4eb2f, 0x1b873593)) >>> 0)
+  return h
+}
+
+/** The same hash as a position in [0, 1): where a key or a virtual node sits on a hash ring. */
+export const hash01 = (a: number, b = 0, seed = 0) => hash32(a, b, seed) / 4294967296
 
 // ── summaries ────────────────────────────────────────────────────────────────
 

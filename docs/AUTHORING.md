@@ -205,19 +205,78 @@ snapshot(run, t)     // t 时刻谁在排队（waiting[队列][]）、谁在被�
 - 利用率越接近 1，仿真收敛越慢，读数会在理论值附近晃。这是真的，不要用加大样本把它藏起来；在 `LabNote` 里点一句。
 - `meanInSystem(run, from, to)` 在时间轴上均匀取点数系统里有几个请求，用来独立验证利特尔定律。
 
+### 随时间变化的流量、超时、故障和重试
+
+`simulateQueue` 的另一半选项，给削峰、过载、弹性伸缩、超时、重试和亚稳态用。不给这些选项时，结果和原来一模一样（同一个种子，逐位相同）。
+
+```tsx
+const run = React.useMemo(
+  () => simulateQueue({
+    lambda: rate.burst(600, 1200, 20, 30, 2000), // 平时每秒 600，20–30 秒涨到 1200；max 定成滑块能到的最大值
+    service: dist.exponential(0.01), servers: 8, duration: 60,
+    timeout: 1, onTimeout: "serve",              // 客户端等 1 秒就走，服务端不知道，照样做完
+    retry: { max: 2, base: 0.1, jitter: "full", budget: 0.1 },
+    seed: 3,
+  }),
+  [],
+)
+const tl = timeline(run, 0, 60, 120)  // 每 0.5 秒一格：firsts、retries、ok、timedOut（每秒多少个），inSystem、busy、wasted
+```
+
+| 选项 | 说明 |
+| --- | --- |
+| `lambda: rate.constant / steps / burst / curve / of` | 到达率随时间变：阶梯（突发、故障时段）、折线（日内曲线、爬坡）、任意函数。用 thinning 实现：先按 `max` 生成候选，再按 at(t)/max 留下。**`max` 定死**（取滑块的最大值），拖滑块时候选不动，调高只会多出请求，画面连续 |
+| `duration` | 到这个时刻不再来新请求（已经排上的重试照样来）。给了它，`count` 默认不限 |
+| `timeout` + `onTimeout` | 客户端从到达起等多久。`"serve"`（默认）：服务端不知道人走了，照样做完，做完时已过期限的是「白做的工作」（`late`）；`"leave"`：服务端开工前看一眼期限，过期的直接丢掉（`abandoned`），已经开工的照样做完 |
+| `slowdown(t, k)`、`errorRate(t, k)`、`errorCost` | 第 k 台在 t 时刻开工的请求慢几倍、出错的概率；出错的请求花 `errorCost` 倍的处理时间（0.05 = 快速失败） |
+| `retry: { max, base, factor, cap, jitter, budget, budgetBurst, on }` | 失败（被拒、超时、出错）的请求在客户端得知失败后，等 min(cap, base·factor^(k−1)) 再作为新到达进来；`jitter`：`"none"`、`"full"`（0 到退避之间均匀）、`"equal"`（一半固定、一半均匀）；`budget` 是令牌桶：每个首次请求存入 `budget` 个令牌，每次重试花 1 个，没令牌就不重试，重试最多占首次请求的这个比例 |
+
+- 结果每行是一次**尝试**：`outcome[i]` 是 `Outcome.ok / rejected / abandoned / late / error`，`request[i]` 是它属于第几个请求，`attempt[i]` 是第几次（0 = 首次）。`answeredAt(run, i)` 是客户端得知结果的时刻（重试从这里起算退避）。
+- `stats` 多了 `ok`、`late`、`abandoned`、`errors`、`timedOut`、`goodput`（每秒有效完成数）、`wasted`（忙的时间里有多少花在了白做的工作上）、`amplification`（每个请求平均尝试几次，没有重试是 1）、`success`（算上重试，最后成功的请求占比）。`run.denied` 是被预算拦下的重试。
+- 理论（`queueing.ts`）：`mm1Deadline(λ, S, τ)` 是「等到期限就走」的 M/M/1（`onTimeout: "leave"`），过载时也成立；`retryTheory(p, r, budget?)` 给每个请求的尝试次数 1 + p + … + p^r 和最终失败率 p^(r+1)；`fluidQueue(profile, μ, from, to)` 是突发时积压的流体近似（积压按 λ(t) − μ 涨、按 μ 消，可设上限），请求量上千时和仿真几乎重合；`meanCapped(dist, τ)`（`random.ts`）是 E[min(X, τ)]，乘以 λ 就是超时 τ 时占住的线程数。
+- 过载时队伍可能有几万人，`snapshot` 默认只往回看 4000 个到达，要数清就把 `lookback` 传大，或者直接用 `timeline` 的 `inSystem`。
+
+### 缓存：`simulateCache`
+
+```tsx
+const z = React.useMemo(() => zipf(10_000, 0.9), [])
+const run = simulateCache({ keys: 10_000, skew: 0.9, popularity: z, size: 500, policy: "lru", rate: 1000, count: 100_000 })
+run.stats.hitRate               // 去掉开头 10% 的预热；还有 backendRate（每秒打到后端的次数）、meanHeld
+cacheTimeline(run, 0, 100, 100) // 每格的 hitRate、requests、misses（每秒）、held
+cacheTheory.lru(z, 500).hitRate // Che 近似；cacheTheory.lfu(z, 500) = z.topShare(500)；cacheTheory.ttl(z, rate, ttl)
+```
+
+- 请求按 `rate` 的泊松流到达，键按 Zipf 抽（`key` 0 最热）。同一个种子下，换策略、加扫描、清空缓存都不改其余请求，两次运行可以逐个对比。
+- 策略：`"lru"`；`"lfu"`（每个键的计数一直记着，新键的计数要超过缓存里最冷的那个才放进来，所以扫描挤不进来；`halfLife` 让计数按半衰期衰减）；`"ttl"`（取回后 `ttl` 秒过期，满了先扔最快过期的）。`ttl` 也能加在 LRU、LFU 上，过期的条目被访问时算未命中。
+- 场景：`scan: { at, length, rate? }` 一次全表扫描，和正常流量并行，每个键只读一次；`shift: { at, by }` 热度整体挪走（昨天的热键变冷）；`flush: [t]` 在这些时刻清空缓存（重启、发布）。
+- 理论只在热度不变时成立：LFU 收敛到「最热的 size 个键」的份额，也是不预知未来时能做到的最好；LRU 用 Che 近似（误差不到 1%）；TTL 不限容量时每个键命中 λp·ttl/(1 + λp·ttl)。`zipf(n, s)` 现在还有 `probs`、`share(k)`。
+
+### 分片：`hashRing`
+
+```tsx
+const before = hashRing(10, 100)            // 10 个节点，每个 100 个虚拟节点；也可以传 id 列表，[0, 1, 3] 就是去掉了 2 号
+const after = hashRing(11, 100)
+movedShare(before.node, after.node, 100_000) // 搬走的键的比例，约 1/(N+1)；取模用 modNode(k, n)，约 N/(N+1)
+ringSpread(before.shares)                    // 各节点份额的变异系数和「最多那台 ÷ 平均」
+ringTheory.shareCv(10, 100)                  // √((N−1)/(N·v+1))，约 1/√v
+```
+
+- 节点的位置只由 id、虚拟节点编号和种子决定：加一个节点只多出它自己的点，别的点不动，所以搬走的键全部去了新节点。`pos`、`owner` 是环上排好序的点，画环直接用。`hash01(a, b?, seed?)` 是同一个哈希，结果在 [0, 1)。
+
 ### 随机数和分布：`@/lab` 的 `random.ts`
 
 | 零件 | 说明 |
 | --- | --- |
 | `rng(seed)` | 种子随机数，返回 `[0, 1)` |
 | `dist.fixed(m)`、`dist.exponential(m)`、`dist.lognormal(m, cv)`、`dist.withCv(m, cv)`、`dist.mixture([{ weight, dist }])` | 分布：都按平均值和变异系数（标准差 ÷ 平均值）定；有 `sample(r)`、`cdf(x)`、`quantile(p)`、`mean`、`cv` |
-| `zipf(n, s)` | 热度分布：`sample(r)` 抽一个排名，`topShare(k)` 是前 k 名占的请求比例 |
+| `zipf(n, s)` | 热度分布：`sample(r)` 抽一个排名，`topShare(k)` 是前 k 名占的请求比例，`share(k)` 是第 k 名的，`probs` 是全部 |
+| `meanCapped(dist, cap)`、`hash32`、`hash01` | E[min(X, cap)]；整数的哈希（分片、哈希环用） |
 | `normal(r)`、`normalCdf(x)`、`normalQuantile(p)` | 标准正态 |
 | `mean`、`sorted`、`quantileSorted(sorted, p)`、`histogram(xs, lo, hi, bins)` | 统计 |
 
 ### 理论：`queueing.ts`
 
-`mm1(λ, S)`、`mg1(λ, S, cv)`、`mmc(λ, S, c)`、`separateQueues(λ, S, c)`、`erlangC(c, a)`、`slowdown(ρ)`。返回 `{ rho, stable, W, Wq, L, Lq, pWait, quantileW?, quantileWq? }`；不稳定（$\rho \ge 1$）时等待是 `Infinity`。
+`mm1(λ, S)`、`mg1(λ, S, cv)`、`mmc(λ, S, c)`、`separateQueues(λ, S, c)`、`erlangC(c, a)`、`slowdown(ρ)`；超时、重试和突发的 `mm1Deadline`、`retryTheory`、`fluidQueue` 见「随时间变化的流量、超时、故障和重试」。返回 `{ rho, stable, W, Wq, L, Lq, pWait, quantileW?, quantileWq? }`；不稳定（$\rho \ge 1$）时等待是 `Infinity`。
 
 ### 画图：`<Plot>`
 

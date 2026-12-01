@@ -5,27 +5,27 @@ import { HBars, type BarRow } from "./HBars"
 /*
  * A latency budget: how many of each operation one request does, and what they add up to.
  * Unit costs are the reference page's orders of magnitude (src/reference/reference.mdx):
- * memory 100 ns, SSD random 4 KB read 16 μs, a round trip inside one data centre 0.5 ms,
+ * memory 100 ns, SSD random 4 KB read 100 μs, a round trip inside one data centre 0.5 ms,
  * Beijing–Shanghai 30 ms, China–US west coast 150 ms. Everything runs one after another,
  * unless the data-centre queries are sent in parallel: then they cost about one round trip.
  * The log chart shows how far apart the items are; the linear bar under it shows who eats the budget.
  */
 
 const BUDGET = 0.1
-const ITEMS = [
+export const ITEMS = [
   { key: "mem", label: "读内存", unit: 100e-9, color: trace.second },
-  { key: "ssd", label: "SSD 随机读", unit: 16e-6, color: trace.fourth },
+  { key: "ssd", label: "SSD 随机读", unit: 100e-6, color: trace.fourth },
   { key: "dc", label: "同机房往返", unit: 0.5e-3, color: trace.request },
   { key: "city", label: "跨城往返", unit: 30e-3, color: trace.third },
   { key: "ocean", label: "跨洲往返", unit: 150e-3, color: trace.latency },
 ] as const
 type Key = (typeof ITEMS)[number]["key"]
-const INITIAL: Record<Key, number> = { mem: 10_000, ssd: 20, dc: 21, city: 0, ocean: 0 }
+export const INITIAL: Record<Key, number> = { mem: 10_000, ssd: 20, dc: 21, city: 0, ocean: 0 }
 
-/** 0.5 ms reads as "0.5 ms" (the way the reference table writes it), 16 μs as "16 μs". */
-function time(s: number): string {
+/** 0.5 ms reads as "0.5 ms" (the way the reference table writes it), 100 μs as "100 μs". */
+export function time(s: number): string {
   if (s <= 0) return "0"
-  if (s >= 1e-4 && s < 1e-3) return `${Number((s * 1000).toPrecision(2))} ms`
+  if (s > 1e-4 && s < 1e-3) return `${Number((s * 1000).toPrecision(2))} ms`
   return formatSI(s, "s")
 }
 
@@ -103,7 +103,7 @@ export function BudgetLab() {
       </LabStage>
       <LabControls>
         <SliderField label="读内存（每次 100 ns）" value={count.mem} onChange={set("mem")} min={1} max={1_000_000} log format={(v) => formatCount(v, "次")} color={trace.second} />
-        <SliderField label="SSD 随机读（每次 16 μs）" value={count.ssd} onChange={set("ssd")} min={1} max={10_000} log format={(v) => formatCount(v, "次")} color={trace.fourth} />
+        <SliderField label="SSD 随机读（每次 100 μs）" value={count.ssd} onChange={set("ssd")} min={1} max={10_000} log format={(v) => formatCount(v, "次")} color={trace.fourth} />
         <SliderField label="同机房往返（每次 0.5 ms）" value={count.dc} onChange={set("dc")} min={0} max={100} step={1} format={(v) => `${v} 次`} color={trace.request} />
         <SwitchField label="同机房的查询并行发出" hint="一起发出去，只等最慢的一个：约一次往返" checked={parallel} onChange={setParallel} />
         <SliderField label="跨城往返（每次 30 ms）" value={count.city} onChange={set("city")} min={0} max={5} step={1} format={(v) => `${v} 次`} color={trace.third} />

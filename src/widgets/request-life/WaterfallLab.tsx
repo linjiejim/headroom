@@ -12,17 +12,17 @@ import { HBars, Legend, type BarRow } from "./HBars"
  */
 
 /** Light in glass, km per second. */
-const FIBER = 200_000
-const ACCESS = {
+export const FIBER = 200_000
+export const ACCESS = {
   broadband: { rtt: 0.01, label: "家用宽带", short: "宽带" },
   mobile: { rtt: 0.05, label: "4G", short: "4G" },
 } as const
 type Access = keyof typeof ACCESS
 /** The resolver sits near the user: one access round trip plus a little. */
-const DNS_EXTRA = 0.002
-const LB = 0.0005
-const APP = 0.002
-const CACHE = 0.0005
+export const DNS_EXTRA = 0.002
+export const LB = 0.0005
+export const APP = 0.002
+export const CACHE = 0.0005
 const DB = 0.005
 /** Axis lengths to choose from, in seconds: the smallest that holds the slowest case at this distance. */
 const LADDER = [0.02, 0.03, 0.05, 0.08, 0.1, 0.15, 0.2, 0.3, 0.5, 0.8, 1]
