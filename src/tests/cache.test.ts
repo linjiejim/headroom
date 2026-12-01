@@ -112,3 +112,16 @@ describe("cache books and failure modes", () => {
     expect(cacheTimeline(run, 60, 100, 1).hitRate[0]).toBeGreaterThan(cacheTimeline(run, 10, 50, 1).hitRate[0] - 0.01)
   })
 })
+
+describe("a TTL cache that fills up", () => {
+  it("behaves like FIFO: the TTL formula with the shorter time that fills exactly `size` entries", () => {
+    for (const size of [100, 500]) {
+      const run = simulateCache({ ...base, size, policy: "ttl", ttl: 60, rate: 1000 })
+      const th = cacheTheory.ttl(z, 1000, 60, size)
+      expect(th.T).toBeLessThan(60)
+      expect(Math.abs(run.stats.hitRate - th.hitRate)).toBeLessThan(0.006)
+    }
+    // with room to spare the size changes nothing
+    expect(cacheTheory.ttl(z, 1000, 0.1, KEYS).hitRate).toBeCloseTo(cacheTheory.ttl(z, 1000, 0.1).hitRate, 12)
+  })
+})
