@@ -115,4 +115,17 @@ export const GLOSSARY: GlossaryEntry[] = [
   { term: "Saga", en: "Saga", text: "把跨服务的事务拆成几步本地提交，失败时反向执行补偿。不锁跨服务的东西，但中间状态别人看得到。", lesson: "consensus/transactions" },
   { term: "补偿", en: "Compensating transaction", text: "撤销已提交那一步的反向业务操作，比如退款、加回库存。它也可能失败，要重试、要幂等。", lesson: "consensus/transactions" },
   { term: "发件箱模式", en: "Transactional outbox", text: "把要发的消息和业务数据写进同一个本地事务，再由另一个进程发出去。消息至少一次，接收方要去重。", lesson: "consensus/transactions" },
+  // 第二阶段 · 存储扩展
+  { term: "索引", en: "Index", text: "按某一列排好序、方便查找的附加结构。读快几个数量级，每次写都要多维护一份。", lesson: "storage/indexes" },
+  { term: "B+ 树", en: "B+ tree", text: "数据库索引最常用的结构：每页放成百上千个键，层数约为 log_f N，十亿行也只有三四层。", lesson: "storage/indexes" },
+  { term: "全表扫描", en: "Full table scan", text: "没有可用的索引时，把整张表从头读到尾。行数一多就要几秒到几分钟。", lesson: "storage/indexes" },
+  { term: "写放大", en: "Write amplification", text: "写一行实际要改的东西比这一行多得多：表本身、每个索引、日志。", lesson: "storage/indexes" },
+  { term: "LSM 树", en: "Log-structured merge tree", text: "先把写攒在内存，再批量顺序写盘、后台合并。写得快，读要多查几处。", lesson: "storage/indexes" },
+  { term: "读写分离", en: "Read/write splitting", text: "写发主库，读分到从库上。读的能力随从库台数增长，代价是从库比主库晚一段复制延迟。", lesson: "storage/read-replicas" },
+  { term: "分片", en: "Sharding, partitioning", text: "把数据切开放到几台机器上，每份叫一个分片。解决存不下和写不动。", lesson: "storage/sharding" },
+  { term: "分片键", en: "Shard key", text: "决定一行数据放在哪个分片的那一列。按最常见的查询来选，选了几乎改不了。", lesson: "storage/sharding" },
+  { term: "范围分片", en: "Range sharding", text: "按键的连续范围切。范围查询便宜，可递增的键会让新数据全挤在最后一片。", lesson: "storage/sharding" },
+  { term: "哈希分片", en: "Hash sharding", text: "按键的哈希值切。负载均匀，可一段连续的键要问遍所有分片。", lesson: "storage/sharding" },
+  { term: "一致性哈希", en: "Consistent hashing", text: "把哈希值围成环，机器也放到环上，键归顺时针遇到的第一台。加一台只搬约 1/(N+1) 的键。", lesson: "storage/consistent-hashing" },
+  { term: "虚拟节点", en: "Virtual node", text: "每台机器在哈希环上放很多个点，各段长短的运气被平均掉，负载偏差约降到 1/√v。", lesson: "storage/consistent-hashing" },
 ]

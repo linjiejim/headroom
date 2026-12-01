@@ -100,6 +100,19 @@ import { NinesTable } from "./tables"
 | 好机器一天被误摘几次 | $\dfrac{86400}{I}(1-q)\,q^F$，$q$ 是一次探测误判的概率 | [健康检查与摘除](/learn/load-balancing/health-checks) |
 | 扩容阈值最高定多少 | $\rho_{\text{目标}} \le \lambda(t-L)/\lambda(t)$；扩容延迟 $L$ 内流量涨成 $k$ 倍，就要低于 $1/k$ | [弹性伸缩](/learn/load-balancing/autoscaling) |
 
+## 存储扩展
+
+| 问题 | 公式或经验 | 讲它的课 |
+| --- | --- | --- |
+| B+ 树有几层 | $\log_{f} N$：每页上千个键时，十亿行三四层；上面几层常在内存里 | [索引](/learn/storage/indexes) |
+| 页面装多满 | 随机键约 $\ln 2 \approx 69\%$，递增键接近 100% | [索引](/learn/storage/indexes) |
+| 写一行要改几棵树 | 1 + 索引个数 | [索引](/learn/storage/indexes) |
+| 写完 $\delta$ 秒后读从库读到旧值 | $P(\text{复制延迟} > \delta)$，延迟有长尾，降不到零 | [读写分离与复制延迟](/learn/storage/read-replicas) |
+| 按范围切、键按时间递增 | 最新的一片扛走大部分流量（Zipf $s = 1$、10 片时约 80%） | [分片](/learn/storage/sharding) |
+| 按哈希切时一段连续的键 | 要问 $S\,(1-(1-1/S)^Q)$ 片，几乎全部 | [分片](/learn/storage/sharding) |
+| 加一台要搬多少 | 取模 $N/(N+1)$；哈希环 $1/(N+1)$ | [一致性哈希](/learn/storage/consistent-hashing) |
+| 虚拟节点 $v$ 个时的负载偏差 | 变异系数 $\sqrt{(N-1)/(Nv+1)} \approx 1/\sqrt{v}$ | [一致性哈希](/learn/storage/consistent-hashing) |
+
 ## 复制与一致性
 
 | 选择 | 写入要等 | 出事时 |

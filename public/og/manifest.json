@@ -208,6 +208,42 @@
     "约 44 分钟"
    ]
   },
+  "/learn/storage/indexes": {
+   "kicker": "存储扩展 · 第 1 课",
+   "title": "索引",
+   "summary": "从扫全表到查三层树：索引让读快了多少，又让写慢了多少。",
+   "meta": [
+    "入门",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/storage/read-replicas": {
+   "kicker": "存储扩展 · 第 2 课",
+   "title": "读写分离与复制延迟",
+   "summary": "从库分担读流量，代价是可能读到刚才的旧值：「读己之写」怎么保证。",
+   "meta": [
+    "基础",
+    "约 11 分钟"
+   ]
+  },
+  "/learn/storage/sharding": {
+   "kicker": "存储扩展 · 第 3 课",
+   "title": "分片",
+   "summary": "按什么切：范围分片、哈希分片，以及热点分片和跨分片查询的代价。",
+   "meta": [
+    "进阶",
+    "约 12 分钟"
+   ]
+  },
+  "/learn/storage/consistent-hashing": {
+   "kicker": "存储扩展 · 第 4 课",
+   "title": "一致性哈希",
+   "summary": "加一台机器，取模要搬走几乎所有键，哈希环只搬一小份；虚拟节点让负载更匀。",
+   "meta": [
+    "进阶",
+    "约 11 分钟"
+   ]
+  },
   "/learn/resilience": {
    "kicker": "第三阶段 · 出错是常态",
    "title": "韧性",

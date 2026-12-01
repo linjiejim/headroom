@@ -1,0 +1,146 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "十台缓存机器，每个键按哈希值对十取模，分到其中一台。",
+      "beats": {
+        "ten": "十台",
+        "mod": "对十取模"
+      },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "grow",
+      "text": "业务涨了，加一台。",
+      "beats": {
+        "busy": "业务涨了",
+        "addone": "加一台"
+      },
+      "gapAfter": 0.4
+    },
+    {
+      "id": "remap",
+      "text": "可取模变成了对十一取模，几乎每个键都换了家：十个里有九个。",
+      "beats": {
+        "eleven": "对十一取模",
+        "every": "每个键",
+        "nine": "十个里有九个"
+      },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "miss",
+      "text": "对缓存来说，就是九成一下子失效，读全都打到数据库上。",
+      "beats": {
+        "ninety": "九成",
+        "db": "数据库"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "ring",
+      "text": "换一种放法：把哈希值首尾相接，围成一个环，机器也放到环上。",
+      "beats": {
+        "other": "换一种放法",
+        "circle": "围成一个环",
+        "onring": "机器也放到环上"
+      },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "walk",
+      "text": "每个键顺时针走，遇到的第一台机器，就是它的家。",
+      "beats": {
+        "clockwise": "顺时针",
+        "home": "它的家"
+      },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "addring",
+      "text": "再加一台，它只从邻居那里接过一段，别的键都不动：只搬了十一分之一左右。",
+      "beats": {
+        "again": "再加一台",
+        "neighbor": "邻居",
+        "stay": "都不动",
+        "eleventh": "十一分之一"
+      },
+      "gapAfter": 0.9
+    },
+    {
+      "id": "luck",
+      "text": "可每台只有一个点，段的长短全凭运气，最忙的那台，是平均的两倍多。",
+      "beats": {
+        "onepoint": "一个点",
+        "fortune": "运气",
+        "twice": "两倍多"
+      },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "vnodes",
+      "text": "给每台放一百个虚拟节点，运气被平均掉，各台就差不多一样多了。",
+      "beats": {
+        "hundred": "一百个虚拟节点",
+        "averaged": "平均掉",
+        "even": "差不多一样多"
+      },
+      "gapAfter": 1.5
+    },
+    {
+      "id": "outro",
+      "text": "下面的实验里，先加一台机器，再拖动虚拟节点试试。",
+      "beats": {
+        "drag": "加一台机器"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "thump",
+      "send": 0.3
+    },
+    {
+      "at": "ninety",
+      "kind": "knock",
+      "f": 160
+    },
+    {
+      "at": "clockwise",
+      "offset": -0.3,
+      "kind": "air",
+      "dur": 0.7,
+      "f0": 300,
+      "f1": 2400,
+      "send": 0.5
+    },
+    {
+      "at": "eleventh",
+      "kind": "glass",
+      "f": 784,
+      "send": 0.5
+    },
+    {
+      "at": "even",
+      "kind": "glass",
+      "f": 659,
+      "send": 0.5
+    },
+    {
+      "at": "outro",
+      "offset": -0.4,
+      "kind": "glass",
+      "f": 880,
+      "dur": 1.1,
+      "bright": 0.5,
+      "send": 0.6
+    }
+  ]
+}
