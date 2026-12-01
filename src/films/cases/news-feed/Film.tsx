@@ -45,6 +45,9 @@ const CELL = 1.15
 const cellXY = (i: number): [number, number] => [GX + (i % COLS) * PITCH, GY + Math.floor(i / COLS) * PITCH]
 const READER = 7 * COLS + 13
 const LISTX = 44
+/** The celebrity's followers: a dense field over the grid's area. */
+const DENSE: [number, number][] = []
+for (let r = 0; r < 19; r++) for (let c = 0; c < 38; c++) DENSE.push([GX - 0.3 + c * 0.89, GY - 0.4 + r * 0.89])
 const LISTY = 11
 
 function Stage({ t, b, still }: StageProps) {
@@ -66,10 +69,6 @@ function Stage({ t, b, still }: StageProps) {
   const flushed = ease(b.flows - 0.3, 1.0)
   const pullArrow = ease(b.pullit - 0.1, 0.9)
   const reads = t >= b.extra - 0.1 ? 6 : 1
-
-  // dense field for the celebrity's followers
-  const dense: [number, number][] = []
-  for (let r = 0; r < 26; r++) for (let c = 0; c < 52; c++) dense.push([GX - 0.4 + c * 0.65, GY - 0.6 + r * 0.65])
 
   return (
     <>
@@ -106,8 +105,8 @@ function Stage({ t, b, still }: StageProps) {
             })}
           </g>
           <g opacity={celeb}>
-            {dense.map(([x, y], i) => (
-              <rect key={i} x={x} y={y} width={0.42} height={0.42} fill={FAINT} opacity={0.7} stroke="none" />
+            {DENSE.map(([x, y], i) => (
+              <rect key={i} x={x} y={y} width={0.5} height={0.5} fill={FAINT} opacity={0.7} stroke="none" />
             ))}
             {(() => {
               const [x, y] = cellXY(READER)

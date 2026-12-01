@@ -152,7 +152,7 @@ function evaluate(x: number, c: Choices, open: number | null): CaseState {
 
   if (focus === 0) {
     const next = MILESTONES[1].at
-    readouts.push({ label: "高峰每秒", value: `发帖 ${formatCount(posts)}`, sub: `刷首页 ${perSec(reads)}` })
+    readouts.push({ label: "高峰每秒发帖", value: formatCount(posts, "条"), sub: `刷首页 ${perSec(reads)}` })
     if (pick === "pull") {
       const kNext = Math.min(FOLLOWS, nodesFor(rates(next).reads * FOLLOWS))
       readouts.push({ label: "缓存每秒操作", value: perSec(reads * FOLLOWS), sub: `推的话只要 ${perSec(posts * FOLLOWS + reads)}` })
