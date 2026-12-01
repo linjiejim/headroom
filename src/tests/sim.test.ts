@@ -3,7 +3,7 @@
  * the two side by side, so either one being wrong would show up in a lesson as a mismatch.
  */
 import { describe, expect, it } from "vitest"
-import { Outcome, answeredAt, dist, erlangC, fluidQueue, meanCapped, meanInSystem, mg1, mm1, mm1Deadline, mmc, normalQuantile, rate, retryDelay, retryTheory, rng, separateQueues, simulateQueue, snapshot, timeline, zipf } from "@/lab"
+import { Outcome, answeredAt, dist, erlangC, fluidQueue, meanCapped, meanInSystem, mg1, mm1, mm1Deadline, mmc, networkStats, normalQuantile, rate, retryDelay, retryTheory, rng, separateQueues, simulateNetwork, simulateQueue, snapshot, timeline, zipf } from "@/lab"
 
 const close = (a: number, b: number, rel: number) => expect(Math.abs(a - b) / Math.abs(b), `${a} vs ${b}`).toBeLessThan(rel)
 
@@ -352,5 +352,28 @@ describe("servers coming and going", () => {
     expect(fluid.backlog[300]).toBeCloseTo(20_000, 3)
     expect(Math.abs(tl.inSystem[29] - 4 - fluid.backlog[300])).toBeLessThan(4 * Math.sqrt(60_000 + 40_000))
     expect(tl.inSystem[44]).toBeLessThan(30)
+  })
+})
+
+describe("network", () => {
+  it("a feed-forward network of M/M/c stations with random routing has the Jackson mean: the stations' means added up", () => {
+    // app servers, then a cache for every request, then one of two databases for 30 % of them
+    const lambda = 400
+    const run = simulateNetwork({
+      lambda,
+      stations: [
+        { servers: 4, service: dist.exponential(0.008) },
+        { servers: 1, service: dist.exponential(0.001) },
+        { servers: 2, service: dist.exponential(0.01) },
+        { servers: 2, service: dist.exponential(0.01) },
+      ],
+      route: (r) => (r() < 0.3 ? { path: [0, 1, r() < 0.5 ? 2 : 3] } : { path: [0, 1] }),
+      count: 80_000,
+      seed: 3,
+    })
+    const W = mmc(lambda, 0.008, 4).W + mm1(lambda, 0.001).W + 0.3 * mmc(lambda * 0.15, 0.01, 2).W
+    close(networkStats(run).meanW, W, 0.04)
+    close(run.stations[0].utilization, (lambda * 0.008) / 4, 0.03)
+    close(run.stations[2].visits / run.n, 0.15, 0.05)
   })
 })
