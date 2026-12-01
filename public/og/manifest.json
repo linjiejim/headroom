@@ -190,6 +190,42 @@
     "约 45 分钟"
    ]
   },
+  "/learn/caching/hit-rate": {
+   "kicker": "缓存 · 第 1 课",
+   "title": "命中率与访问倾斜",
+   "summary": "命中率从 99% 掉到 90%，后端流量变成 10 倍；缓存加大的收益为什么递减。",
+   "meta": [
+    "基础",
+    "约 11 分钟"
+   ]
+  },
+  "/learn/caching/eviction": {
+   "kicker": "缓存 · 第 2 课",
+   "title": "淘汰策略",
+   "summary": "满了先扔谁：LRU、LFU、TTL 各适合什么访问模式。",
+   "meta": [
+    "基础",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/caching/invalidation": {
+   "kicker": "缓存 · 第 3 课",
+   "title": "失效与一致性",
+   "summary": "改了数据库，缓存怎么跟上：旁路缓存、先删还是先写、读到旧值的窗口有多宽。",
+   "meta": [
+    "进阶",
+    "约 12 分钟"
+   ]
+  },
+  "/learn/caching/stampede": {
+   "kicker": "缓存 · 第 4 课",
+   "title": "击穿、雪崩与冷启动",
+   "summary": "缓存是容量的一部分：清空之后后端被打穿、自己恢复不了；请求合并怎么救场。",
+   "meta": [
+    "进阶",
+    "约 12 分钟"
+   ]
+  },
   "/learn/async": {
    "kicker": "第二阶段 · 撑住更多流量和数据",
    "title": "队列与异步",
@@ -251,6 +287,51 @@
    "meta": [
     "5 节课",
     "约 55 分钟"
+   ]
+  },
+  "/learn/resilience/timeouts": {
+   "kicker": "韧性 · 第 1 课",
+   "title": "超时",
+   "summary": "等多久才放弃：从延迟分布定超时，多层调用怎么分超时预算。",
+   "meta": [
+    "基础",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/resilience/retries": {
+   "kicker": "韧性 · 第 2 课",
+   "title": "重试、退避与抖动",
+   "summary": "重试把负载乘了上去：指数退避、随机抖动和重试预算各管什么。",
+   "meta": [
+    "进阶",
+    "约 12 分钟"
+   ]
+  },
+  "/learn/resilience/rate-limiting": {
+   "kicker": "韧性 · 第 3 课",
+   "title": "限流",
+   "summary": "固定窗口在边界上放过两倍流量，令牌桶在突发和均速之间取舍。",
+   "meta": [
+    "基础",
+    "约 11 分钟"
+   ]
+  },
+  "/learn/resilience/circuit-breakers": {
+   "kicker": "韧性 · 第 4 课",
+   "title": "熔断与降级",
+   "summary": "下游已经倒了就别再敲门：熔断器的三种状态，降级时给用户什么。",
+   "meta": [
+    "基础",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/resilience/metastability": {
+   "kicker": "韧性 · 第 5 课",
+   "title": "重试风暴与亚稳态",
+   "summary": "触发原因消失了，系统却站不起来：亚稳态故障是怎么自己维持下去的。",
+   "meta": [
+    "进阶",
+    "约 12 分钟"
    ]
   },
   "/learn/replication": {

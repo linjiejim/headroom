@@ -390,20 +390,35 @@ export const cacheTheory = {
   },
 
   /**
-   * Entries that expire `ttl` seconds after they were fetched, no size limit, Poisson requests at `rate`.
-   * A key asked for λ·p times a second is fetched, then hit for the next ttl seconds: its hit rate is
-   * λp·ttl / (1 + λp·ttl), and it is held for that same share of the time.
+   * Entries that expire `ttl` seconds after they were fetched, Poisson requests at `rate`. A key asked for
+   * λ·p times a second is fetched, then hit for the next ttl seconds: its hit rate is λp·ttl / (1 + λp·ttl),
+   * and it is held for that same share of the time. With a `size` the cache may fill before entries expire;
+   * then it throws out the oldest (FIFO), which behaves like the same formula with a shorter time T that
+   * fills exactly `size` entries (the FIFO analogue of Che's approximation).
    */
-  ttl(z: Zipf, rate: number, ttl: number): { hitRate: number; held: number } {
+  ttl(z: Zipf, rate: number, ttl: number, size = Infinity): { hitRate: number; held: number; T: number } {
     const p = z.probs
-    let h = 0
-    let held = 0
-    for (let i = 0; i < p.length; i++) {
-      const x = rate * p[i] * ttl
-      const f = Number.isFinite(x) ? x / (1 + x) : 1
-      h += p[i] * f
-      held += f
+    const at = (T: number) => {
+      let h = 0
+      let held = 0
+      for (let i = 0; i < p.length; i++) {
+        const x = rate * p[i] * T
+        const f = Number.isFinite(x) ? x / (1 + x) : 1
+        h += p[i] * f
+        held += f
+      }
+      return { hitRate: h, held }
     }
-    return { hitRate: h, held }
+    const free = at(ttl)
+    if (free.held <= size) return { ...free, T: ttl }
+    let lo = 0
+    let hi = ttl
+    for (let it = 0; it < 60; it++) {
+      const mid = (lo + hi) / 2
+      if (at(mid).held < size) lo = mid
+      else hi = mid
+    }
+    const T = (lo + hi) / 2
+    return { ...at(T), T }
   },
 }

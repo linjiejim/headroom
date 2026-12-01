@@ -1,0 +1,147 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "凌晨两点，数据库卡了两秒半。两秒半后它好了，可服务再也没回来。",
+      "beats": {
+        "night": "凌晨两点",
+        "stall": "卡了两秒半",
+        "fine": "它好了",
+        "never": "再也没回来"
+      },
+      "gapAfter": 0.9
+    },
+    {
+      "id": "setup",
+      "text": "倒回去看。这个服务每秒来一百八十个请求，最多能处理两百个，忙九成。",
+      "caption": "倒回去看。这个服务每秒来 180 个请求，最多能处理 200 个，忙九成。",
+      "beats": {
+        "rewind": "倒回去",
+        "in": "一百八十个",
+        "cap": "两百个",
+        "busy": "九成"
+      },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "slow",
+      "text": "数据库一卡，处理能力掉到三分之一，队伍开始变长。",
+      "beats": {
+        "slowNow": "一卡",
+        "third": "三分之一",
+        "queue": "队伍开始变长"
+      },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "timeout",
+      "text": "排了一秒还没轮到，客户端就放弃了，马上再发一次。",
+      "beats": {
+        "second": "一秒",
+        "giveup": "放弃",
+        "again": "再发一次"
+      },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "waste",
+      "text": "可服务器不知道它走了，照样把这个请求做完。做完了，没人要。",
+      "beats": {
+        "unaware": "不知道",
+        "finish": "做完",
+        "nobody": "没人要"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "stuck",
+      "text": "数据库好了，可队伍里的请求全都过期了。每来一个请求，就变成三个。",
+      "beats": {
+        "recovered": "数据库好了",
+        "expired": "过期",
+        "three": "变成三个"
+      },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "math",
+      "text": "负载是处理能力的零点九乘三，两点七倍。队伍永远消化不完。",
+      "caption": "负载是处理能力的 0.9 × 3 = 2.7 倍。队伍永远消化不完。",
+      "beats": {
+        "load": "负载",
+        "times": "两点七倍",
+        "forever": "永远"
+      },
+      "gapAfter": 1.0
+    },
+    {
+      "id": "fix",
+      "text": "要出来，得同时做两件事：入口先少放一些进来，服务器丢掉已经过期的请求。",
+      "beats": {
+        "two": "两件事",
+        "gate": "少放一些",
+        "drop": "丢掉"
+      },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "back",
+      "text": "几秒钟，队伍就清空了，系统回到正常状态。",
+      "beats": {
+        "clear": "清空",
+        "normal": "正常状态"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "outro",
+      "text": "下面的实验里，先拖变慢的时长，找到那个门槛。",
+      "beats": {
+        "drag": "变慢的时长"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "thump",
+      "send": 0.3
+    },
+    {
+      "at": "never",
+      "kind": "knock",
+      "f": 160
+    },
+    {
+      "at": "nobody",
+      "kind": "knock",
+      "f": 150
+    },
+    {
+      "at": "times",
+      "kind": "glass",
+      "f": 659,
+      "send": 0.5
+    },
+    {
+      "at": "drop",
+      "kind": "air",
+      "dur": 0.7,
+      "f0": 300,
+      "f1": 2400,
+      "send": 0.5
+    },
+    {
+      "at": "normal",
+      "kind": "glass",
+      "f": 784,
+      "send": 0.5
+    }
+  ]
+}

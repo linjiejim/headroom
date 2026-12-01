@@ -100,6 +100,19 @@ import { NinesTable } from "./tables"
 | 好机器一天被误摘几次 | $\dfrac{86400}{I}(1-q)\,q^F$，$q$ 是一次探测误判的概率 | [健康检查与摘除](/learn/load-balancing/health-checks) |
 | 扩容阈值最高定多少 | $\rho_{\text{目标}} \le \lambda(t-L)/\lambda(t)$；扩容延迟 $L$ 内流量涨成 $k$ 倍，就要低于 $1/k$ | [弹性伸缩](/learn/load-balancing/autoscaling) |
 
+## 缓存
+
+| 问题 | 公式或经验 | 讲它的课 |
+| --- | --- | --- |
+| 打到数据库的读 | $\lambda(1-h)$：命中率 99% 到 90% 是十倍 | [命中率与访问倾斜](/learn/caching/hit-rate) |
+| 访问倾斜 | Zipf：第 $k$ 热的键被读的次数正比于 $1/k^s$；$s=1$、一万个键时最热的 1% 占一半 | [命中率与访问倾斜](/learn/caching/hit-rate) |
+| LRU 的命中率 | Che 近似：$T$ 解 $\sum_i (1-e^{-p_i T}) = C$，命中率 $\sum_i p_i (1-e^{-p_i T})$ | [命中率与访问倾斜](/learn/caching/hit-rate) |
+| 命中率上限（热度不变时） | 只放最热的 $C$ 个键：它们的份额之和，LFU 收敛到这里 | [淘汰策略](/learn/caching/eviction) |
+| TTL 缓存的命中率 | 每个键 $\dfrac{\lambda p\,\tau}{1+\lambda p\,\tau}$；容量先满时按先进先出，同一个式子换成更短的 $T$ | [淘汰策略](/learn/caching/eviction) |
+| 旧值最多活多久 | 一个 TTL；写的顺序只能让漏网的旧值更少，不能没有 | [失效与一致性](/learn/caching/invalidation) |
+| 击穿时同时查库的请求 | 这个键每秒的读 × 查一次的时间 | [击穿、雪崩与冷启动](/learn/caching/stampede) |
+| 数据库扛得住的最低命中率 | $h \ge 1 - \mu/\lambda$；缓存全空时要 $\mu \ge \lambda$ 才保证回得来 | [击穿、雪崩与冷启动](/learn/caching/stampede) |
+
 ## 队列与异步
 
 | 问题 | 公式或经验 | 讲它的课 |
@@ -111,6 +124,18 @@ import { NinesTable } from "./tables"
 | 队列上限 | 要比 $\mu \times$ 超时 小得多，否则放进来的照样超时 | [队列不解决过载](/learn/async/overload) |
 | 每批确认一次时崩溃一次 | 平均影响半批：先确认的丢，后确认的重 | [投递语义](/learn/async/delivery) |
 | 去重窗口 | 至少盖住 重试次数 × 超时 + 全部退避，再加上崩溃重放的尾巴 | [幂等](/learn/async/idempotency) |
+
+## 韧性
+
+| 问题 | 公式或规则 |
+| --- | --- |
+| 超时时占住多少线程 | $L = \lambda \times E[\min(X, \tau)]$：一小撮卡死的调用就能把它撑到 $\lambda \tau \times$ 卡死的比例 |
+| 超时设多长 | 下游延迟的尾巴之后（约 p99.9 加余量）；里层比外层短，最好传递截止时间 |
+| 重试放大 | 每个请求平均 $1 + p + \cdots + p^r$ 次；下游整体挂掉时 $p = 1$，负载是 $1 + r$ 倍 |
+| 多层重试 | 每层最多 $1 + r$ 次，三层就是 $(1 + r)^3$；重试只放一层，或共享预算 |
+| 限流：任意 1 秒最多放过 | 固定窗口 2 倍限额；滑动窗口限额；令牌桶限额 + 桶；漏桶限额（排队最长桶 ÷ 速率） |
+| 熔断器 | 阈值远高于平时的错误率；下游恢复后平均还要挡约半个冷却时间 |
+| 亚稳态 | 卡住时负载 $\rho(1 + r)$ 倍处理能力，大于 1 就出不来；触发门槛约 $\mu\tau / (\lambda - \mu/k)$（变慢 $k$ 倍） |
 
 ## 复制与一致性
 
