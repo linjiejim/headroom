@@ -7,10 +7,12 @@
  */
 export * from "jim-learn/kit/lab"
 export * from "./colors"
-// this course's own: the traffic diagram, randomness, queueing theory and the simulator
+// this course's own: the traffic diagram, randomness, queueing theory and the simulators
+export * from "./cache"
 export * from "./compare"
 export * from "./flow"
 export * from "./Guess"
 export * from "./queueing"
 export * from "./random"
+export * from "./ring"
 export * from "./sim"
