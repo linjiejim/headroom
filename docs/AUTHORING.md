@@ -263,6 +263,27 @@ ringTheory.shareCv(10, 100)                  // √((N−1)/(N·v+1))，约 1/�
 
 - 节点的位置只由 id、虚拟节点编号和种子决定：加一个节点只多出它自己的点，别的点不动，所以搬走的键全部去了新节点。`pos`、`owner` 是环上排好序的点，画环直接用。`hash01(a, b?, seed?)` 是同一个哈希，结果在 [0, 1)。
 
+### 副本与网络：`simulateNet`
+
+复制、一致性和共识几课的舞台：n 个节点跑同一个协议，消息有随机延迟，连线会断，节点会宕机、会卡住，时钟会偏。
+
+```tsx
+const run = simulateNet(protocol, {
+  n: 5, delay: dist.lognormal(0.01, 0.3), until: 3, seed: 2,
+  faults: [{ kind: "crash", node: 0, from: 0.8, to: 1.25 }, { kind: "partition", groups: [[1, 2], [0, 3, 4]], from: 1.5 }],
+  clocks: [{}, { offset: -0.02 }],             // 2 号的钟慢 20 ms
+  inputs: [{ at: 0.1, node: 0, input: 7 }],    // 客户端请求
+})
+messagesAt(run, t)       // 此刻在路上的消息，各走了几成：画动画用
+upAt(run.faults, i, t)   // 还有 linkUp(faults, a, b, t)、pauseAt、clockAt
+```
+
+- 协议是一个状态机：`init`、`receive`、`timer`、`input`，以及 `restart`（宕机重启后留下什么，默认从头来）。处理器里用 `ctx.send`、`broadcast`、`after`（同名定时器后设的顶掉先设的）、`cancel`、`note`。`ctx.now` 是真实时间；`ctx.clock` 和 `after` 走本机的钟，有偏差、漂移时和真实时间不一样。
+- 故障：`crash`（期间收不到消息，定时器作废）、`pause`（GC 停顿：发给它的一切排队等它醒来，钟照走）、`cut`（一条连线）、`partition`（分组）。消息在发出和到达时各查一次链路，断了就丢（`lost`）。
+- `run.notes` 是协议自己记下的事（选上主、提交、丢了一个写），组件按时间回放；`run.messages` 按发送顺序排。
+- 一起提供的理论：`choose`、`binomialPmf`、`atLeast`、`majority`、`orderStatMean(dist, k, n)`（n 个里第 k 快的平均：写等第 W 个确认要多久）。
+- 各课的协议在 `src/widgets/<章 id>/*.ts`，文件头写着模型和理论；测试在 `src/tests/replicas.test.ts`。
+
 ### 随机数和分布：`@/lab` 的 `random.ts`
 
 | 零件 | 说明 |
