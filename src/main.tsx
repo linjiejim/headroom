@@ -1,6 +1,6 @@
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
-import { BrowserRouter } from "react-router-dom"
+import { BrowserRouter } from "react-router"
 import { LucideProvider } from "lucide-react"
 import "@fontsource-variable/inter"
 import "katex/dist/katex.min.css"

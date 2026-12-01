@@ -1,5 +1,5 @@
 import * as React from "react"
-import { useLocation } from "react-router-dom"
+import { useLocation } from "react-router"
 import { MDXProvider } from "@mdx-js/react"
 import { Page, PageHeader } from "jim-learn/kit/ui"
 import { HeadingIdContext, TocAside, TocContext, useMdxComponents, useToc } from "jim-learn/kit"

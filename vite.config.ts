@@ -32,6 +32,8 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["jim-learn/kit/testing/setup"],
+    // the kit goes through Vite like the tests do, so both import one react-router (and one React context)
+    server: { deps: { inline: ["jim-learn"] } },
     css: false,
     // worktrees under .claude/ carry their own copy of src/tests and node_modules: running those here fails on a second React
     exclude: [...configDefaults.exclude, ".claude/worktrees/**"],

@@ -23,7 +23,7 @@ export const seo = createSeo({
   text: TEXT,
   // Chinese only for now: the English pages (unpublished) show the same words
   pages: ({ at, site, t }) => [
-    { path: at("/reference"), title: `速查 · ${site.name}`, description: REFERENCE, card: { kicker: t.seo.reference, title: "速查", summary: REFERENCE } },
+    { path: at("/reference"), title: `速查 · ${site.name}`, description: REFERENCE, card: { kicker: t.home.reference, title: "速查", summary: REFERENCE } },
     { path: at("/glossary"), title: `${t.seo.glossary} · ${site.name}`, description: GLOSSARY, card: { kicker: t.seo.reference, title: t.seo.glossary, summary: GLOSSARY } },
   ],
 })

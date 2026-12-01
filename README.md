@@ -94,6 +94,7 @@ docs/
 
 1. `src/curriculum/curriculum.ts` 里已经登记了标题、摘要、难度和时长。
 2. 写 `src/content/<章>/<课>.mdx`，交互组件放 `src/widgets/<章>/`。
-3. 照 `docs/AUTHORING.md` 的规范写，跑 `npm test`。
+3. 照 `docs/AUTHORING.md` 的规范写。
+4. `npm run og` 画这节课的分享卡（要本机装着 Chrome），PNG 和 `public/og/manifest.json` 一起提交；然后跑 `npm test`（分享卡缺了或过期它会提醒）。
 
 技术栈：Vite、React 19、TypeScript、Tailwind CSS v4、MDX、KaTeX、jim-uiux、vitest。

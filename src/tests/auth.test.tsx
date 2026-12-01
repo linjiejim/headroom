@@ -5,7 +5,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react"
-import { MemoryRouter, Route, Routes } from "react-router-dom"
+import { MemoryRouter, Route, Routes } from "react-router"
 import { createTestAccountService, type TestAccountService } from "jim-learn/testing"
 import { CourseProvider, LessonPage } from "jim-learn/kit"
 import { Toaster, TooltipProvider } from "jim-learn/kit/ui"
