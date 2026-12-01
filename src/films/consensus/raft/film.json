@@ -1,0 +1,75 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "五台机器存同一份数据。挂掉两台，照样能写；挂掉三台，一条也写不进去。",
+      "beats": { "five": "五台机器", "two": "挂掉两台", "ok": "照样能写", "three": "挂掉三台", "none": "写不进去" },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "leader",
+      "text": "Raft 先选出一个主。所有命令都交给主，主再发给另外四台。",
+      "beats": { "elect": "选出一个主", "cmd": "所有命令", "four": "另外四台" },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "commit",
+      "text": "三台写下了，这条命令就算提交：三台，是五台里的多数。",
+      "beats": { "wrote": "三台写下", "commitWord": "提交", "major": "多数" },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "beat",
+      "text": "平时，主每隔五十毫秒发一次心跳，告诉大家：我还在。",
+      "caption": "平时，主每隔 50 ms 发一次心跳，告诉大家：我还在。",
+      "beats": { "heartbeat": "心跳", "here": "我还在" },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "dies",
+      "text": "现在主挂了。心跳停了，其余四台开始倒计时。",
+      "beats": { "dead": "主挂了", "silent": "心跳停了", "count": "倒计时" },
+      "gapAfter": 0.4
+    },
+    {
+      "id": "timeout",
+      "text": "每台的倒计时长短不一。最先到点的那台，把任期加一，向大家拉票。",
+      "beats": { "random": "长短不一", "first": "最先到点", "term": "任期加一", "ask": "拉票" },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "votes",
+      "text": "拿到三票，它就是新主，接着提交。从旧主挂掉算起，不到两百毫秒。",
+      "caption": "拿到三票，它就是新主，接着提交。从旧主挂掉算起，不到 200 ms。",
+      "beats": { "votes3": "三票", "newLeader": "新主", "fast": "两百毫秒" },
+      "gapAfter": 0.9
+    },
+    {
+      "id": "split",
+      "text": "要是网络把主和一台从隔开，它们只有两台，凑不够多数，什么也提交不了。",
+      "beats": { "cut": "隔开", "only": "两台", "cant": "提交不了" },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "majority",
+      "text": "另一边的三台选出新主，照常写。所以五台，能容忍两台出事。",
+      "beats": { "other": "另一边的三台", "goes": "照常写", "tolerate": "容忍两台" },
+      "gapAfter": 0.8
+    },
+    { "id": "outro", "text": "下面的实验里，先让主挂掉，再试试一次挂三台。", "beats": { "drag": "主挂掉" } }
+  ],
+  "sfx": [
+    { "at": "intro", "offset": -0.5, "kind": "thump", "send": 0.3 },
+    { "at": "none", "kind": "knock", "f": 160 },
+    { "at": "dead", "kind": "knock", "f": 170 },
+    { "at": "newLeader", "kind": "glass", "f": 659, "send": 0.5 },
+    { "at": "cant", "kind": "knock", "f": 150 },
+    { "at": "goes", "kind": "glass", "f": 784, "send": 0.5 },
+    { "at": "outro", "offset": -0.4, "kind": "glass", "f": 880, "dur": 1.1, "bright": 0.5, "send": 0.6 }
+  ]
+}
