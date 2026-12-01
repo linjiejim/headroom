@@ -89,7 +89,7 @@ export function CorrelatedLab() {
     tone = "warn"
     note = `地板是 βu = ${share(theory.floor)}，一年 ${downtime(theory.floor * YEAR_SECONDS)}。现在 ${n} 个副本一年停 ${downtime(theory.U * YEAR_SECONDS)}，其中 ${percent(theory.commonShare, theory.commonShare > 0.99 && theory.commonShare < 1 ? 1 : 0)} 是一起坏的。再加副本也低不过这条线，要降 β（拆开故障域、灰度发布）或者降 u。`
   }
-  if (expected < 30) note += ` 一年预期只停 ${downtime(expected * 60)}，仿真里碰上几次全凭运气。`
+  if (expected < 30) note += expected * 60 < 1e-3 ? `一年预期停机不到 1 毫秒，仿真的一年里多半一次也碰不上。` : `一年预期只停 ${downtime(expected * 60)}，仿真里碰上几次全凭运气。`
 
   return (
     <Lab

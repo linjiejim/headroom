@@ -160,7 +160,7 @@ export function SeriesParallelLab() {
   } else {
     note = `每层 ${n} 台：同一分钟里 ${n} 台都坏，这一层才停，概率是 ${share(u)} 的 ${n} 次方，${share(u ** n)}。前提是它们各坏各的。`
   }
-  if (expected < 30) note += ` 一年预期只停 ${downtime(expected * 60)}，仿真里碰上几次全凭运气。`
+  if (expected < 30) note += expected * 60 < 1e-3 ? `一年预期停机不到 1 毫秒，仿真的一年里多半一次也碰不上。` : `一年预期只停 ${downtime(expected * 60)}，仿真里碰上几次全凭运气。`
 
   return (
     <Lab

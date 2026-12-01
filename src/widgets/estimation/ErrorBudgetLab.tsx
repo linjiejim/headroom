@@ -185,7 +185,7 @@ export function ErrorBudgetLab() {
   } else if (used > 1) {
     tone = "bad"
     const need = budget / (releases * p)
-    note = `平均每月故障 ${mins(theory.mean)}，预算只有 ${mins(budget)}：平均就超支。要么把发现加回滚压到 ${mins(need)} 以内，要么让出问题的发布少 ${percent(1 - 1 / used)}。`
+    note = `平均每月故障 ${mins(theory.mean)}，预算只有 ${mins(budget)}：平均就超支。要么把发现加回滚压到 ${mins(need)}以内，要么让出问题的发布少 ${percent(1 - 1 / used)}。`
   } else if (theory.over > 0.1) {
     tone = "warn"
     note = `平均只用掉预算的 ${percent(used)}，可 10 年里有 ${overCount} 个月超支：故障一次来一整块，撞上两次就超了。`

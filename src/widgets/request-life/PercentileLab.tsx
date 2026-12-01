@@ -136,12 +136,15 @@ export function PercentileLab() {
             { points: simPts, step: true, area: true, label: "仿真", color: trace.latency },
             { points: theoryPts.map(([x, y]) => [x, log ? Math.max(y, floor / 2) : y] as [number, number]), step: true, dashed: true, label: "理论", color: trace.theory },
           ]}
-          // the trailing spaces widen the boxes Plot reserves for the labels, so neighbours keep a gap
+          // the trailing spaces widen the boxes Plot reserves for the labels, so neighbours keep a gap.
+          // Plot places labels in this order, each right of its line unless that spot is taken: the
+          // right-hand line of each close pair goes first, so on a phone the left one's label moves to
+          // the left of its own line instead of sitting across its neighbour's.
           lines={[
-            { x: sim.p50, label: "p50 ", color: trace.good },
             { x: sim.mean, label: "平均", color: trace.second },
-            { x: sim.p99, label: "p99  ", color: trace.latency },
+            { x: sim.p50, label: "p50 ", color: trace.good },
             { x: sim.p999, label: "p99.9", color: trace.error },
+            { x: sim.p99, label: "p99  ", color: trace.latency },
           ]}
         />
       </LabStage>
