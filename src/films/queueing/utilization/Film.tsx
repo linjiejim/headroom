@@ -131,7 +131,7 @@ function Stage({ t, b, still }: StageProps) {
     t,
     [
       { t: 0, x: 50, y: 28.125, zoom: 1 },
-      { t: b.headroom - 0.2, x: 20, y: 27, zoom: 0.68, dur: 1.0 },
+      { t: b.headroom - 0.2, x: 23, y: 27, zoom: 0.68, dur: 1.0 },
     ],
     still,
   )
