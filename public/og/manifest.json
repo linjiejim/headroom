@@ -280,6 +280,42 @@
     "约 47 分钟"
    ]
   },
+  "/learn/consensus/clocks": {
+   "kicker": "时间与共识 · 第 1 课",
+   "title": "时钟不可信",
+   "summary": "时钟会漂也会跳：按时间戳定先后会丢数据，逻辑时钟怎么帮忙。",
+   "meta": [
+    "进阶",
+    "约 11 分钟"
+   ]
+  },
+  "/learn/consensus/split-brain": {
+   "kicker": "时间与共识 · 第 2 课",
+   "title": "脑裂与租约",
+   "summary": "两台都以为自己是主：租约、多数派和防护令牌怎么防。",
+   "meta": [
+    "进阶",
+    "约 11 分钟"
+   ]
+  },
+  "/learn/consensus/raft": {
+   "kicker": "时间与共识 · 第 3 课",
+   "title": "Raft 的直觉",
+   "summary": "选主、复制日志、多数确认：为什么 5 台机器能容忍 2 台挂掉。",
+   "meta": [
+    "进阶",
+    "约 13 分钟"
+   ]
+  },
+  "/learn/consensus/transactions": {
+   "kicker": "时间与共识 · 第 4 课",
+   "title": "分布式事务",
+   "summary": "两阶段提交为什么会卡住；Saga 和发件箱模式用补偿换可用。",
+   "meta": [
+    "进阶",
+    "约 12 分钟"
+   ]
+  },
   "/learn/method": {
    "kicker": "第四阶段 · 把零件拼成系统",
    "title": "设计方法",

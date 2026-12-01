@@ -17,6 +17,7 @@ export const REFERENCE_SECTIONS: ReferenceSection[] = [
   { id: "formulas", title: "常用公式", keywords: ["formula", "公式", "利特尔定律", "Little's law", "M/M/1", "Erlang C", "串联", "并联", "扇出", "尾延迟"] },
   { id: "resilience", title: "韧性", keywords: ["timeout", "超时", "retry", "重试", "退避", "抖动", "rate limiting", "限流", "令牌桶", "熔断", "circuit breaker", "亚稳态", "metastable"] },
   { id: "replication", title: "复制与一致性", keywords: ["replication", "复制", "主从", "同步复制", "异步复制", "quorum", "法定人数", "NWR", "一致性模型", "线性一致", "CAP", "PACELC"] },
+  { id: "consensus", title: "时间与共识", keywords: ["clock", "时钟", "Lamport", "lease", "租约", "fencing", "防护令牌", "Raft", "多数派", "2PC", "两阶段提交", "Saga"] },
 ]
 
 export const referencePath = (id?: string) => (id ? `/reference#${id}` : "/reference")
