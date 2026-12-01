@@ -113,6 +113,18 @@ import { NinesTable } from "./tables"
 | 击穿时同时查库的请求 | 这个键每秒的读 × 查一次的时间 | [击穿、雪崩与冷启动](/learn/caching/stampede) |
 | 数据库扛得住的最低命中率 | $h \ge 1 - \mu/\lambda$；缓存全空时要 $\mu \ge \lambda$ 才保证回得来 | [击穿、雪崩与冷启动](/learn/caching/stampede) |
 
+## 队列与异步
+
+| 问题 | 公式或经验 | 讲它的课 |
+| --- | --- | --- |
+| 一次突发留下的积压 | $(\lambda_{\text{峰}} - \mu) \cdot D$ | [削峰](/learn/async/buffering) |
+| 最后一条要等多久 | 积压 $/\ \mu$ | [削峰](/learn/async/buffering) |
+| 积压多久消化完 | 积压 $/\ (\mu - \lambda_{\text{平时}})$，没有余量就消化不完 | [削峰](/learn/async/buffering) |
+| 持续超载 | 排队时间每秒涨 $(\lambda - \mu)/\mu$ 秒；超过客户端超时后有效吞吐为零 | [队列不解决过载](/learn/async/overload) |
+| 队列上限 | 要比 $\mu \times$ 超时 小得多，否则放进来的照样超时 | [队列不解决过载](/learn/async/overload) |
+| 每批确认一次时崩溃一次 | 平均影响半批：先确认的丢，后确认的重 | [投递语义](/learn/async/delivery) |
+| 去重窗口 | 至少盖住 重试次数 × 超时 + 全部退避，再加上崩溃重放的尾巴 | [幂等](/learn/async/idempotency) |
+
 ## 韧性
 
 | 问题 | 公式或规则 |

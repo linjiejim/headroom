@@ -1,0 +1,154 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "整点一到，推送发了出去，请求一下子涨到平时的三倍。",
+      "beats": {
+        "hour": "整点一到",
+        "push": "推送",
+        "triple": "三倍"
+      },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "limit",
+      "text": "可下游每秒只能处理一千条。",
+      "caption": "可下游每秒只能处理 1000 条。",
+      "beats": {
+        "thousand": "一千条"
+      },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "park",
+      "text": "多出来的，先放进队列：每秒多八百条，三十秒，就是两万四千条。",
+      "caption": "多出来的，先放进队列：每秒多 800 条，30 秒，就是 2.4 万条。",
+      "beats": {
+        "queueIn": "放进队列",
+        "eight": "八百条",
+        "thirty": "三十秒",
+        "total": "两万四千条"
+      },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "reservoir",
+      "text": "队列像水库，把高峰蓄了起来。下游一直按自己的速度在做，一条也没丢。",
+      "beats": {
+        "dam": "水库",
+        "pace": "自己的速度",
+        "none": "一条也没丢"
+      },
+      "gapAfter": 1.0
+    },
+    {
+      "id": "wait",
+      "text": "可蓄起来的，都要等。最后进去的那条，排在两万多条后面，要等二十四秒。",
+      "caption": "可蓄起来的，都要等。最后进去的那条，排在两万多条后面，要等 24 秒。",
+      "beats": {
+        "waitAll": "都要等",
+        "last": "最后进去",
+        "twentyfour": "二十四秒"
+      },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "drain",
+      "text": "高峰过去，靠平时每秒四百条的余量，又过了一分钟，积压才消化完。",
+      "caption": "高峰过去，靠平时每秒 400 条的余量，又过了一分钟，积压才消化完。",
+      "beats": {
+        "over": "高峰过去",
+        "spare": "四百条",
+        "minute": "一分钟",
+        "cleared": "消化完"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "small",
+      "text": "要是队列只放得下一万条呢？",
+      "caption": "要是队列只放得下 1 万条呢？",
+      "beats": {
+        "tenk": "一万条"
+      },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "full",
+      "text": "十几秒就满了。后面多出来的，只能丢掉。",
+      "beats": {
+        "fills": "满了",
+        "drop": "丢掉"
+      },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "rule",
+      "text": "突发再长一点，多大的队列都会满。队列只吸收短的突发。",
+      "beats": {
+        "longer": "再长一点",
+        "anyQueue": "都会满",
+        "short": "短的突发"
+      },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "else",
+      "text": "长的高峰，要靠提前扩容，或者在入口就限流。",
+      "beats": {
+        "scale": "提前扩容",
+        "gate": "入口就限流"
+      },
+      "gapAfter": 0.9
+    },
+    {
+      "id": "outro",
+      "text": "下面的实验里，拖动突发的时长和队列的大小试试。",
+      "beats": {
+        "drag": "拖动"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "thump",
+      "send": 0.3
+    },
+    {
+      "at": "none",
+      "kind": "glass",
+      "f": 659,
+      "send": 0.5
+    },
+    {
+      "at": "small",
+      "offset": -0.3,
+      "kind": "air",
+      "dur": 0.7,
+      "f0": 300,
+      "f1": 2400,
+      "send": 0.5
+    },
+    {
+      "at": "fills",
+      "kind": "knock",
+      "f": 170
+    },
+    {
+      "at": "outro",
+      "offset": -0.4,
+      "kind": "glass",
+      "f": 880,
+      "dur": 1.1,
+      "bright": 0.5,
+      "send": 0.6
+    }
+  ]
+}
