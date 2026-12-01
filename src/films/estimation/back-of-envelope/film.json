@@ -1,0 +1,72 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "一个新功能上线，要一台机器，还是一百台？不用压测，几个乘法就够了。",
+      "beats": { "oneBox": "一台机器", "hundredBox": "一百台", "noTest": "不用压测", "mult": "几个乘法" },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "dau",
+      "text": "假设一千万日活，每人每天发二十次请求，一天就是两亿次。",
+      "caption": "假设 1000 万日活，每人每天发 20 次请求，一天就是 2 亿次。",
+      "beats": { "dauN": "一千万日活", "twenty": "二十次", "perDay": "两亿次" },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "avg",
+      "text": "一天八万六千四百秒，口算当成十万。两亿除以十万，平均每秒两千多次。",
+      "caption": "一天 86 400 秒，口算当成 10 万。2 亿 ÷ 10 万，平均每秒 2000 多次。",
+      "beats": { "secs": "八万六千四百秒", "round": "当成十万", "divide": "两亿除以十万", "avgN": "两千多次" },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "peak",
+      "text": "可机器要按高峰准备。普通业务的高峰，是平均的两到三倍。按三倍算，每秒快七千次。",
+      "caption": "可机器要按高峰准备。普通业务的高峰，是平均的 2–3 倍。按 3 倍算，每秒快 7000 次。",
+      "beats": { "peakWord": "高峰准备", "x23": "两到三倍", "x3": "按三倍算", "k7": "快七千次" },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "storage",
+      "text": "存储也是乘出来的：一成是写，每条一 KB，存五年，一共三十六 TB。",
+      "caption": "存储也是乘出来的：一成是写，每条 1 KB，存 5 年，一共 36 TB。",
+      "beats": { "store": "存储", "write": "一成是写", "kb": "每条", "years": "存五年", "tb": "三十六" },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "compare",
+      "text": "然后，把每个数，都和一台机器比一比。",
+      "beats": { "each": "每个数", "machine": "一台机器" },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "first",
+      "text": "最先越线的是存储：三十六 TB，要三块多硬盘。请求量刚过线，多加一台应用服务器就行。",
+      "caption": "最先越线的是存储：36 TB，要三块多硬盘。请求量刚过线，多加一台应用服务器就行。",
+      "beats": { "cross": "最先越线", "disks": "三块多", "qps": "请求量", "plusOne": "多加一台" },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "rest",
+      "text": "写入只到线的三分之一，带宽离得更远。没越线的，就是现在不用做的事。",
+      "beats": { "far": "三分之一", "bw": "带宽", "notYet": "不用做" },
+      "gapAfter": 0.8
+    },
+    { "id": "outro", "text": "下面，换几个业务，看看谁先越线。", "beats": { "swap": "换几个业务" } }
+  ],
+  "sfx": [
+    { "at": "intro", "offset": -0.5, "kind": "thump", "send": 0.3 },
+    { "at": "perDay", "kind": "knock", "f": 220 },
+    { "at": "k7", "kind": "glass", "f": 659, "send": 0.5 },
+    { "at": "tb", "kind": "glass", "f": 784, "send": 0.5 },
+    { "at": "compare", "offset": -0.35, "kind": "air", "dur": 0.7, "f0": 300, "f1": 2400, "send": 0.5 },
+    { "at": "cross", "kind": "knock", "f": 160 },
+    { "at": "outro", "offset": -0.4, "kind": "glass", "f": 880, "dur": 1.1, "bright": 0.5, "send": 0.6 }
+  ]
+}
