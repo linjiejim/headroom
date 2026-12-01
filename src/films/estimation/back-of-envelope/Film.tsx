@@ -253,7 +253,7 @@ function Carried({ t, b, still, at, from, row, o }: { t: number; b: StageProps["
   const size = 3.4
   const land = still || t < at ? 1 : lerp(1.35, 1, spring(t, at))
   return (
-    <T x={x} y={y} size={size} anchor="start" scale={scale * (fly > 0 ? 1 : land)} o={enter(t, at, 0.3) * o * (fly > 0.5 ? 1 : 1)} weight={600} color={fly > 0.5 ? MUTED : REQ} className="tabular">
+    <T x={x} y={y} size={size} anchor="start" scale={scale * (fly > 0 ? 1 : land)} o={enter(t, at, 0.3) * o} weight={600} color={fly > 0.5 ? MUTED : REQ} className="tabular">
       {r.text}
     </T>
   )

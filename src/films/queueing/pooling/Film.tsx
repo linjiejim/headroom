@@ -4,7 +4,7 @@ import { mmc, separateQueues } from "@/lab/queueing"
 import { dist } from "@/lab/random"
 import { simulateQueue, snapshot, type QueueRun } from "@/lab/sim"
 import { FilmPlayer } from "../../FilmPlayer"
-import { M, Scene, Svg, T, World, camera, easeInOut, enter, lerp, pulse, spring, type FilmDef, type StageProps } from "../../kit"
+import { M, Scene, Svg, T, World, camera, easeInOut, enter, lerp, spring, type FilmDef, type StageProps } from "../../kit"
 import timing from "./timing.json"
 import audio from "./audio.mp3"
 
@@ -603,7 +603,7 @@ function Pools({ t, b, still }: Pick<StageProps, "t" | "b" | "still">) {
         stroke={CAP}
         strokeWidth={0.25}
         strokeDasharray="0.7 0.6"
-        opacity={enter(t, b.c4) * (1 - pulse(t, b.c4, 0.01))}
+        opacity={enter(t, b.c4)}
       />
     </g>
   )
