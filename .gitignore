@@ -10,3 +10,6 @@ dist/
 .account.sqlite*
 *.tsbuildinfo
 *.local
+
+# jim-learn tarball while the kit PR is unreleased (npm pack in jim-learn → vendor/); the dependency goes back to the Release URL
+vendor/*.tgz

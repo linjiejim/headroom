@@ -26,7 +26,7 @@
 
 标题、难度、时长由页面从 `curriculum.ts` 读出来显示，**MDX 里不要再写一级标题和 frontmatter**。`curriculum.ts` 里列了、还没写正文的课，页面上显示「编写中」，不进搜索。
 
-工具包（`src/lab/`）、设计系统组件（`src/components/ui/`）、站点外壳（`src/site/`）是公共文件。写课程时不要改它们；缺什么零件，先在自己章节的 `widgets` 目录里做一个。
+外壳、课程页、实验外框和图表、设计系统组件都在 [jim-learn/kit](https://github.com/linjiejim/jim-learn/blob/main/docs/kit.md) 里，各门课共用，不在本仓库。缺什么零件，先在自己章节的 `widgets` 目录里做一个；要改公共部分，到 jim-learn 改，各门课一起升级。
 
 ## 一节课的合同
 
@@ -304,12 +304,12 @@ snapshot(run, t)     // t 时刻谁在排队（waiting[队列][]）、谁在被�
 
 ```bash
 set -a; source ~/.config/letpot-film/minimax.env; set +a
-python3 scripts/films/build.py src/films/queueing/utilization
+npx jim-learn-films build src/films/queueing/utilization   # 管线在 jim-learn/kit 里
 ```
 
 - 旁白用口语写。数字写成要念的汉字（「百分之八十」「一百毫秒」），屏幕上要显示成 80%、100 ms 的句子另写 `caption`。
 - `beats` 用句子里的词给画面定时：`"wait": "等待"` 就是念到「等待」的那一刻（同一个词出现两次，按顺序往后找）。画面里写 `b.wait`，音效也挂在 `"at": "wait"` 上，改了旁白两边一起跟着动。
-- 画面只能是 `t` 的函数，不用 state、不用定时器，这样拖进度条、暂停、重播都对。工具在 `src/films/kit.tsx`：`enter` / `span` / `glide` 管时间，`spring` 给落点一点回弹，`pulse` 闪一下，`camera` + `World` 是镜头（推近、拉远、平移，`still` 时直接切），`T` 放文字，`Svg` + `Draw` 画线，`V` / `M` / `Frac` 拼公式（和课文的 KaTeX 用同一套字体）。坐标是舞台宽度的百分比（100 × 56.25）。
+- 画面只能是 `t` 的函数，不用 state、不用定时器，这样拖进度条、暂停、重播都对。工具在 `jim-learn/kit/films`（片子里照旧 `import … from "../../kit"`）：`enter` / `span` / `glide` 管时间，`spring` 给落点一点回弹，`pulse` 闪一下，`camera` + `World` 是镜头（推近、拉远、平移，`still` 时直接切），`T` 放文字，`Svg` + `Draw` 画线，`V` / `M` / `Frac` 拼公式（和课文的 KaTeX 用同一套字体）。坐标是舞台宽度的百分比（100 × 56.25）。
 - 颜色和课文一致：请求蓝、延迟橙、错误红。一屏一个重点，但下一个重点要从这一屏里长出来，见下面的「画面的标准」。
 - 能用课文实验的模型就用同一个（`simulateQueue`、`@/widgets/…` 里的函数），旁白指着的那一刻（「这台闲着，那台排了三个」）从仿真里搜出来，不手摆。
 - `src/tests/films.test.tsx` 会检查 `timing.json` 是否已按最新的 `film.json` 生成、每一帧有没有 `NaN`、画面有没有用到没定义的 beat。
@@ -330,7 +330,7 @@ python3 scripts/films/build.py src/films/queueing/utilization
 
 ### 音效和混音
 
-音效是给画面「落点」的，不能和人声抢。`scripts/films/build.py` 按下面的规则混，规则写在代码里，`film.json` 只决定放不放、放在哪：
+音效是给画面「落点」的，不能和人声抢。`jim-learn-films build`（jim-learn/kit 的 `kit/films/build.py`，各门课共用）按下面的规则混，规则写在代码里，`film.json` 只决定放不放、放在哪：
 
 - **少放，挂在画面的事件上。** 关键结论落下（`glass`）、出事（`knock`：机器挂了、四台被占满）、镜头真的推拉甩过去（`air`），开场可以放一个 `thump`。不给淡入淡出配 `air`，那只会让换页更像换页。一分钟的片子 5–8 个，不给每个出现的元素配音效。
 - **按响度定电平，不按峰值。** 每个音效先量出它自己的响度（400 ms 窗口的最大瞬时响度，和 EBU R128 的 momentary 一致），再放到比人声整体响度低 18 dB 的位置。所有音效同一个电平，`film.json` 里不再写 `gain`。
@@ -347,9 +347,9 @@ python3 scripts/films/build.py src/films/queueing/utilization
 开着 `npm run dev`，把一段动画的画面拍成一张联系表（每 2 秒一帧），并检查文字有没有出舞台、有没有压在别的文字上：
 
 ```bash
-node scripts/films/frames.mjs queueing/utilization                 # .cache/films/frames/queueing-utilization.png
-node scripts/films/frames.mjs queueing/utilization --t 21,22.5 --w 960 --cols 2   # 放大看几帧
-node scripts/films/frames.mjs queueing/utilization --dark
+npx jim-learn-films frames queueing/utilization                 # .cache/films/frames/queueing-utilization.png
+npx jim-learn-films frames queueing/utilization --t 21,22.5 --w 960 --cols 2   # 放大看几帧
+npx jim-learn-films frames queueing/utilization --dark
 ```
 
 逐帧看一遍，过关的标准：
@@ -382,4 +382,4 @@ npx vitest run src/tests/design
 
 第二条会渲染这一章的每节课，把每个滑块拖到两端、每个开关和按钮点一遍，检查有没有报错和 `NaN`，并检查至少 1 个实验、2 道小测、以「小结」结尾。三条都要通过。
 
-版面检查（文字重叠、出界、横向溢出）在浏览器里跑：开着开发服务器，在控制台执行 `(await import("/scripts/audit-layout.js")).audit("<章 id>/")`，桌面宽度和手机宽度（375）各跑一次。
+版面检查（文字重叠、出界、横向溢出）：开着开发服务器，`npm run audit -- --prefix <章 id>/`，桌面（1280）和手机（390）宽度各跑一遍，有问题就退出码 1。

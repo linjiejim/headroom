@@ -1,12 +1,15 @@
 /**
  * Every lesson and chapter has a page of its own for search and share cards; the
- * build's HTML rewrite keeps working on the real index.html; unknown URLs stay out of search.
+ * build's HTML rewrite keeps working on the real index.html; unknown URLs stay out of search;
+ * every written page's share card is drawn and current. The machinery is jim-learn/kit's
+ * (createSeo, sitePages, jim-learn-og); these check it against this course.
  */
 import fs from "node:fs"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
 import { CHAPTERS, LESSONS, chapterPath, lessonPath } from "@/curriculum/curriculum"
-import { NOT_FOUND_TITLE, SITE, SITE_PAGES, pageHtml, pageMeta, sitemapXml } from "@/site/seo"
+import { staleOgCards } from "jim-learn/kit/testing"
+import { NOT_FOUND_TITLE, SITE, SITE_PAGES, pageHtml, pageMeta, seo, sitemapXml } from "@/site/seo"
 
 const indexHtml = fs.readFileSync(path.resolve(import.meta.dirname, "../../index.html"), "utf8")
 
@@ -41,7 +44,9 @@ describe("page HTML", () => {
     expect(html.match(/<title>/g)).toHaveLength(1)
     expect(html.match(/<meta name="description"/g)).toHaveLength(1)
     expect(html).toContain(`<link rel="canonical" href="${SITE.origin}/learn/queueing/utilization" />`)
-    expect(html).toContain(`<meta property="og:image" content="${SITE.origin}/og.png" />`)
+    // the lesson's own card, drawn from the kit's template (npx jim-learn-og cards)
+    expect(html).toContain(`<meta property="og:image" content="${SITE.origin}/og/learn/queueing/utilization.png" />`)
+    expect(html).toContain('<html lang="zh-CN">')
     expect(html).toContain('<meta property="og:type" content="article" />')
     expect(html).toContain('<meta name="twitter:card" content="summary_large_image" />')
     expect(html).not.toContain("noindex")
@@ -56,7 +61,7 @@ describe("page HTML", () => {
   })
 
   it("escapes text that would break an attribute", () => {
-    const html = pageHtml(indexHtml, { path: "/x", title: 'A "B" <C> & D', description: 'say "hi" & <go>' })
+    const html = pageHtml(indexHtml, { path: "/x", locale: "zh", title: 'A "B" <C> & D', description: 'say "hi" & <go>' })
     expect(html).toContain("<title>A &quot;B&quot; &lt;C&gt; &amp; D</title>")
     expect(html).toContain('content="say &quot;hi&quot; &amp; &lt;go&gt;"')
   })
@@ -69,7 +74,7 @@ describe("page HTML", () => {
   })
 
   it("puts text in as written, with no replacement patterns", () => {
-    const html = pageHtml(indexHtml, { path: "/x", title: "a $& b $' c", description: "d $$ e $` f" })
+    const html = pageHtml(indexHtml, { path: "/x", locale: "zh", title: "a $& b $' c", description: "d $$ e $` f" })
     expect(html).toContain("<title>a $&amp; b $' c</title>")
     expect(html).toContain('content="d $$ e $` f"')
   })
@@ -86,10 +91,23 @@ describe("page HTML", () => {
     expect(xml).toContain(`<loc>${SITE.origin}/learn/queueing/utilization</loc>`)
   })
 
-  it("keeps a lesson that is still being written out of search, with its share card intact", () => {
+  it("keeps a lesson that is still being written out of search, sharing the site's card", () => {
     const html = pageHtml(indexHtml, pageMeta("/learn/cases/chat"), { noindex: true })
     expect(html).toContain('<meta name="robots" content="noindex" />')
     expect(html).toContain("<title>聊天 · Headroom</title>")
     expect(html).toContain("og:title")
+    expect(html).toContain(`<meta property="og:image" content="${SITE.origin}${SITE.image}" />`)
+  })
+
+  it("builds only the Chinese pages while English isn't published", () => {
+    expect(SITE_PAGES.every((p) => p.locale === "zh")).toBe(true)
+    // the English pages are named all the same, for the tab title in development
+    expect(pageMeta("/en/learn/queueing/utilization")?.title).toBe("利用率与等待：80% 那条线 · Headroom")
+  })
+})
+
+describe("share cards", () => {
+  it("has every written page's card drawn and current (npx jim-learn-og cards)", () => {
+    expect(staleOgCards({ root: path.resolve(import.meta.dirname, "../.."), seo })).toEqual([])
   })
 })

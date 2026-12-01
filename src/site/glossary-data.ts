@@ -1,14 +1,9 @@
-export interface GlossaryEntry {
-  term: string
-  /** English name or what the abbreviation stands for. */
-  en?: string
-  /** One or two plain sentences. */
-  text: string
-  /** Lesson key ("queueing/utilization") where it is taught. */
-  lesson?: string
-}
+import type { GlossaryEntry } from "jim-learn/kit/config"
 
-/** Kept in rough learning order; the page filters it. */
+/*
+ * Every term the course uses. The page (<GlossaryPage>) and the ⌘K terms are jim-learn/kit's; the entries are this
+ * course's. An entry may carry `textEn` once the course has English.
+ */
 export const GLOSSARY: GlossaryEntry[] = [
   { term: "延迟", en: "Latency", text: "一个请求从发出到拿到结果花的时间。说延迟时要讲清是平均、中位数还是 p99。", lesson: "request-life/anatomy" },
   { term: "往返时延", en: "Round-trip time, RTT", text: "一个数据包从这头到那头、再把回应带回来的时间。下限由距离和光速决定。", lesson: "request-life/anatomy" },

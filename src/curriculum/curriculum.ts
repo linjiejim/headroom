@@ -1,41 +1,17 @@
-import type { LucideIcon } from "lucide-react"
 import { Calculator, Clock, Copy, Database, Hourglass, Inbox, Layers, LifeBuoy, Route, Ruler, Split, Workflow } from "lucide-react"
+import { defineCurriculum, type Stage } from "jim-learn/kit/config"
+
+export type { Chapter, Level, LessonMeta, LessonRef, Stage } from "jim-learn/kit/config"
 
 /*
  * The whole course in one place: stages → chapters → lessons, in learning
  * order. A lesson's text lives in src/content/<chapter id>/<lesson slug>.mdx;
  * everything the site needs to list, link and search it lives here.
  * A lesson listed here without its .mdx yet shows as「编写中」.
+ *
+ * The lookups and paths (LESSONS, findLesson, lessonPath…) are jim-learn/kit's defineCurriculum.
+ * vite.config.ts and the kit's scripts load this file in plain Node.
  */
-
-export type Level = "入门" | "基础" | "进阶"
-
-export interface LessonMeta {
-  slug: string
-  title: string
-  /** One sentence: what you will be able to do after this lesson. */
-  summary: string
-  level: Level
-  /** Honest reading + playing time. */
-  minutes: number
-  /** Extra search terms: English names, abbreviations, product names. */
-  keywords?: string[]
-}
-
-export interface Chapter {
-  id: string
-  title: string
-  summary: string
-  icon: LucideIcon
-  lessons: LessonMeta[]
-}
-
-export interface Stage {
-  id: string
-  title: string
-  summary: string
-  chapters: Chapter[]
-}
 
 export const STAGES: Stage[] = [
   {
@@ -215,35 +191,6 @@ export const STAGES: Stage[] = [
   },
 ]
 
-export interface LessonRef {
-  stage: Stage
-  chapter: Chapter
-  lesson: LessonMeta
-  /** "queueing/utilization": the lesson's id everywhere (URL, progress, content path). */
-  key: string
-  /** Position in the whole course, from 0. */
-  index: number
-}
+export const curriculum = defineCurriculum(STAGES)
 
-export const CHAPTERS: Chapter[] = STAGES.flatMap((s) => s.chapters)
-
-export const LESSONS: LessonRef[] = STAGES.flatMap((stage) =>
-  stage.chapters.flatMap((chapter) => chapter.lessons.map((lesson) => ({ stage, chapter, lesson, key: `${chapter.id}/${lesson.slug}`, index: 0 }))),
-).map((ref, index) => ({ ...ref, index }))
-
-const byKey = new Map(LESSONS.map((l) => [l.key, l]))
-
-export function findLesson(chapterId: string | undefined, slug: string | undefined): LessonRef | undefined {
-  return byKey.get(`${chapterId}/${slug}`)
-}
-
-export function findChapter(chapterId: string | undefined): { stage: Stage; chapter: Chapter } | undefined {
-  for (const stage of STAGES) {
-    const chapter = stage.chapters.find((c) => c.id === chapterId)
-    if (chapter) return { stage, chapter }
-  }
-  return undefined
-}
-
-export const lessonPath = (key: string) => `/learn/${key}`
-export const chapterPath = (chapterId: string) => `/learn/${chapterId}`
+export const { CHAPTERS, LESSONS, findLesson, findChapter, lessonPath, chapterPath } = curriculum

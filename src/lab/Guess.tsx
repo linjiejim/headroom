@@ -1,8 +1,7 @@
 import * as React from "react"
 import { Check, Telescope } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
-import { SliderField, formatValue } from "./Lab"
+import { Button, SliderField, formatValue } from "jim-learn/kit/lab"
+import { cn } from "jim-learn/kit/lib"
 
 /*
  * Predict before you look. Where a result is worth guessing, the lesson asks for a guess first and then

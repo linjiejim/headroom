@@ -6,8 +6,13 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest"
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { MemoryRouter, Route, Routes } from "react-router-dom"
-import { TooltipProvider } from "@/components/ui/tooltip"
-import { AUTHOR, REPO_URL, Shell } from "@/site/Shell"
+import { CourseProvider } from "jim-learn/kit"
+import { TooltipProvider } from "jim-learn/kit/ui"
+import { course } from "@/course"
+import { Shell } from "@/site/Shell"
+import { SITE } from "@/site/site.config"
+
+const { author: AUTHOR, repo: REPO_URL } = SITE
 
 let osDark = false
 let osListeners: (() => void)[] = []
@@ -22,14 +27,20 @@ const setOs = (dark: boolean) =>
 function renderShell(url = "/") {
   return render(
     <TooltipProvider>
-      <MemoryRouter initialEntries={[url]}>
-        <Routes>
-          <Route element={<Shell />}>
-            <Route index element={<div>home</div>} />
-            <Route path="*" element={<div>page</div>} />
-          </Route>
-        </Routes>
-      </MemoryRouter>
+      <CourseProvider course={course}>
+        <MemoryRouter initialEntries={[url]}>
+          <Routes>
+            <Route element={<Shell />}>
+              <Route path="en">
+                <Route index element={<div>home</div>} />
+                <Route path="*" element={<div>page</div>} />
+              </Route>
+              <Route index element={<div>home</div>} />
+              <Route path="*" element={<div>page</div>} />
+            </Route>
+          </Routes>
+        </MemoryRouter>
+      </CourseProvider>
     </TooltipProvider>,
   )
 }
@@ -145,5 +156,20 @@ describe("page title", () => {
   it("says so when there is no such page", () => {
     renderShell("/learn/queueing/nope")
     expect(document.title).toBe("没有这个页面 · Headroom")
+  })
+})
+
+describe("languages", () => {
+  it("offers no language switch while English isn't published", () => {
+    renderShell()
+    expect(screen.queryByRole("button", { name: /EN/ })).toBeNull()
+  })
+
+  it("already works at /en in development: the kit's own words in English, the page in the tab", () => {
+    renderShell("/en/learn/queueing/utilization")
+    expect(screen.getAllByRole("button", { name: "Switch to dark" }).length).toBeGreaterThan(0)
+    expect(document.documentElement.lang).toBe("en")
+    // the lesson's words fall back to Chinese until curriculum.en.ts exists
+    expect(document.title).toBe("利用率与等待：80% 那条线 · Headroom")
   })
 })

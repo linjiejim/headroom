@@ -1,4 +1,4 @@
-import { catVar } from "@/lib/categorical"
+import { catVar } from "jim-learn/kit/lib"
 
 /*
  * Colours carry meaning across the whole course, so a learner can read any
@@ -8,8 +8,9 @@ import { catVar } from "@/lib/categorical"
  * Colour is never the only signal: series have legends, readouts have labels,
  * theory lines are dashed, errors carry a word.
  *
- * The shape of this file (a `trace` map + SERIES_COLORS) is shared with the
- * other courses in the series; the meanings are this course's own.
+ * The shape of this file (a `trace` map + SERIES_COLORS + DEFAULT_SIGNAL) is shared
+ * with the other courses in the series; the meanings are this course's own.
+ * src/course.ts hands SERIES_COLORS and DEFAULT_SIGNAL to the kit's <Plot> and <Timing>.
  */
 export const trace = {
   /** Request traffic: QPS, throughput, the dots moving along a pipe. */

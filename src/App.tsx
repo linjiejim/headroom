@@ -1,40 +1,34 @@
 import * as React from "react"
-import { Route, Routes, useNavigate } from "react-router-dom"
-import { Button } from "@/components/ui/button"
-import { Page } from "@/components/ui/page"
-import { StateView } from "@/components/ui/state"
-import { ChapterPage } from "@/site/ChapterPage"
+import { Route, Routes } from "react-router-dom"
+import { ChapterPage, GlossaryPage, LessonPage, NotFoundPage } from "jim-learn/kit"
+import { FilmSheet } from "jim-learn/kit/films"
 import { HomePage } from "@/site/HomePage"
-import { LessonPage } from "@/site/LessonPage"
 import { Shell } from "@/site/Shell"
 
-// Reference pages load on demand: the reference page pulls in its tables and KaTeX.
+// The reference page loads on demand: it pulls in its tables and KaTeX.
 const ReferencePage = React.lazy(() => import("@/site/ReferencePage").then((m) => ({ default: m.ReferencePage })))
-const GlossaryPage = React.lazy(() => import("@/site/GlossaryPage").then((m) => ({ default: m.GlossaryPage })))
-// development only: a contact sheet of a lesson film's frames (scripts/films/frames.mjs)
-const FilmSheet = import.meta.env.DEV ? React.lazy(() => import("@/films/FilmSheet")) : () => null
 const later = (el: React.ReactNode) => <React.Suspense fallback={<div className="min-h-dvh" aria-busy="true" />}>{el}</React.Suspense>
 
-function NotFound() {
-  const navigate = useNavigate()
-  return (
-    <Page width="narrow">
-      <StateView kind="empty" title="没有这个页面" action={<Button onClick={() => navigate("/")}>回到首页</Button>} />
-    </Page>
-  )
+/** The site's pages. Mounted twice: at the root in Chinese, under /en in English (English isn't published yet: dev only). */
+function pages() {
+  return [
+    <Route key="home" index element={<HomePage />} />,
+    <Route key="chapter" path="learn/:chapterId" element={<ChapterPage />} />,
+    <Route key="lesson" path="learn/:chapterId/:lessonSlug" element={<LessonPage />} />,
+    <Route key="reference" path="reference" element={later(<ReferencePage />)} />,
+    <Route key="glossary" path="glossary" element={<GlossaryPage />} />,
+    <Route key="missing" path="*" element={<NotFoundPage />} />,
+  ]
 }
 
 export function App() {
   return (
     <Routes>
-      {import.meta.env.DEV && <Route path="dev/film/:chapter/:slug" element={later(<FilmSheet />)} />}
+      {/* development only: a contact sheet of a lesson film's frames (npx jim-learn-films frames) */}
+      {import.meta.env.DEV && <Route path="dev/film/:chapter/:slug" element={<FilmSheet films={import.meta.glob("/src/films/*/*/Film.tsx")} />} />}
       <Route element={<Shell />}>
-        <Route index element={<HomePage />} />
-        <Route path="learn/:chapterId" element={<ChapterPage />} />
-        <Route path="learn/:chapterId/:lessonSlug" element={<LessonPage />} />
-        <Route path="reference" element={later(<ReferencePage />)} />
-        <Route path="glossary" element={later(<GlossaryPage />)} />
-        <Route path="*" element={<NotFound />} />
+        <Route path="en">{pages()}</Route>
+        {pages()}
       </Route>
     </Routes>
   )
