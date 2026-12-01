@@ -867,3 +867,124 @@ export function snapshot(run: QueueRun, t: number, shared = false, lookback = 40
 export function mmcRun(rho: number, s: number, c = 1, extra: Partial<QueueSimOptions> = {}) {
   return simulateQueue({ lambda: (rho * c) / s, service: D.exponential(s), servers: c, ...extra })
 }
+
+/*
+ * A feed-forward network of FIFO stations: each request visits a few stations in increasing index order (a
+ * request path through app servers, a cache, a database primary or one of its replicas). Station k has
+ * `servers` servers sharing one queue. Because no request ever goes back to an earlier station, the stations
+ * can be settled one after another: station k sees the requests that finished their earlier visits, in the
+ * order they got there.
+ *
+ * With Poisson arrivals, exponential service and random routing this is a Jackson network: every station
+ * behaves like an M/M/c of its own (departures of an M/M/c are Poisson again, Burke), so the mean time
+ * through is the sum of the stations' mean times (`mmc`), weighted by how often a request visits each.
+ */
+
+export interface NetworkStation {
+  servers: number
+  service: Dist
+}
+
+export interface NetworkOptions {
+  /** Requests per second entering the network. */
+  lambda: number
+  stations: NetworkStation[]
+  /** The stations one request visits, in increasing order; `kind` tags it for `networkStats` (default 0). */
+  route: (r: Rand) => { path: number[]; kind?: number }
+  /** Requests to simulate. Default 60 000. */
+  count?: number
+  seed?: number
+  /** Share of the first requests left out of the statistics. Default 0.1. */
+  warmup?: number
+}
+
+export interface NetworkRun {
+  n: number
+  arrive: Float64Array
+  /** When each request left its last station. */
+  done: Float64Array
+  kind: Uint8Array
+  warmup: number
+  /** Per station: requests served, share of time its servers were busy, mean wait in its queue. */
+  stations: { visits: number; utilization: number; meanWq: number }[]
+}
+
+/** Earliest-free-server bookkeeping for one station: a binary min-heap of the times its servers come free. */
+function freeHeap(c: number) {
+  const h = new Float64Array(c)
+  return {
+    min: () => h[0],
+    /** The earliest-free server takes a job that ends at t. */
+    replaceMin(t: number) {
+      h[0] = t
+      let i = 0
+      for (;;) {
+        const l = 2 * i + 1
+        const r = l + 1
+        let m = i
+        if (l < c && h[l] < h[m]) m = l
+        if (r < c && h[r] < h[m]) m = r
+        if (m === i) return
+        const x = h[i]
+        h[i] = h[m]
+        h[m] = x
+        i = m
+      }
+    },
+  }
+}
+
+export function simulateNetwork(opts: NetworkOptions): NetworkRun {
+  const n = opts.count ?? 60_000
+  const seed = opts.seed ?? 1
+  const ra = rng(seed)
+  const rr = rng(seed + 101)
+  const rs = rng(seed + 202)
+  const arrive = new Float64Array(n)
+  const ready = new Float64Array(n)
+  const kind = new Uint8Array(n)
+  const paths: number[][] = new Array(n)
+  const pos = new Uint16Array(n)
+  let t = 0
+  for (let i = 0; i < n; i++) {
+    t += -Math.log(1 - ra()) / opts.lambda
+    arrive[i] = t
+    ready[i] = t
+    const r = opts.route(rr)
+    paths[i] = r.path
+    kind[i] = r.kind ?? 0
+  }
+  const stations = opts.stations.map((st, k) => {
+    const visitors: number[] = []
+    for (let i = 0; i < n; i++) if (paths[i][pos[i]] === k) visitors.push(i)
+    visitors.sort((a, b) => ready[a] - ready[b])
+    const free = freeHeap(st.servers)
+    let busy = 0
+    let wq = 0
+    let last = 0
+    for (const i of visitors) {
+      const start = Math.max(ready[i], free.min())
+      const end = start + st.service.sample(rs)
+      free.replaceMin(end)
+      wq += start - ready[i]
+      busy += end - start
+      ready[i] = end
+      pos[i]++
+      if (end > last) last = end
+    }
+    const first = visitors.length ? arrive[visitors[0]] : 0
+    return { visits: visitors.length, utilization: last > first ? busy / (st.servers * (last - first)) : 0, meanWq: visitors.length ? wq / visitors.length : 0 }
+  })
+  return { n, arrive, done: ready, kind, warmup: opts.warmup ?? 0.1, stations }
+}
+
+/** Response times through the network (all requests, or one kind): mean and quantiles, seconds. */
+export function networkStats(run: NetworkRun, kind?: number) {
+  const from = Math.floor(run.n * run.warmup)
+  const w: number[] = []
+  for (let i = from; i < run.n; i++) if (kind == null || run.kind[i] === kind) w.push(run.done[i] - run.arrive[i])
+  const s = Float64Array.from(w).sort()
+  let sum = 0
+  for (let i = 0; i < s.length; i++) sum += s[i]
+  return { count: s.length, meanW: s.length ? sum / s.length : 0, p50: quantileSorted(s, 0.5), p99: quantileSorted(s, 0.99) }
+}
