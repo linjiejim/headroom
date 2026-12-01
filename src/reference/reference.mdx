@@ -89,6 +89,17 @@ import { NinesTable } from "./tables"
 
 其中 $S$ 是平均服务时间，$\lambda$ 是到达速率，$\rho = \lambda S$ 是利用率。
 
+## 负载均衡与扩容
+
+| 问题 | 公式或经验 | 讲它的课 |
+| --- | --- | --- |
+| 粘滞会话，机器数从 $N$ 变成 $N+1$ | 按哈希取模时约 $N/(N+1)$ 的用户换了机器，会话全丢 | [无状态与水平扩展](/learn/load-balancing/stateless) |
+| 轮询或随机时，慢机器（相对速度 $v$）的利用率 | $\rho_{\text{慢}} = \dfrac{\lambda}{N} \cdot \dfrac{S}{v}$，集群还闲着它就可能先过 100% | [均衡策略](/learn/load-balancing/balancing) |
+| 排了至少 $i$ 个请求的机器占多少 | 随机 $\rho^i$；随机挑两台 $\rho^{2^i-1}$ | [均衡策略](/learn/load-balancing/balancing) |
+| 健康检查多久发现一台挂了 | $(F - \tfrac{1}{2})\,I$：间隔 $I$，连续失败 $F$ 次才摘 | [健康检查与摘除](/learn/load-balancing/health-checks) |
+| 好机器一天被误摘几次 | $\dfrac{86400}{I}(1-q)\,q^F$，$q$ 是一次探测误判的概率 | [健康检查与摘除](/learn/load-balancing/health-checks) |
+| 扩容阈值最高定多少 | $\rho_{\text{目标}} \le \lambda(t-L)/\lambda(t)$；扩容延迟 $L$ 内流量涨成 $k$ 倍，就要低于 $1/k$ | [弹性伸缩](/learn/load-balancing/autoscaling) |
+
 ## 复制与一致性
 
 | 选择 | 写入要等 | 出事时 |

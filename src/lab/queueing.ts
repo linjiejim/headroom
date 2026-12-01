@@ -208,9 +208,10 @@ export interface FluidQueue {
  * The fluid picture of a queue under changing load: the backlog grows at λ(t) − μ while arrivals outpace
  * the servers and drains at μ when they don't; at `limit` the excess is dropped. Exact when counts are large
  * (a burst of thousands); with a handful of requests the randomness of a real queue adds to it.
- * `rate` is anything with expected(a, b), such as a RateProfile from sim.ts.
+ * `rate` is anything with expected(a, b), such as a RateProfile from sim.ts; `mu` may change over time
+ * (servers coming and going), then it is taken at the middle of each step.
  */
-export function fluidQueue(rate: { expected(a: number, b: number): number }, mu: number, from: number, to: number, steps = 400, limit = Infinity): FluidQueue {
+export function fluidQueue(rate: { expected(a: number, b: number): number }, mu: number | ((t: number) => number), from: number, to: number, steps = 400, limit = Infinity): FluidQueue {
   const n = Math.max(1, Math.floor(steps))
   const h = (to - from) / n
   const t = new Float64Array(n + 1)
@@ -221,7 +222,7 @@ export function fluidQueue(rate: { expected(a: number, b: number): number }, mu:
   let lost = 0
   for (let i = 1; i <= n; i++) {
     const a = from + (i - 1) * h
-    q += rate.expected(a, a + h) - mu * h
+    q += rate.expected(a, a + h) - (typeof mu === "number" ? mu : mu(a + h / 2)) * h
     if (q < 0) q = 0
     if (q > limit) {
       lost += q - limit

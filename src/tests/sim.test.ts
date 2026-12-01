@@ -322,3 +322,35 @@ describe("retries", () => {
     expect(storm.stats.wasted).toBeGreaterThan(0.9)
   })
 })
+
+describe("servers coming and going", () => {
+  it("a server that is off starts nothing, and a schedule that keeps all of them on changes nothing", () => {
+    const steps = [
+      { at: 0, count: 2 },
+      { at: 50, count: 6 },
+      { at: 120, count: 3 },
+    ]
+    const run = simulateQueue({ lambda: 30, service: dist.exponential(0.1), servers: 6, online: steps, count: 6000, seed: 3 })
+    const countAt = (t: number) => steps.filter((s) => s.at <= t).pop()!.count
+    for (let i = 0; i < run.n; i++) if (run.server[i] >= 0) expect(run.server[i]).toBeLessThan(countAt(run.start[i]))
+    const plain = simulateQueue({ lambda: 30, service: dist.exponential(0.1), servers: 4, count: 3000, seed: 3 })
+    const allOn = simulateQueue({ lambda: 30, service: dist.exponential(0.1), servers: 4, online: [{ at: 0, count: 4 }], count: 3000, seed: 3 })
+    expect(Array.from(allOn.end)).toEqual(Array.from(plain.end))
+  })
+
+  it("too few servers for a while builds the backlog the fluid model predicts with the same capacity curve", () => {
+    // 6000 a second on servers of 1 ms: 8 servers keep up, 4 for ten seconds fall behind by 2000 a second
+    const steps = [
+      { at: 0, count: 8 },
+      { at: 20, count: 4 },
+      { at: 30, count: 8 },
+    ]
+    const run = simulateQueue({ lambda: rate.constant(6000), service: dist.exponential(0.001), servers: 8, online: steps, duration: 45, seed: 2 })
+    const tl = timeline(run, 0, 45, 45)
+    const mu = (t: number) => steps.filter((s) => s.at <= t).pop()!.count * 1000
+    const fluid = fluidQueue(rate.constant(6000), mu, 0, 45, 450)
+    expect(fluid.backlog[300]).toBeCloseTo(20_000, 3)
+    expect(Math.abs(tl.inSystem[29] - 4 - fluid.backlog[300])).toBeLessThan(4 * Math.sqrt(60_000 + 40_000))
+    expect(tl.inSystem[44]).toBeLessThan(30)
+  })
+})

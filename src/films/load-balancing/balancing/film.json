@@ -1,0 +1,158 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "十台机器在负载均衡后面，其中两台是老机器，慢一倍。",
+      "beats": {
+        "ten": "十台机器",
+        "two": "两台",
+        "slower": "慢一倍"
+      },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "cluster",
+      "text": "整个集群才用了七成，可有些用户，越等越久。",
+      "beats": {
+        "seventy": "七成",
+        "longer": "越等越久"
+      },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "robin",
+      "text": "负载均衡用的是轮询：不看谁忙，挨个轮，每台分到一样多。",
+      "beats": {
+        "rr": "轮询",
+        "turn": "挨个轮",
+        "equal": "一样多"
+      },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "slowpair",
+      "text": "慢的那两台，每秒来十二个多，只做得完十个。",
+      "caption": "慢的那两台，每秒来 12.6 个，只做得完 10 个。",
+      "beats": {
+        "slowTwo": "慢的那两台",
+        "come": "十二个多",
+        "done": "十个"
+      },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "backlog",
+      "text": "多出来的越积越多，队伍永远消不下去，九十九分位没有上限。",
+      "caption": "多出来的越积越多，队伍永远消不下去，p99 没有上限。",
+      "beats": {
+        "pile": "越积越多",
+        "never": "永远",
+        "inf": "没有上限"
+      },
+      "gapAfter": 0.9
+    },
+    {
+      "id": "addone",
+      "text": "再加一台快机器也救不了：慢的每台还是分到十一个多，照样做不完。",
+      "caption": "再加一台快机器也救不了：慢的每台还是分到 11.5 个，照样做不完。",
+      "beats": {
+        "add": "再加一台",
+        "eleven": "十一个多",
+        "cant": "照样做不完"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "switch",
+      "text": "换一种分法：每来一个请求，随机挑两台，发给其中闲的那一台。",
+      "beats": {
+        "other": "换一种分法",
+        "pick": "挑两台",
+        "idle": "闲的那一台"
+      },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "drain",
+      "text": "慢机器只要排起队，就会被比下去，少分给它。",
+      "beats": {
+        "queue": "排起队",
+        "lose": "比下去"
+      },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "result",
+      "text": "同样的机器，同样的流量，九十九分位回到半秒左右。",
+      "caption": "同样的机器，同样的流量，p99 回到半秒左右。",
+      "beats": {
+        "sameAll": "同样的机器",
+        "halfSec": "半秒"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "look",
+      "text": "它只比随机多看了一台，排长队的机器，就少了一大半。",
+      "beats": {
+        "one": "多看了一台",
+        "fewer": "少了一大半"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "outro",
+      "text": "下面的实验里，拖动慢机器的台数，再换几种分法试试。",
+      "beats": {
+        "drag": "拖动"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "thump",
+      "send": 0.3
+    },
+    {
+      "at": "slower",
+      "kind": "knock",
+      "f": 200
+    },
+    {
+      "at": "inf",
+      "kind": "knock",
+      "f": 150
+    },
+    {
+      "at": "pick",
+      "offset": -0.3,
+      "kind": "air",
+      "dur": 0.7,
+      "f0": 300,
+      "f1": 2400,
+      "send": 0.5
+    },
+    {
+      "at": "halfSec",
+      "kind": "glass",
+      "f": 784,
+      "send": 0.5
+    },
+    {
+      "at": "outro",
+      "offset": -0.4,
+      "kind": "glass",
+      "f": 880,
+      "dur": 1.1,
+      "bright": 0.5,
+      "send": 0.6
+    }
+  ]
+}
