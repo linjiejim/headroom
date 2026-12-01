@@ -193,6 +193,12 @@ export interface QueueSimOptions {
   errorCost?: number
   /** Clients retry failed attempts (rejected, timed out, error) as new arrivals. */
   retry?: RetryPolicy
+  /**
+   * How many servers are running, as steps sorted by time: from `at` on, servers 0 … count − 1 take new
+   * work (autoscaling, a deploy, a failure). A server switched off finishes what it already started.
+   * Before the first step all `servers` run, so give a step at 0 to start smaller. Default: all, always.
+   */
+  online?: { at: number; count: number }[]
 }
 
 /** What became of one attempt. */
@@ -376,6 +382,35 @@ export function simulateQueue(opts: QueueSimOptions): SimRun {
   const slowdown = opts.slowdown
   const service = opts.service
   const shared = routing === "shared"
+  const steps = opts.online?.length ? opts.online.map((o) => ({ at: o.at, count: Math.max(1, Math.min(c, Math.floor(o.count))) })) : null
+  /** Servers running at time t. */
+  const runningAt = (t: number) => {
+    const i = stepAt(t)
+    return i < 0 || !steps ? c : steps[i].count
+  }
+  // the most servers running at any step from i on: a server above it never comes back
+  const later = steps ? Int32Array.from(steps, (o) => o.count) : null
+  if (steps && later) for (let i = steps.length - 2; i >= 0; i--) later[i] = Math.max(later[i], later[i + 1])
+  /** Index of the last step at or before t, or −1. */
+  const stepAt = (t: number) => {
+    if (!steps || t < steps[0].at) return -1
+    let lo = 0
+    let hi = steps.length - 1
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1
+      if (steps[mid].at <= t) lo = mid
+      else hi = mid - 1
+    }
+    return lo
+  }
+  /** The first time from s on that server k is running; i is stepAt(s) when the caller already has it. */
+  const runningFrom = (k: number, s: number, i = stepAt(s)) => {
+    if (!steps || !later) return s
+    if ((i < 0 ? c : steps[i].count) > k) return s
+    if (i + 1 >= steps.length || later[i + 1] <= k) return Infinity
+    for (let j = i + 1; j < steps.length; j++) if (steps[j].count > k) return steps[j].at
+    return Infinity
+  }
   const burst = retry?.budgetBurst ?? 10
   let tokens = burst
 
@@ -478,14 +513,36 @@ export function simulateQueue(opts: QueueSimOptions): SimRun {
       while (sharedLeaveHead < sharedLeaves.length && sharedLeaves[sharedLeaveHead] <= t) sharedLeaveHead++
       k = 0
       if (starts.length - startHead + sharedLeaves.length - sharedLeaveHead >= cap) o = Outcome.rejected
-      else for (let j = 1; j < c; j++) if (free[j] < free[k]) k = j
+      else if (!steps) {
+        for (let j = 1; j < c; j++) if (free[j] < free[k]) k = j
+      } else {
+        // the server that can start it first, counting the ones that are off until they come back;
+        // servers above the most that will ever run again are skipped
+        const now = stepAt(t)
+        const nowCount = now < 0 ? c : steps[now].count
+        const nextAt = now + 1 < steps.length ? steps[now + 1].at : Infinity
+        const top = now < 0 ? c : Math.max(nowCount, now + 1 < steps.length ? later![now + 1] : 0)
+        let best = Infinity
+        for (let j = 0; j < top; j++) {
+          // running now: idle means now, busy means when it frees up (unless the schedule changes first)
+          const at = j < nowCount ? (free[j] <= t ? t : free[j] < nextAt ? free[j] : runningFrom(j, free[j])) : runningFrom(j, Math.max(t, free[j]))
+          if (at < best) {
+            best = at
+            k = j
+            if (at === t) break
+          }
+        }
+        if (best === Infinity) o = Outcome.rejected
+      }
     } else {
-      if (routing === "random") k = Math.floor(rr() * c)
-      else if (routing === "round-robin") k = i % c
+      // the balancer only sends to servers that are running
+      const m = steps ? runningAt(t) : c
+      if (routing === "random") k = Math.floor(rr() * m)
+      else if (routing === "round-robin") k = i % m
       else if (routing === "least") {
         k = 0
         let best = inSystem(0, t)
-        for (let j = 1; j < c; j++) {
+        for (let j = 1; j < m; j++) {
           const v = inSystem(j, t)
           if (v < best) {
             best = v
@@ -493,8 +550,8 @@ export function simulateQueue(opts: QueueSimOptions): SimRun {
           }
         }
       } else {
-        const a = Math.floor(rr() * c)
-        const b = c > 1 ? (a + 1 + Math.floor(rr() * (c - 1))) % c : a
+        const a = Math.floor(rr() * m)
+        const b = m > 1 ? (a + 1 + Math.floor(rr() * (m - 1))) % m : a
         k = inSystem(b, t) < inSystem(a, t) ? b : a
       }
       if (Math.max(0, inSystem(k, t) - 1) >= cap) o = Outcome.rejected
@@ -506,7 +563,7 @@ export function simulateQueue(opts: QueueSimOptions): SimRun {
       end[i] = Number.NaN
       server[i] = -1
     } else {
-      const s0 = Math.max(t, free[k])
+      const s0 = steps && shared ? runningFrom(k, Math.max(t, free[k])) : Math.max(t, free[k])
       if (leave && s0 - t > timeout) {
         // its turn would come after the client left: it leaves the queue at its deadline, unserved
         o = Outcome.abandoned
