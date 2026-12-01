@@ -1,4 +1,4 @@
-import { formatDuration } from "@/lab/format"
+import { formatDuration } from "@/lab"
 
 /*
  * Tables on the reference page that are computed rather than typed, so no number in them can be a typo.

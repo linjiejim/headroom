@@ -1,21 +1,24 @@
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
-import { BrowserRouter } from "react-router-dom"
+import { BrowserRouter } from "react-router"
 import { LucideProvider } from "lucide-react"
 import "@fontsource-variable/inter"
 import "katex/dist/katex.min.css"
 import "./index.css"
-import { TooltipProvider } from "@/components/ui/tooltip"
-import { Toaster } from "@/components/ui/toast"
+import { CourseProvider } from "jim-learn/kit"
+import { Toaster, TooltipProvider } from "jim-learn/kit/ui"
+import { course } from "./course"
 import { App } from "./App"
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <LucideProvider strokeWidth={1.75}>
       <TooltipProvider>
-        <BrowserRouter>
-          <App />
-        </BrowserRouter>
+        <CourseProvider course={course}>
+          <BrowserRouter>
+            <App />
+          </BrowserRouter>
+        </CourseProvider>
         <Toaster />
       </TooltipProvider>
     </LucideProvider>

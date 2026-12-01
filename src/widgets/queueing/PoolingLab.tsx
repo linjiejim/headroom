@@ -65,7 +65,8 @@ export function PoolingLab() {
               { fn: (x) => (x < 1 ? theoryOf("separate", x, c).W * 1000 : Number.NaN), label: "理论·各排各的", color: trace.latency, dashed: true },
               { fn: (x) => (x < 1 ? theoryOf("shared", x, c).W * 1000 : Number.NaN), label: `理论·一条队（${c} 台）`, color: trace.second, dashed: true },
             ]}
-            markers={[{ x: rho, y: Math.min(Y_MAX, run.stats.meanW * 1000), label: `仿真 ${ms(run.stats.meanW)}`, color: mode === "shared" ? trace.second : trace.latency }]}
+            // no label on the dot: on a phone two steep curves leave it no room, and the readouts below give the number
+            markers={[{ x: rho, y: Math.min(Y_MAX, run.stats.meanW * 1000), color: mode === "shared" ? trace.second : trace.latency }]}
             lines={[{ x: 0.8, label: "80%" }]}
           />
         </div>

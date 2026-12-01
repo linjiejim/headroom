@@ -5,7 +5,7 @@
  */
 import { beforeAll, describe, expect, it } from "vitest"
 import { cleanup, fireEvent, render, screen } from "@testing-library/react"
-import { TooltipProvider } from "@/components/ui/tooltip"
+import { TooltipProvider } from "jim-learn/kit/ui"
 import type { FilmDef } from "@/films/kit"
 
 // loaded one by one, so a film that doesn't compile yet fails only its own tests
@@ -23,7 +23,7 @@ describe.each(Object.keys(films))("%s", (path) => {
     script = await scripts[`${dir}film.json`]?.()
   })
 
-  it("timing.json matches film.json (rerun scripts/films/build.py after editing the script)", () => {
+  it("timing.json matches film.json (rerun npx jim-learn-films build after editing the script)", () => {
     expect(script, "film.json next to Film.tsx").toBeTruthy()
     expect(film.timing.lines.map((l) => [l.id, l.text])).toEqual(script!.lines.map((l) => [l.id, l.text]))
   })

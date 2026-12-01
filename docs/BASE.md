@@ -1,62 +1,45 @@
 # 公共底座
 
-Headroom 是系列课的第二门，底座从 Ohmwork **复制**过来，没有抽成公共包：两个线上仓库同时改风险大，先让第二门课跑通，再看哪些真的能共用。这份文件为以后抽包准备，写清三件事：哪些是复制来的、在这里改了什么、哪些是这门课自己的。
+Headroom 的底座最早从 Ohmwork 的 `aea0a01` 原样复制（本仓库 `ffa9fd7`），之后两边各改各的。2026-12 起，真正共用的部分抽成了 [jim-learn](https://github.com/linjiejim/jim-learn) 里的 `jim-learn/kit`，Headroom 是第一个换上去的：复制来的文件删掉，改为引用 kit。kit 有什么、怎么接、什么不在里面，见 jim-learn 的 [docs/kit.md](https://github.com/linjiejim/jim-learn/blob/main/docs/kit.md)。
 
-- 来源：`linjiejim/ohmwork` 的 `aea0a01`（feat(auth): 可选登录与学习进度云同步，2026-11）。
-- 本仓库的提交 `ffa9fd7` 是原样复制、一个字没改的快照；之后的提交才是改动。看公共部分改了什么：
+原则：外观和交互改 kit，各门课升级版本就一起变；本仓库只留这门课自己的东西和一层薄薄的配置。不要在这里改 kit 的副本或者包一层覆盖样式。
 
-  ```bash
-  git diff ffa9fd7 HEAD -- src/site src/lab src/auth src/films scripts vite.config.ts
-  ```
+## 一、来自 kit 的
 
-- 原则：公共部分的改动写成能原样搬回 Ohmwork 的样子。课程相关的东西（名字、端口、存储键、颜色含义）不写死在公共文件里，改从 `src/site/site.config.ts` 和 `src/lab/colors.ts` 读。
+| 以前在这里的 | 现在 |
+| --- | --- |
+| `src/components/ui/`（jim-uiux 组件）、`src/styles/jim-theme.css`、`src/index.css` 的课程排版 | `jim-learn/kit/ui`、`jim-learn/kit/styles.css`；`src/index.css` 只剩两行 import |
+| `src/lib/`（外观切换、分类色、组件文案）、`src/hooks/` | `jim-learn/kit/lib`；`src/lib/utils.ts` 留一行转出 `cn` |
+| `src/lab/` 的 `Lab`、`Plot`、`Timing`、`Tex`、`Quiz`、`hooks`、`format`、`math` | `jim-learn/kit/lab`；`src/lab/index.ts` 先转出它，再加这门课自己的 |
+| `src/mdx/components.tsx`、`src/site/toc.tsx` | kit 的 MDX 组件和本页目录；`Guess`、`Predict` 由 `src/course.ts` 加进去 |
+| `src/site/Shell.tsx`、`LessonPage`、`ChapterPage`、`GlossaryPage`、`lesson-modules.ts` | kit 的 `Shell` 和页面；`src/site/Shell.tsx`、`HomePage.tsx` 只剩这门课的页面和话 |
+| `src/site/seo.ts` 的页面清单和 HTML 改写、`vite.config.ts` 的预渲染插件 | kit 的 `createSeo` 和 `jim-learn/kit/vite`；`src/site/seo.ts` 只列速查、术语表 |
+| `src/curriculum/progress.ts`、`written.ts`，`curriculum.ts` 的类型和查找函数 | kit 的 `defineCourse`（进度、已写的课）和 `defineCurriculum` |
+| `src/auth/` | kit 的账号界面和 store；`src/course.ts` 只给出 `VITE_ACCOUNT_BASE` |
+| `src/films/FilmPlayer.tsx`、`kit.tsx`、`FilmSheet.tsx`、`index.ts` | `jim-learn/kit/films`（#3 在 `kit.tsx` 末尾加的 `spring`、`pulse`、`camera`、`World` 也已并进去）；`FilmPlayer.tsx`、`kit.tsx` 留成一行转出，因为各片子按相对路径 import 它们 |
+| `scripts/films/`、`scripts/audit-layout.js`、`scripts/og-image.mjs` | 命令 `jim-learn-films`、`jim-learn-audit`（`npm run audit`）、`jim-learn-og`（`npm run og`） |
+| `src/tests/setup.ts`、课程冒烟测试的检查逻辑 | `jim-learn/kit/testing` |
 
-## 一、从 Ohmwork 复制的公共底座
+换上 kit 顺带拿到的（Ohmwork 后来加、这里以前没跟上的）：
 
-| 位置 | 内容 | 在这里的改动 |
-| --- | --- | --- |
-| `src/components/ui/` | jim-uiux 设计组件 | 无 |
-| `src/styles/jim-theme.css`、`src/index.css` | 主题和课程排版 | 只改了注释 |
-| `src/lib/`、`src/hooks/` | 工具函数、外观切换 | 无 |
-| `src/lab/Lab.tsx`、`Plot.tsx`、`Tex.tsx`、`hooks.ts`、`math.ts` | 实验外框、曲线图、公式、动画时钟 | 无 |
-| `src/lab/Quiz.tsx` | 小测 | 外框加 `data-quiz`，测试按它数小测 |
-| `src/lab/Timing.tsx` | 时序图 | 默认颜色改读 `colors.ts` 的 `DEFAULT_SIGNAL`（Ohmwork 里应设为 `trace.voltage`） |
-| `src/lab/format.ts` | 数字格式 | 追加 `formatCount`（万、亿）、`formatBytes`、`formatDuration`，原有函数不变 |
-| `src/lab/index.ts` | 工具包出口 | 去掉电路图，加上这门课自己的模块（见第三节） |
-| `src/lab/colors.ts` | 颜色语义 | **形状共用、内容各课自定**：都导出 `trace`、`SERIES_COLORS`、`DEFAULT_SIGNAL`，键名各课不同 |
-| `src/mdx/components.tsx` | MDX 里能用的组件 | 注册 `Guess`、`Predict`；新增 `HeadingIdContext`，让速查页这类页面给小节固定锚点 |
-| `src/site/Shell.tsx` | 侧栏、⌘K、外观、账号入口 | 品牌和仓库链接读 `site.config.ts`；导航换成速查、术语表；没写的课显示「编写中」；⌘K 增加速查各节 |
-| `src/site/LessonPage.tsx`、`ChapterPage.tsx`、`HomePage.tsx`、`GlossaryPage.tsx` | 页面 | 目录抽到 `toc.tsx`；没写的课不显示「完成本课」、在章节页标「编写中」；首页文案、演示实验、已上线课数 |
-| `src/site/toc.tsx` | 「本页内容」目录 | 从 `LessonPage.tsx` 抽出来，课程页和速查页共用 |
-| `src/site/seo.ts`、`vite.config.ts` | 每页标题、分享卡片、预渲染、sitemap | 品牌读 `site.config.ts`；页面清单换成速查、术语表；**没写正文的课页面照常生成，但加 `noindex`、不进 sitemap**；开发端口读 `SITE.devPort` 且 `strictPort` |
-| `src/site/lesson-modules.ts` | 课程按需加载 | 无 |
-| `src/curriculum/progress.ts` | 本地学习进度 | 存储键前缀读 `SITE.storageKey`；「继续学习」跳过没写的课，多返回 `written` |
-| `src/curriculum/written.ts` | 哪些课已经写了 | 新增（公共）：按 `src/content/*/*.mdx` 是否存在判断 |
-| `src/auth/` | 可选登录与进度同步客户端 | app id 读 `SITE.accountApp`，存储键读 `SITE.storageKey`；**开发环境不再自动连本地账号服务**：没配 `VITE_ACCOUNT_BASE` 就是纯本地 |
-| `src/films/FilmPlayer.tsx`、`FilmSheet.tsx`、`kit.tsx`、`index.ts` | 课前配音动画的播放器和画面工具 | 字幕开关的存储键读 `SITE.storageKey`；`kit.tsx` 末尾追加 `spring`、`pulse`、`camera`、`World`（只加不改，原有函数不动） |
-| `scripts/films/build.py`、`sfx.py`、`minimax.py`、`frames.mjs` | 配音动画管线 | **混音重做**（见下）；新增 `loudness.py`；`frames.mjs` 端口读 `site.config.ts` |
-| `scripts/audit-layout.js` | 版面检查 | 无 |
-| `scripts/og-image.mjs` | 分享图、图标 | 品牌名和标志读 `site.config.ts` |
-| `src/tests/design/`、`setup.ts`、`shell.test.tsx`、`seo.test.ts`、`films.test.tsx`、`lessons.test.tsx`、`auth.test.tsx` | 设计守卫和测试 | 课名、存储键、app id 换成本课；课程冒烟测试要求至少 2 道小测、以「小结」结尾、第一阶段写全 |
-| ~~`worker/`~~ | 共用账号服务的代码副本 | 已删掉：账号服务、客户端核心和测试工具改由 [jim-learn](https://github.com/linjiejim/jim-learn) 提供（`npm run dev:account` 用它的 `jim-learn-account` 起本地账号中心再跑 vite，`auth.test.tsx` 用 `jim-learn/testing`），`src/auth/` 只剩界面、文案和进度的对接 |
-| `.github/workflows-disabled/deploy.yml` | GitHub Pages 部署 | 放在不生效的目录里，仓库私有期间不启用 |
-| `design-guard.config.json`、`components.json`、`tsconfig.json`、`index.html`、`public/` | 配置和静态文件 | 品牌、标志、域名 |
-
-没有复制的：电路图 `src/lab/schematic.tsx`、工具箱和符号速查页面、`scripts/pr-assets.mjs` 及其工作流、`worker/wrangler.toml` 和 `worker/package.json`、`src/tests/worker.test.ts`、`src/tests/tools.test.tsx`。
-
-### 可以原样搬回 Ohmwork 的改动
-
-按价值排序：
-
-1. **混音**（`scripts/films/build.py`、`sfx.py`、新增 `loudness.py`）：音效按响度定在人声以下 18 dB、侧链闪避 6 dB、15 ms 软起音、6 kHz 低通、去掉 tanh、限幅后迭代到 −16 LUFS、构建结束用 ebur128 自检。搬回去以后 Ohmwork 的 `film.json` 要删掉每个音效的 `gain`（构建会报错提示），并且音效要减少到每分钟 5–8 个，否则自检会报重叠。实测对比见 `docs/AUTHORING.md` → 音效和混音。
-2. `src/site/site.config.ts` 这套做法：Ohmwork 里新建同名文件，`seo.ts` 的 `SITE`、`Shell.tsx` 的仓库链接、`progress.ts` / `auth/store.ts` / `FilmPlayer.tsx` 的存储键、`auth/api.ts` 的 app id、`vite.config.ts` 的端口都改读它。存储键前缀填 `ohmwork` 即与线上现有数据一致。
-3. `curriculum/written.ts` 和「编写中」的处理：Ohmwork 目前没有未写的课，搬回去无行为变化，但以后加章节可以先登记目录。
-4. `toc.tsx`、`HeadingIdContext`、`Quiz` 的 `data-quiz`、`format.ts` 的三个新函数、`Timing` 的 `DEFAULT_SIGNAL`。
-5. 开发环境不自动连本地账号服务：这一条是两门课的取舍不同，搬不搬由 Ohmwork 决定。
+- 每页一张模板分享卡（`public/og/`，`npm run og` 重画，`npm test` 检查是否过期）。还没写的课不画，分享时用站点的卡。
+- 课尾两行栏：「登录 · 分享 …… 完成本课」和「上一课 …… 下一课」；「完成本课」是一个开关，点了变「已学完」，再点撤回。
+- 手机上实验的控件停靠在屏幕底部，图和滑块同屏；横向滚动的表格和公式边缘渐隐（速查页也有）；课程页在窄屏也能打开「本页内容」（速查页还只有宽屏的侧栏目录）。
+- 多语言基建：kit 自带中英文，页面挂在根和 `/en` 两处。英文没发布（`site.config.ts` 的 `published.en`），`/en` 只在开发环境挂上，线上的 `/en/…` 落到 404；英文正文写在 `<课>.en.mdx`，英文目录写进 `defineCurriculum` 的第二个参数，组件的话用 `useCopy({ zh, en })`。
+- 配音管线用的是这门课之前的新混音，现在归 kit，Ohmwork 以后也用同一套。
 
 ## 二、这门课的配置
 
-`src/site/site.config.ts`：名字、线上地址（预计 `https://headroom.linjiejim.com`）、标题和描述、存储键前缀 `headroom`、账号 app id `headroom`、仓库、作者、标志的路径、开发端口 5283（Ohmwork 是 5273）。本地账号中心和另外两门课共用 8787：两门课同时 `npm run dev:account` 时，后起的直接用先起的那个。
+| 文件 | 内容 |
+| --- | --- |
+| `src/site/site.config.ts` | 名字、线上地址（预计 `https://headroom.linjiejim.com`）、标题和描述、存储键前缀 `headroom`、账号 app id `headroom`、仓库、作者、标志、开发端口 5283（Ohmwork 是 5273）、英文是否发布 |
+| `src/site/text.ts` | 和 kit 文案不同的地方：搜索框、术语表的例子、页面描述 |
+| `src/site/seo.ts` | kit 的 `createSeo` 加上速查、术语表两页，和它们分享卡上的图 |
+| `src/course.ts` | `defineCourse`：上面这些、术语表、正文和动画的 glob、账号中心地址、颜色、`Guess` / `Predict` |
+| `src/site/Shell.tsx`、`HomePage.tsx` | 速查进侧栏和 ⌘K；首页的话、演示实验、随手查 |
+| `design-guard.config.json` | 设计守卫扫 `src`，对比度检查的主题是 kit 的 `theme.css` |
+
+本地账号中心和另外两门课共用 8787：两门课同时 `npm run dev:account` 时，后起的直接用先起的那个。
 
 ## 三、这门课自己的
 
@@ -65,19 +48,15 @@ Headroom 是系列课的第二门，底座从 Ohmwork **复制**过来，没有�
 | `src/curriculum/curriculum.ts` | 四个阶段、12 章、51 节的目录 |
 | `src/content/`、`src/widgets/` | 课程正文和各章的交互组件 |
 | `src/films/<章>/<课>/` | 各课的配音动画 |
-| `src/lab/flow.tsx` | 流量图：客户端、负载均衡、服务器、缓存、队列、数据库节点，管道和请求点（相当于 Ohmwork 的 `schematic.tsx`） |
+| `src/lab/flow.tsx` | 流量图：客户端、负载均衡、服务器、缓存、队列、数据库节点，管道和请求点（相当于 Ohmwork 的电路图） |
 | `src/lab/random.ts` | 种子随机数和分布（指数、对数正态、混合、Zipf），统计小工具 |
 | `src/lab/sim.ts` | 离散事件仿真：泊松到达、c 台服务器、共享队列或各自排队、队列上限、任一时刻的快照 |
 | `src/lab/queueing.ts` | 排队论公式：M/M/1、M/G/1、Erlang C、M/M/c |
 | `src/lab/compare.tsx` | `VsReadout`：仿真值和理论值并排 |
 | `src/lab/Guess.tsx` | `Guess`、`Predict`：先猜再揭晓 |
-| `src/lab/colors.ts` 的内容 | 请求蓝、延迟橙、错误红、达标绿、容量紫 |
+| `src/lab/colors.ts` | 颜色含义：请求蓝、延迟橙、错误红、达标绿、容量紫（形状是 kit 约定的） |
 | `src/reference/`、`src/site/ReferencePage.tsx`、`src/site/reference.ts` | 速查页（代替 Ohmwork 的工具箱和符号速查） |
 | `src/site/glossary-data.ts` | 术语 |
-| `docs/AUTHORING.md`、`docs/DESIGN.md` | 写课规范和设计例外（结构照 Ohmwork，内容改写） |
+| `docs/AUTHORING.md`、`docs/DESIGN.md` | 写课规范和设计例外 |
 
-### 以后抽包时的候选
-
-- **一定共用**：`src/components/ui`、`src/styles`、`src/lib`、`src/hooks`、`src/lab` 的 `Lab` / `Plot` / `Timing` / `Tex` / `Quiz` / `Guess` / `hooks` / `format`、`src/mdx`、`src/site` 全部（读 `site.config.ts`）、`src/auth`、`src/films` 的播放器和画面工具、`scripts/films`、`scripts/audit-layout.js`、`scripts/og-image.mjs`、测试和设计守卫。
-- **看情况**：`random.ts`、`compare.tsx`（AI 基础课大概也要仿真和理论并排）；`math.ts` 里有电路专用的函数（二极管、E 系列），抽包时该拆开。
-- **各课自己**：舞台（电路图、流量图）、颜色语义的内容、课程目录、速查或工具箱。
+`Guess`、`compare.tsx`、`random.ts` 目前只有这门课用，所以没放进 kit；等第二门课（比如 AI 基础）也要用时再搬过去。

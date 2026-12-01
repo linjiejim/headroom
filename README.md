@@ -42,12 +42,16 @@ npm run build      # 类型检查 + 打包到 dist/，每个页面一份 HTML
 npm test           # 课程冒烟测试 + 仿真对理论 + 设计守卫 + 账号与同步测试
 ```
 
-版面检查（文字重叠、出界、横向溢出）在浏览器里跑：开着开发服务器，在控制台执行
-`(await import("/scripts/audit-layout.js")).audit()`，桌面和手机宽度各跑一次。
+```bash
+npm run audit      # 版面检查（文字重叠、出界、图上标签压线、横向溢出），开着开发服务器，桌面和手机宽度各一遍
+npm run og         # 改了课程标题或摘要后重画分享卡（public/og/），npm test 会提醒
+```
+
+外壳、课程页、实验工具包、配音动画、分享卡和这些命令都来自 [jim-learn/kit](https://github.com/linjiejim/jim-learn/blob/main/docs/kit.md)，各门课共用一份。
 
 ### 登录与进度同步（可选）
 
-默认是纯本地模式：学习进度存在浏览器里，不显示登录入口。账号是 Jim 各门课共用的一套（`https://account.jimlin.me`）。账号服务、协议和这里用的客户端核心都在 [jim-learn](https://github.com/linjiejim/jim-learn)；本仓库只有 `src/auth/`：界面、文案和进度的对接。本地联调：
+默认是纯本地模式：学习进度存在浏览器里，不显示登录入口。账号是 Jim 各门课共用的一套（`https://account.jimlin.me`）。账号服务、协议和这里用的客户端核心都在 [jim-learn](https://github.com/linjiejim/jim-learn)；登录界面和进度对接在 jim-learn/kit 里，本仓库只在 `src/course.ts` 给出账号中心地址。本地联调：
 
 ```bash
 npm run dev           # 纯本地，不连账号服务
@@ -71,28 +75,26 @@ npm run dev:account   # 同上，再起一个本地账号中心 http://127.0.0.1
 
 ```
 src/
-  curriculum/    课程目录、学习进度、哪些课已写
+  course.ts      这门课在 jim-learn/kit 眼里的样子：目录、正文和动画在哪、文案、颜色、加的 MDX 组件
+  curriculum/    课程目录
   content/       课程正文，<章>/<课>.mdx
   widgets/       各章的交互组件，<章>/<组件>.tsx
-  lab/           交互工具包：Lab 外框、Plot、Timing、FlowMap 流量图、仿真、排队论公式、Guess
-  films/         课前配音动画
+  lab/           交互工具包：jim-learn/kit/lab，加上这门课的 FlowMap 流量图、仿真、排队论公式、Guess
+  films/         课前配音动画（播放器和画面工具来自 jim-learn/kit/films）
   reference/     速查页
-  mdx/           课程里能直接用的组件（Note、Tip、Warn、Figure、Quiz、Guess、Predict）
-  site/          站点外壳和页面；site.config.ts 是这门课的名字、端口、存储键
-  auth/          可选登录与进度同步客户端
-  components/ui/ jim-uiux 设计系统组件
+  site/          这门课的外壳配置（速查进侧栏和 ⌘K）、首页的话、速查页；site.config.ts 是名字、端口、存储键；seo.ts 是每页的标题和分享卡
   tests/         课程冒烟测试、仿真对理论、设计守卫、账号与同步测试
-scripts/films/   配音、音效、混音和响度自检
 docs/
   AUTHORING.md   怎么写一节课、怎么写交互组件、配音动画和混音规则
   DESIGN.md      设计系统的用法、颜色语义和例外
-  BASE.md        哪些是从 Ohmwork 复制的公共底座、改了什么、哪些是这门课自己的
+  BASE.md        哪些来自 jim-learn/kit、哪些是这门课自己的
 ```
 
 ## 加一节课
 
 1. `src/curriculum/curriculum.ts` 里已经登记了标题、摘要、难度和时长。
 2. 写 `src/content/<章>/<课>.mdx`，交互组件放 `src/widgets/<章>/`。
-3. 照 `docs/AUTHORING.md` 的规范写，跑 `npm test`。
+3. 照 `docs/AUTHORING.md` 的规范写。
+4. `npm run og` 画这节课的分享卡（要本机装着 Chrome），PNG 和 `public/og/manifest.json` 一起提交；然后跑 `npm test`（分享卡缺了或过期它会提醒）。
 
 技术栈：Vite、React 19、TypeScript、Tailwind CSS v4、MDX、KaTeX、jim-uiux、vitest。

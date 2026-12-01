@@ -12,7 +12,7 @@
 
 ## 在 kit 之上加的东西
 
-都在 `src/index.css` 和 `src/lab/`，只用主题里的 token，没有新增颜色、字号、圆角。
+`.lesson`、`.lab-range` 和实验工具包现在在 jim-learn/kit 里（`jim-learn/kit/styles.css`、`jim-learn/kit/lab`），各门课共用；流量图 `FlowMap` 在本仓库的 `src/lab/`。都只用主题里的 token，没有新增颜色、字号、圆角。
 
 - `.lesson`：课程正文的排版。长文按 `text-reading`（16 / 26）阅读，一行不超过 680px。速查页也用它。
 - `.lab-range`：交互组件用的滑块。kit 里没有滑块，这里按输入控件的规格做了一个：轨道 4px、强调色填充、焦点环和 kit 一致，触屏上滑块头 24px、整体高 44px。

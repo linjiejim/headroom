@@ -1,6 +1,6 @@
 {
   "sourceDirs": ["src"],
-  "themeFiles": ["src/styles/jim-theme.css"],
+  "themeFiles": ["node_modules/jim-learn/dist/kit/styles/theme.css"],
   "presetFiles": [],
   "uiDirs": ["src/components/ui"]
 }

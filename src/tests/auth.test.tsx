@@ -5,15 +5,16 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react"
-import { MemoryRouter, Route, Routes } from "react-router-dom"
+import { MemoryRouter, Route, Routes } from "react-router"
 import { createTestAccountService, type TestAccountService } from "jim-learn/testing"
-import { TooltipProvider } from "@/components/ui/tooltip"
-import { Toaster } from "@/components/ui/toast"
-import { setAccountBaseForTest } from "@/auth/api"
-import { resetAuthForTest, setExternalNavigatorForTest } from "@/auth/store"
-import { setLessonDone } from "@/curriculum/progress"
-import { LessonPage } from "@/site/LessonPage"
+import { CourseProvider, LessonPage } from "jim-learn/kit"
+import { Toaster, TooltipProvider } from "jim-learn/kit/ui"
+import { course } from "@/course"
 import { Shell } from "@/site/Shell"
+
+// the sign-in and progress stores are the course's (src/course.ts), from jim-learn/kit
+const { setAccountBaseForTest, resetAuthForTest, setExternalNavigatorForTest } = course.account
+const { setLessonDone } = course.progress
 
 const ACCOUNT = "https://account.test"
 const services: TestAccountService[] = []
@@ -69,14 +70,16 @@ function installAccountService(opts: { patchDelayMs?: number } = {}) {
 function renderApp(initialUrl = "/learn/queueing/utilization") {
   return render(
     <TooltipProvider>
-      <MemoryRouter initialEntries={[initialUrl]}>
-        <Routes>
-          <Route element={<Shell />}>
-            <Route index element={<div>home</div>} />
-            <Route path="learn/:chapterId/:lessonSlug" element={<LessonPage />} />
-          </Route>
-        </Routes>
-      </MemoryRouter>
+      <CourseProvider course={course}>
+        <MemoryRouter initialEntries={[initialUrl]}>
+          <Routes>
+            <Route element={<Shell />}>
+              <Route index element={<div>home</div>} />
+              <Route path="learn/:chapterId/:lessonSlug" element={<LessonPage />} />
+            </Route>
+          </Routes>
+        </MemoryRouter>
+      </CourseProvider>
       <Toaster />
     </TooltipProvider>,
   )
@@ -127,9 +130,9 @@ describe("optional sign-in & cloud sync", () => {
     vi.stubGlobal("fetch", fetchSpy)
     renderApp("/learn/queueing/utilization")
     expect(screen.queryByRole("button", { name: "登录同步进度" })).toBeNull()
-    expect(screen.queryByText("后可以保存学习进度")).toBeNull()
+    expect(screen.queryByRole("button", { name: "登录" })).toBeNull()
     fireEvent.click(screen.getByRole("button", { name: "完成本课" }))
-    expect(screen.queryByText("后可以保存学习进度")).toBeNull()
+    expect(screen.queryByRole("button", { name: "登录" })).toBeNull()
     // purely local: the lesson is done here, and nothing went over the network
     expect(localDone()).toEqual(["queueing/utilization"])
     expect(fetchSpy).not.toHaveBeenCalled()
@@ -160,28 +163,28 @@ describe("optional sign-in & cloud sync", () => {
     await waitFor(() => expect(localStorage.getItem("headroom:progress-pending")).toBeNull())
   })
 
-  it("ends each lesson with one quiet line for guests, and nothing pops up on completion", async () => {
+  it("ends each lesson with one quiet 登录 for guests, and nothing pops up on completion", async () => {
     const svc = installAccountService()
     renderApp("/learn/queueing/utilization")
 
-    // there from the start, the same before and after 完成本课; no dialog, nothing to dismiss
-    const line = (await screen.findByText("后可以保存学习进度")).closest("p")!
-    expect(line.textContent).toBe("登录后可以保存学习进度")
-    fireEvent.click(screen.getByRole("button", { name: "完成本课" }))
+    // in the footer from the start, the same before and after 完成本课; no dialog, nothing to dismiss
+    const footer = (await screen.findByRole("button", { name: "完成本课" })).closest("footer")!
+    expect(within(footer).getByRole("button", { name: "登录" })).toBeTruthy()
+    fireEvent.click(within(footer).getByRole("button", { name: "完成本课" }))
     expect(screen.queryByRole("dialog")).toBeNull()
     expect(screen.queryByRole("button", { name: "不再提示" })).toBeNull()
-    expect(screen.getByText("后可以保存学习进度")).toBeTruthy()
+    expect(within(footer).getByRole("button", { name: "已学完" })).toBeTruthy()
 
     // its 登录 goes to the account center
-    fireEvent.click(within(line).getByRole("button", { name: "登录" }))
+    fireEvent.click(within(footer).getByRole("button", { name: "登录" }))
     await waitFor(() => expect(svc.navigations).toHaveLength(1))
     expect(svc.navigations[0]).toContain(`${ACCOUNT}/authorize?`)
 
-    // signed in, the line is gone
+    // signed in, the button is gone
     signInBrowserAs(await svc.issueToken("reader"))
     loadPage("/learn/queueing/utilization")
     await waitFor(() => expect(screen.getByRole("button", { name: "reader" })).toBeTruthy())
-    expect(screen.queryByText("后可以保存学习进度")).toBeNull()
+    expect(screen.queryByRole("button", { name: "登录" })).toBeNull()
   })
 
   it("signs in through the account center, merges this device's guest progress, and syncs toggles", async () => {
@@ -213,7 +216,7 @@ describe("optional sign-in & cloud sync", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "完成本课" }))
     await waitFor(async () => expect(await svc.serverDone("alice_ee")).toContain("queueing/utilization"))
-    fireEvent.click(screen.getByRole("button", { name: "标记为未学" }))
+    fireEvent.click(screen.getByRole("button", { name: "已学完" }))
     await waitFor(async () => expect(await svc.serverDone("alice_ee")).not.toContain("queueing/utilization"))
   })
 

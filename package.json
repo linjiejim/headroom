@@ -8,7 +8,10 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "dev:account": "jim-learn-account vite"
+    "dev:account": "jim-learn-account vite",
+    "audit": "jim-learn-audit",
+    "og": "jim-learn-og cards",
+    "films": "jim-learn-films"
   },
   "private": true,
   "type": "module",
@@ -18,13 +21,13 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
-    "jim-learn": "https://github.com/linjiejim/jim-learn/releases/download/v0.1.0/jim-learn-0.1.0.tgz",
+    "jim-learn": "https://github.com/linjiejim/jim-learn/releases/download/v0.2.0/jim-learn-0.2.0.tgz",
     "katex": "^0.16.47",
     "lucide-react": "^1.78.0",
     "radix-ui": "^1.8.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.6",
+    "react-router": "^7.18.6",
     "sonner": "^2.0.8",
     "tailwind-merge": "^3.7.1"
   },
