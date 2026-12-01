@@ -100,6 +100,18 @@ import { NinesTable } from "./tables"
 | 好机器一天被误摘几次 | $\dfrac{86400}{I}(1-q)\,q^F$，$q$ 是一次探测误判的概率 | [健康检查与摘除](/learn/load-balancing/health-checks) |
 | 扩容阈值最高定多少 | $\rho_{\text{目标}} \le \lambda(t-L)/\lambda(t)$；扩容延迟 $L$ 内流量涨成 $k$ 倍，就要低于 $1/k$ | [弹性伸缩](/learn/load-balancing/autoscaling) |
 
+## 队列与异步
+
+| 问题 | 公式或经验 | 讲它的课 |
+| --- | --- | --- |
+| 一次突发留下的积压 | $(\lambda_{\text{峰}} - \mu) \cdot D$ | [削峰](/learn/async/buffering) |
+| 最后一条要等多久 | 积压 $/\ \mu$ | [削峰](/learn/async/buffering) |
+| 积压多久消化完 | 积压 $/\ (\mu - \lambda_{\text{平时}})$，没有余量就消化不完 | [削峰](/learn/async/buffering) |
+| 持续超载 | 排队时间每秒涨 $(\lambda - \mu)/\mu$ 秒；超过客户端超时后有效吞吐为零 | [队列不解决过载](/learn/async/overload) |
+| 队列上限 | 要比 $\mu \times$ 超时 小得多，否则放进来的照样超时 | [队列不解决过载](/learn/async/overload) |
+| 每批确认一次时崩溃一次 | 平均影响半批：先确认的丢，后确认的重 | [投递语义](/learn/async/delivery) |
+| 去重窗口 | 至少盖住 重试次数 × 超时 + 全部退避，再加上崩溃重放的尾巴 | [幂等](/learn/async/idempotency) |
+
 ## 复制与一致性
 
 | 选择 | 写入要等 | 出事时 |

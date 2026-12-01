@@ -115,4 +115,18 @@ export const GLOSSARY: GlossaryEntry[] = [
   { term: "Saga", en: "Saga", text: "把跨服务的事务拆成几步本地提交，失败时反向执行补偿。不锁跨服务的东西，但中间状态别人看得到。", lesson: "consensus/transactions" },
   { term: "补偿", en: "Compensating transaction", text: "撤销已提交那一步的反向业务操作，比如退款、加回库存。它也可能失败，要重试、要幂等。", lesson: "consensus/transactions" },
   { term: "发件箱模式", en: "Transactional outbox", text: "把要发的消息和业务数据写进同一个本地事务，再由另一个进程发出去。消息至少一次，接收方要去重。", lesson: "consensus/transactions" },
+  // 第二阶段 · 队列与异步
+  { term: "消息队列", en: "Message queue", text: "上游把要做的事放进去就返回，下游按自己的速度取出来处理。把同步调用变成异步，也能削峰。", lesson: "async/buffering" },
+  { term: "削峰", en: "Load leveling, peak shaving", text: "用队列先存下高峰时处理不完的请求，等高峰过去再用余量慢慢处理。把丢换成了等。", lesson: "async/buffering" },
+  { term: "积压", en: "Backlog", text: "队列里还没被处理的消息数。最后一条要等 积压 ÷ 处理速度 那么久。", lesson: "async/buffering" },
+  { term: "有效吞吐", en: "Goodput", text: "在客户端超时之前完成、真正有用的处理量。过载时吞吐可以满，有效吞吐却是零。", lesson: "async/overload" },
+  { term: "背压", en: "Backpressure", text: "下游处理不过来时，让上游慢下来或停下来，一层层往上传，直到入口。", lesson: "async/overload" },
+  { term: "丢弃负载", en: "Load shedding", text: "过载时主动拒绝一部分请求，让放进来的能在超时前完成，而不是让所有人一起等到超时。", lesson: "async/overload" },
+  { term: "至多一次", en: "At-most-once", text: "先确认再处理：消费者崩溃时，确认了却没处理完的消息就丢了。", lesson: "async/delivery" },
+  { term: "至少一次", en: "At-least-once", text: "先处理再确认：消费者崩溃时，处理了却没确认的消息会被再处理一次。", lesson: "async/delivery" },
+  { term: "恰好一次", en: "Exactly-once", text: "效果上只发生一次。跨系统时靠的是至少一次投递加上处理端幂等或去重。", lesson: "async/delivery" },
+  { term: "位点", en: "Offset", text: "消费者在日志式队列里读到的位置。重启后从最后提交的位点接着读。", lesson: "async/delivery" },
+  { term: "幂等", en: "Idempotency", text: "同一个操作做一遍和做多遍结果一样。任何会被重试的调用都要考虑它。", lesson: "async/idempotency" },
+  { term: "幂等键", en: "Idempotency key", text: "客户端给每笔请求生成的唯一标识，重试时带同一个；服务端记住它和结果，重发时直接返回。", lesson: "async/idempotency" },
+  { term: "去重窗口", en: "Deduplication window", text: "服务端记住幂等键的时长。要盖住重发的最长间隔，否则晚到的重发会被再执行一次。", lesson: "async/idempotency" },
 ]
