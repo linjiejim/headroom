@@ -60,7 +60,7 @@ export function CostLab() {
 
   const items = [
     { key: "servers", label: "应用服务器", v: b.servers, color: trace.request },
-    { key: "data", label: "数据库和缓存", v: b.dataTier, color: trace.capacity },
+    { key: "data", label: "数据层", v: b.dataTier, color: trace.capacity },
     { key: "storage", label: "照片存储", v: b.storage, color: trace.latency },
     { key: "egress", label: "CDN 流量", v: b.egress, color: trace.second },
   ]
