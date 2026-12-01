@@ -93,7 +93,7 @@ export function CostLab() {
         <div className="mt-3">
           <Plot
             height={150}
-            x={{ min: 0, max: 24, label: "时刻", ticks: [0, 6, 12, 18, 24], format: (v) => `${Math.round(v)}:00` }}
+            x={{ min: 0, max: 24, label: "时刻", ticks: [0, 6, 12, 18], format: (v) => `${Math.round(v)}:00` }}
             y={{ min: 0, max: Math.ceil(peak * 1.2), label: "需要的应用服务器（台）", format: (v) => `${Math.round(v)}` }}
             series={[{ points: [...hourly.map((n, h) => [h, n] as [number, number]), [24, hourly[23]]], label: "每小时需要", color: trace.request, step: true, area: true }]}
             lines={reserved > 0 ? [{ y: reserved, label: `预留 ${reserved} 台`, color: trace.capacity }] : []}

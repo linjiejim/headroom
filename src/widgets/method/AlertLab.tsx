@@ -50,7 +50,7 @@ export function AlertLab() {
 
   const lines =
     d.mode === "threshold"
-      ? [{ y: d.threshold, label: `阈值 ${pct(d.threshold)}`, color: trace.error }]
+      ? []
       : BURN_RULES.map((r) => ({ y: r.factor * BUDGET, label: `${r.factor}×（${r.long / 60} 小时）`, color: r.id === "fast" ? trace.error : trace.latency }))
 
   let tone: "bad" | "warn" | "good"
@@ -79,7 +79,10 @@ export function AlertLab() {
           y={{ min: Y_MIN, max: 1, log: true, label: "错误率", ticks: [1e-4, 1e-3, 1e-2, 0.1, 1], format: pct }}
           series={
             d.mode === "threshold"
-              ? [{ points: SERIES.worst, label: "最近 5 分钟（每半小时里最糟的）", color: trace.request, width: 1 }]
+              ? [
+                  { points: SERIES.worst, label: "最近 5 分钟（每半小时里最糟的）", color: trace.request, width: 1 },
+                  { fn: () => d.threshold, label: `阈值 ${pct(d.threshold)}`, color: trace.error, dashed: true },
+                ]
               : [
                   { points: SERIES.hour, label: "最近 1 小时", color: trace.request, width: 1 },
                   { points: SERIES.six, label: "最近 6 小时", color: trace.capacity },

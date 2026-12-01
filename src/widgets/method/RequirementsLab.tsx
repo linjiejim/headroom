@@ -36,7 +36,7 @@ export function RequirementsLab() {
       <LabStage plain>
         <Plot
           height={220}
-          x={{ min: 0, max: 24, label: "时刻", ticks: [0, 6, 12, 18, 24], format: (v) => `${Math.round(v)}:00` }}
+          x={{ min: 0, max: 24, label: "时刻", ticks: [0, 6, 12, 18], format: (v) => `${Math.round(v)}:00` }}
           y={{ min: 0, max: yMax, label: "看图请求 (次/秒)", format: (v) => formatCount(v) }}
           series={[
             { points, label: "仿真（每分钟）", color: trace.request },

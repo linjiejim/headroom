@@ -469,6 +469,51 @@
     "约 51 分钟"
    ]
   },
+  "/learn/method/requirements": {
+   "kicker": "设计方法 · 第 1 课",
+   "title": "从需求到约束",
+   "summary": "功能需求之外，把规模、延迟、可用性和一致性写成数字。",
+   "meta": [
+    "入门",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/method/api-and-data": {
+   "kicker": "设计方法 · 第 2 课",
+   "title": "接口与数据模型",
+   "summary": "先定接口和数据怎么存：访问模式决定选什么存储。",
+   "meta": [
+    "基础",
+    "约 11 分钟"
+   ]
+  },
+  "/learn/method/bottlenecks": {
+   "kicker": "设计方法 · 第 3 课",
+   "title": "找瓶颈，做取舍",
+   "summary": "每个方案都有代价：把瓶颈逐个移开，并记下换掉了什么。",
+   "meta": [
+    "基础",
+    "约 11 分钟"
+   ]
+  },
+  "/learn/method/observability": {
+   "kicker": "设计方法 · 第 4 课",
+   "title": "可观测性",
+   "summary": "指标、日志、链路追踪：怎么在用户发现之前知道出事了。",
+   "meta": [
+    "基础",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/method/cost": {
+   "kicker": "设计方法 · 第 5 课",
+   "title": "成本",
+   "summary": "一个请求多少钱：算力、存储、流量，以及多一个 9 要多花多少。",
+   "meta": [
+    "基础",
+    "约 9 分钟"
+   ]
+  },
   "/learn/cases": {
    "kicker": "第四阶段 · 把零件拼成系统",
    "title": "案例推演",
