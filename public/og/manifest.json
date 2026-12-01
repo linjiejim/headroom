@@ -181,6 +181,51 @@
     "约 55 分钟"
    ]
   },
+  "/learn/resilience/timeouts": {
+   "kicker": "韧性 · 第 1 课",
+   "title": "超时",
+   "summary": "等多久才放弃：从延迟分布定超时，多层调用怎么分超时预算。",
+   "meta": [
+    "基础",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/resilience/retries": {
+   "kicker": "韧性 · 第 2 课",
+   "title": "重试、退避与抖动",
+   "summary": "重试把负载乘了上去：指数退避、随机抖动和重试预算各管什么。",
+   "meta": [
+    "进阶",
+    "约 12 分钟"
+   ]
+  },
+  "/learn/resilience/rate-limiting": {
+   "kicker": "韧性 · 第 3 课",
+   "title": "限流",
+   "summary": "固定窗口在边界上放过两倍流量，令牌桶在突发和均速之间取舍。",
+   "meta": [
+    "基础",
+    "约 11 分钟"
+   ]
+  },
+  "/learn/resilience/circuit-breakers": {
+   "kicker": "韧性 · 第 4 课",
+   "title": "熔断与降级",
+   "summary": "下游已经倒了就别再敲门：熔断器的三种状态，降级时给用户什么。",
+   "meta": [
+    "基础",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/resilience/metastability": {
+   "kicker": "韧性 · 第 5 课",
+   "title": "重试风暴与亚稳态",
+   "summary": "触发原因消失了，系统却站不起来：亚稳态故障是怎么自己维持下去的。",
+   "meta": [
+    "进阶",
+    "约 12 分钟"
+   ]
+  },
   "/learn/replication": {
    "kicker": "第三阶段 · 出错是常态",
    "title": "复制与一致性",
