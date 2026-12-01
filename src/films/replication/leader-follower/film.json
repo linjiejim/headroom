@@ -1,0 +1,151 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "一笔订单，客户端已经收到了成功。下一秒，主库挂了，这笔订单没了。",
+      "beats": {
+        "order": "一笔订单",
+        "ok": "成功",
+        "dead": "主库挂了",
+        "gone": "没了"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "copies",
+      "text": "数据库一般存三份：一台主库接收写入，再传给两台从库。",
+      "beats": {
+        "three": "三份",
+        "leader": "主库",
+        "followers": "两台从库"
+      },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "lag",
+      "text": "传过去要时间，从库总是落后一点，这叫复制延迟。",
+      "beats": {
+        "travel": "传过去",
+        "behind": "落后一点",
+        "lagName": "复制延迟"
+      },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "async",
+      "text": "主库自己写完，不等从库就回成功，这是异步复制。",
+      "beats": {
+        "own": "自己写完",
+        "noWait": "不等从库",
+        "asyncName": "异步复制"
+      },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "crash",
+      "text": "就在这时，主库挂了。还在路上的这几笔，客户端以为成功了，两台从库却都没有。",
+      "beats": {
+        "now": "就在这时",
+        "dies": "主库挂了",
+        "road": "还在路上",
+        "thought": "以为成功了",
+        "none": "都没有"
+      },
+      "gapAfter": 1.0
+    },
+    {
+      "id": "formula",
+      "text": "丢多少，大约是写入速率乘以复制延迟：每秒一千次，落后一百毫秒，就是一百笔。",
+      "caption": "丢多少，大约是写入速率 × 复制延迟：每秒 1000 次，落后 100 ms，就是 100 笔。",
+      "beats": {
+        "howMany": "丢多少",
+        "rate": "写入速率",
+        "times": "复制延迟",
+        "thousand": "一千次",
+        "hundredMs": "一百毫秒",
+        "hundred": "一百笔"
+      },
+      "gapAfter": 0.9
+    },
+    {
+      "id": "sync",
+      "text": "要不丢，就等从库写下来再回成功。两台都等，叫同步复制。",
+      "beats": {
+        "wait": "等从库",
+        "both": "两台都等",
+        "syncName": "同步复制"
+      },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "cost",
+      "text": "可这样每次写都要等最慢的那台。一台从库卡住，写入就全停了。",
+      "beats": {
+        "slowest": "最慢的那台",
+        "stuck": "卡住",
+        "stop": "全停了"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "semi",
+      "text": "折中的办法叫半同步：等到最快的一台，就回成功。",
+      "beats": {
+        "semiName": "半同步",
+        "fastest": "最快的一台",
+        "semiOk": "回成功"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "outro",
+      "text": "下面的实验里，先切换确认方式，再拖复制延迟看看。",
+      "beats": {
+        "drag": "切换"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "thump",
+      "send": 0.3
+    },
+    {
+      "at": "dead",
+      "kind": "knock",
+      "f": 170
+    },
+    {
+      "at": "dies",
+      "kind": "knock",
+      "f": 160
+    },
+    {
+      "at": "hundred",
+      "kind": "glass",
+      "f": 659,
+      "send": 0.5
+    },
+    {
+      "at": "stop",
+      "kind": "knock",
+      "f": 150
+    },
+    {
+      "at": "outro",
+      "offset": -0.4,
+      "kind": "glass",
+      "f": 880,
+      "dur": 1.1,
+      "bright": 0.5,
+      "send": 0.6
+    }
+  ]
+}
