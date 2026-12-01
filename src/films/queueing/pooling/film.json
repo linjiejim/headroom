@@ -1,0 +1,70 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "四台服务器，每台忙八成。请求来了，随机分到一台，各排各的。",
+      "caption": "四台服务器，每台忙 80%。请求来了，随机分到一台，各排各的。",
+      "beats": { "four": "四台", "busy": "忙八成", "random": "随机分到", "own": "各排各的" },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "waste",
+      "text": "你看，这台闲着，旁边那台，却排了三个。",
+      "beats": { "look": "你看", "idle": "这台闲着", "three": "排了三个" },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "merge",
+      "text": "换个排法：大家排成一条队，哪台先空，就接队头那个。",
+      "beats": { "change": "换个排法", "oneLine": "一条队", "free": "哪台先空", "head": "队头" },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "never",
+      "text": "这样，只要还有一台闲着，就没有人在等。",
+      "beats": { "stillIdle": "一台闲着", "nobody": "没有人在等" },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "numbers",
+      "text": "机器没换，每台还是忙八成。平均排队，却从四百毫秒，降到了七十五毫秒，差了五倍多。",
+      "caption": "机器没换，每台还是忙 80%。平均排队，却从 400 ms 降到了 75 ms，差了五倍多。",
+      "beats": { "same": "机器没换", "from": "四百毫秒", "to": "七十五毫秒", "five": "五倍多" },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "bigger",
+      "text": "池子越大越划算：同样的延迟目标，四台能用到八成三，三十二台能用到九成七。",
+      "caption": "池子越大越划算：同样的延迟目标，4 台能用到 83%，32 台能用到 97%。",
+      "beats": { "pool": "池子越大", "target": "延迟目标", "c4": "四台", "c32": "三十二台", "p97": "九成七" },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "cost",
+      "text": "代价是大家绑在了一起：一个租户发来一堆慢请求，每一台都会被它占满。",
+      "beats": { "tied": "绑在了一起", "tenant": "一个租户", "slowReq": "慢请求", "every": "每一台" },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "cap",
+      "text": "所以常见的做法是：池子共用，再给每个租户，设一个并发上限。",
+      "beats": { "share": "池子共用", "limit": "并发上限" },
+      "gapAfter": 0.8
+    },
+    { "id": "outro", "text": "下面，把四台机器切到一条队，看看等待怎么变。", "beats": { "switch": "切到一条队" } }
+  ],
+  "sfx": [
+    { "at": "intro", "offset": -0.5, "kind": "thump", "send": 0.3 },
+    { "at": "three", "kind": "knock", "f": 200 },
+    { "at": "oneLine", "kind": "air", "offset": -0.3, "dur": 0.7, "f0": 2400, "f1": 300, "send": 0.5 },
+    { "at": "five", "kind": "glass", "f": 784, "send": 0.5 },
+    { "at": "p97", "kind": "glass", "f": 659, "send": 0.5 },
+    { "at": "every", "kind": "knock", "f": 150 },
+    { "at": "outro", "offset": -0.4, "kind": "glass", "f": 880, "dur": 1.1, "bright": 0.5, "send": 0.6 }
+  ]
+}
