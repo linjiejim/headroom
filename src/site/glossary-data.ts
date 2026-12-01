@@ -194,4 +194,17 @@ export const GLOSSARY: GlossaryEntry[] = [
   { term: "告警疲劳", en: "Alert fatigue", text: "告警响得太多、大多不用处理，值班的人就不再看它，真出事时也被忽略。", lesson: "method/observability" },
   { term: "预留实例", en: "Reserved instance", text: "包一年或几年的机器，单价比按量便宜，但每个小时都要付。只买一直在用的那部分才划算。", lesson: "method/cost" },
   { term: "冷存储", en: "Cold storage", text: "单价更低的存储档位，取出来慢、要额外付费。放很少有人看的旧数据。", lesson: "method/cost" },
+  // 第四阶段 · 案例推演
+  { term: "生日问题", en: "Birthday problem", text: "n 个值随机落进 S 个格子，撞在一起的约有 n²/(2S) 对。空间只用掉千分之一时，就可能撞上成千上万次。", lesson: "cases/url-shortener" },
+  { term: "302 跳转", en: "302 redirect", text: "临时跳转：浏览器每次都回来问，能统计点击、能改目标。301 是永久跳转，浏览器记住后不再经过服务器。", lesson: "cases/url-shortener" },
+  { term: "写时推", en: "Fan-out on write, push", text: "发帖时把帖子 ID 写进每个粉丝的时间线，读的时候只读自己那一份。读远多于写时划算。", lesson: "cases/news-feed" },
+  { term: "读时拉", en: "Fan-out on read, pull", text: "读的时候去关注的每个人那里取最新的，再合并。写不花钱，读的代价随关注的人数增长。", lesson: "cases/news-feed" },
+  { term: "时间线", en: "Timeline", text: "每个用户一份的信息流列表，存帖子 ID，按时间排；写时推写的就是它。", lesson: "cases/news-feed" },
+  { term: "长连接", en: "Persistent connection, WebSocket", text: "客户端和服务器之间一直开着的连接，有消息时服务器直接推下去。聊天、通知都用它。", lesson: "cases/chat" },
+  { term: "长轮询", en: "Long polling", text: "请求发出后服务器先不回，有消息或超时了再回；客户端收到回复马上再发一个。", lesson: "cases/chat" },
+  { term: "会话序号", en: "Per-conversation sequence number", text: "同一个会话（群）的消息由一台服务器按到达先后发的递增号码。所有人按它排序，离线后从最后一个号往后补拉。", lesson: "cases/chat" },
+  { term: "超卖", en: "Overselling", text: "卖出去的比库存多。常见原因是先查库存、再按查到的数写回：两步之间别的请求读到了同一个数。", lesson: "cases/flash-sale" },
+  { term: "条件更新", en: "Conditional update", text: "在一条语句里同时判断和修改，比如 UPDATE … SET stock = stock − 1 WHERE stock > 0：数据库保证两步之间没有别人插进来。", lesson: "cases/flash-sale" },
+  { term: "假售罄", en: "False sold-out", text: "库存分在几处时，有一处先扣光，扣到它的请求被告知售罄，其实别处还有货。", lesson: "cases/flash-sale" },
+  { term: "架构评审", en: "Design review", text: "逐条核对一份设计：数字从哪来、平均还是峰值、能扛多少、分担的是读还是写、失败了会怎样、代价写了没有。", lesson: "cases/review-ai-design" },
 ]

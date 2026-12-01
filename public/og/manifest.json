@@ -523,6 +523,51 @@
     "约 67 分钟"
    ]
   },
+  "/learn/cases/url-shortener": {
+   "kicker": "案例推演 · 第 1 课",
+   "title": "短链接",
+   "summary": "读远多于写：ID 生成、缓存和跳转，从一台机器长到每秒十万次。",
+   "meta": [
+    "基础",
+    "约 13 分钟"
+   ]
+  },
+  "/learn/cases/news-feed": {
+   "kicker": "案例推演 · 第 2 课",
+   "title": "信息流",
+   "summary": "写时推还是读时拉：大 V 发一条，几千万粉丝怎么收到。",
+   "meta": [
+    "进阶",
+    "约 14 分钟"
+   ]
+  },
+  "/learn/cases/chat": {
+   "kicker": "案例推演 · 第 3 课",
+   "title": "聊天",
+   "summary": "长连接、消息顺序和离线投递：在线的人即时收到，离线的人一条不丢。",
+   "meta": [
+    "进阶",
+    "约 14 分钟"
+   ]
+  },
+  "/learn/cases/flash-sale": {
+   "kicker": "案例推演 · 第 4 课",
+   "title": "秒杀",
+   "summary": "一秒涌进百万人抢一千件：限流、排队、库存扣减和防超卖。",
+   "meta": [
+    "进阶",
+    "约 14 分钟"
+   ]
+  },
+  "/learn/cases/review-ai-design": {
+   "kicker": "案例推演 · 第 5 课",
+   "title": "审一份 AI 给的架构",
+   "summary": "拿一份看起来很全的方案，用这门课的工具逐条核对：数字对不对，代价写没写。",
+   "meta": [
+    "进阶",
+    "约 12 分钟"
+   ]
+  },
   "/reference": {
    "kicker": "随手查",
    "title": "速查",
