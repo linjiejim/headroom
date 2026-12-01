@@ -127,3 +127,109 @@ export function separateQueues(lambda: number, s: number, c: number): QueueTheor
 
 /** How many times longer than the bare service time a request spends in an M/M/1 system: 1 / (1 − ρ). */
 export const slowdown = (rho: number) => (rho < 1 ? 1 / (1 - rho) : Infinity)
+
+// ── impatient clients, retries, changing load ────────────────────────────────
+
+export interface DeadlineTheory {
+  rho: number
+  /** Share of time the server is idle. */
+  idle: number
+  /** Share of arrivals that leave the queue unserved at their deadline. */
+  abandoned: number
+  /** Share of arrivals that are served but finish after the deadline (started in time, finished too late). */
+  late: number
+  /** abandoned + late: what the clients see as timeouts. */
+  timedOut: number
+  /** Share answered within the deadline, and those answers per second. */
+  ok: number
+  goodput: number
+  /** Share of the server's busy time spent on late answers. */
+  wasted: number
+}
+
+/**
+ * M/M/1 whose clients give up at a fixed deadline τ after arriving, and the server skips requests whose
+ * deadline has passed (simulateQueue with timeout τ and onTimeout "leave"). Works past ρ = 1: the queue
+ * stays finite because the excess leaves.
+ *
+ * An arrival is served if the work ahead of it, V, is under τ. Level crossing gives V's density: an atom
+ * P₀ at 0, λP₀·e^(−θx) up to τ and f(τ)·e^(−μ(x−τ)) above, with θ = μ − λ. Then P(V > τ) = ρP₀e^(−θτ) leave
+ * unserved and, remarkably, P(V ≤ τ < V + S) = P₀e^(−θτ) are served late.
+ */
+export function mm1Deadline(lambda: number, s: number, tau: number): DeadlineTheory {
+  const mu = 1 / s
+  const rho = lambda * s
+  const theta = mu - lambda
+  // idle = P₀ and idleTail = P₀·e^(−θτ), computed without overflow: past ρ = 1, e^(−θτ) is huge and P₀ tiny
+  let idle: number
+  let idleTail: number
+  if (theta >= 0) {
+    const tail = Math.exp(-theta * tau)
+    const body = theta * tau < 1e-9 ? tau : -Math.expm1(-theta * tau) / theta // ∫₀^τ e^(−θx) dx
+    idle = 1 / (1 + lambda * body + rho * tail)
+    idleTail = idle * tail
+  } else {
+    const u = Math.exp(theta * tau) // 1 / e^(−θτ)
+    idleTail = 1 / (u + (lambda * (1 - u)) / -theta + rho)
+    idle = idleTail * u
+  }
+  const abandoned = rho * idleTail
+  const late = idleTail
+  const timedOut = abandoned + late
+  const ok = Math.max(0, 1 - timedOut)
+  // work spent on late answers, E[S; late] = P₀·(e^(−μτ)(e^(λτ) − 1)/λ + s·e^(−θτ)): late ones tend to be the long ones
+  const head = idle * Math.exp(-mu * tau)
+  const lateWork = (lambda * tau < 1e-9 ? head * tau : (idleTail - head) / lambda) + s * idleTail
+  const servedWork = (1 - abandoned) * s
+  return { rho, idle, abandoned, late, timedOut, ok, goodput: lambda * ok, wasted: servedWork > 0 ? Math.min(1, lateWork / servedWork) : 0 }
+}
+
+/**
+ * Each attempt fails independently with probability p and a failed one is retried up to r times:
+ * attempts per request 1 + p + … + p^r, and the request still fails with probability p^(r+1).
+ * A retry budget b (retries per first attempt) caps the extra attempts at b.
+ */
+export function retryTheory(p: number, r: number, budget = Infinity) {
+  const q = Math.min(1, Math.max(0, p))
+  const retries = q === 1 ? r : (q * (1 - q ** r)) / (1 - q)
+  const capped = Math.min(retries, budget)
+  return { attempts: 1 + capped, retries: capped, failure: retries <= budget ? q ** (r + 1) : Number.NaN }
+}
+
+export interface FluidQueue {
+  t: Float64Array
+  /** Requests waiting or in service at each t. */
+  backlog: Float64Array
+  /** Requests dropped by t because the backlog was at its limit (cumulative). */
+  dropped: Float64Array
+}
+
+/**
+ * The fluid picture of a queue under changing load: the backlog grows at λ(t) − μ while arrivals outpace
+ * the servers and drains at μ when they don't; at `limit` the excess is dropped. Exact when counts are large
+ * (a burst of thousands); with a handful of requests the randomness of a real queue adds to it.
+ * `rate` is anything with expected(a, b), such as a RateProfile from sim.ts.
+ */
+export function fluidQueue(rate: { expected(a: number, b: number): number }, mu: number, from: number, to: number, steps = 400, limit = Infinity): FluidQueue {
+  const n = Math.max(1, Math.floor(steps))
+  const h = (to - from) / n
+  const t = new Float64Array(n + 1)
+  const backlog = new Float64Array(n + 1)
+  const dropped = new Float64Array(n + 1)
+  t[0] = from
+  let q = 0
+  let lost = 0
+  for (let i = 1; i <= n; i++) {
+    const a = from + (i - 1) * h
+    q += rate.expected(a, a + h) - mu * h
+    if (q < 0) q = 0
+    if (q > limit) {
+      lost += q - limit
+      q = limit
+    }
+    t[i] = a + h
+    backlog[i] = q
+    dropped[i] = lost
+  }
+  return { t, backlog, dropped }
+}

@@ -15,7 +15,7 @@
 | 一致性哈希环 | 一致性哈希、分片 | 环上画节点和虚拟节点，算迁移比例和负载偏差 |
 | 副本与网络分区 | 法定人数、CAP、Raft | 3–5 个副本、可剪断的连线、复制延迟；状态机按时间推进 |
 
-前三项是对现有 `simulateQueue` 的扩展，写完要在 `src/tests/sim.test.ts` 里对理论值（或守恒关系）加测试。
+前五项已经做好（2026-12-01）：前三项是 `simulateQueue` 的扩展，缓存在 `src/lab/cache.ts`，哈希环在 `src/lab/ring.ts`，用法见 `docs/AUTHORING.md`，测试在 `src/tests/sim.test.ts`、`cache.test.ts`、`ring.test.ts`，都对照了理论值或守恒关系。超时另配了理论 `mm1Deadline`（等到期限就走的 M/M/1，过载时也成立），突发配了流体近似 `fluidQueue`。副本与网络分区归第三阶段。
 
 ## 第二阶段 · 撑住更多流量和数据
 
