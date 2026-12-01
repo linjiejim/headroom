@@ -234,3 +234,55 @@ export function fluidQueue(rate: { expected(a: number, b: number): number }, mu:
   }
   return { t, backlog, dropped }
 }
+
+export interface BoundedTheory {
+  rho: number
+  /** Share of arrivals turned away because the system was full. */
+  blocked: number
+  /** Accepted arrivals per second. */
+  throughput: number
+  /** Mean time in the system of the accepted ones. */
+  W: number
+  /** Share of accepted arrivals answered within tau (1 without a tau). */
+  withinTau: number
+  /** Answers within tau per second. */
+  goodput: number
+}
+
+/**
+ * M/M/1/K: one server and room for K requests in the system (K − 1 waiting); an arrival that finds it full is
+ * turned away (simulateQueue with servers 1 and capacity K − 1). π_n ∝ ρⁿ for n = 0 … K, which holds past
+ * ρ = 1 too. An accepted arrival that finds n ahead waits for n + 1 exponential services, an Erlang(n + 1, μ).
+ */
+export function mm1k(lambda: number, s: number, K: number, tau = Infinity): BoundedTheory {
+  const mu = 1 / s
+  const rho = lambda * s
+  const k = Math.max(1, Math.floor(K))
+  // π_n relative to π_0, computed without overflow: scale by the largest term
+  const w = Array.from({ length: k + 1 }, (_, n) => n * Math.log(Math.max(rho, 1e-300)))
+  const top = Math.max(...w)
+  const p = w.map((x) => Math.exp(x - top))
+  const total = p.reduce((a, b) => a + b, 0)
+  const pi = p.map((x) => x / total)
+  const blocked = pi[k]
+  const accepted = 1 - blocked
+  const L = pi.reduce((a, x, n) => a + n * x, 0)
+  const throughput = lambda * accepted
+  // P(Erlang(n + 1, μ) ≤ τ) = 1 − Σ_{j=0}^{n} e^{−μτ}(μτ)^j / j!
+  let withinTau = 1
+  if (Number.isFinite(tau)) {
+    const x = mu * tau
+    let term = Math.exp(-x) // j = 0
+    let tail = term // Σ_{j ≤ n}
+    let acc = 0
+    for (let n = 0; n < k; n++) {
+      if (n > 0) {
+        term *= x / n
+        tail += term
+      }
+      acc += (pi[n] / accepted) * (1 - Math.min(1, tail))
+    }
+    withinTau = acc
+  }
+  return { rho, blocked, throughput, W: throughput > 0 ? L / throughput : Infinity, withinTau, goodput: throughput * withinTau }
+}
