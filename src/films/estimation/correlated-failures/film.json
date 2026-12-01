@@ -1,0 +1,171 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "三台副本，每台百分之九十九。各坏各的话，有六个九，一年只停三十一点五秒。",
+      "caption": "三台副本，每台 99%。各坏各的话，有六个 9，一年只停 31.5 秒。",
+      "beats": {
+        "three": "三台副本",
+        "each": "百分之九十九",
+        "indep": "各坏各的",
+        "six": "六个九",
+        "sec": "三十一点五秒"
+      },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "twist",
+      "text": "可只要一成故障是一起坏的，就只剩三个九，一年停将近九个小时。",
+      "caption": "可只要一成故障是一起坏的，就只剩三个 9，一年停将近 9 个小时。",
+      "beats": {
+        "tenth": "一成故障",
+        "together": "一起坏",
+        "three9": "三个九",
+        "hours": "将近九个小时"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "lanes",
+      "text": "各坏各的时候，三台很少同时倒下，总有一台撑着。",
+      "beats": {
+        "rarely": "很少同时",
+        "holds": "总有一台"
+      },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "common",
+      "text": "可它们插着同一路电，跑着同一版配置：一个原因，三台一起倒。",
+      "beats": {
+        "power": "同一路电",
+        "config": "同一版配置",
+        "oneCause": "一个原因",
+        "fall": "一起倒"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "model",
+      "text": "停机分两种：一个原因让三台一起倒，或者恰好各自都坏。",
+      "beats": {
+        "kinds": "停机分两种",
+        "commonTerm": "一起倒",
+        "ownTerm": "各自都坏"
+      },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "indepCurve",
+      "text": "各坏各的话，每加一台，停机少一百倍，一路往下。",
+      "caption": "各坏各的话，每加一台，停机少 100 倍，一路往下。",
+      "beats": {
+        "add": "每加一台",
+        "hundred": "一百倍",
+        "down": "一路往下"
+      },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "flat",
+      "text": "可有一成一起坏，第三台只少四十二分钟，曲线就平了。",
+      "caption": "可有一成一起坏，第三台只少 42 分钟，曲线就平了。",
+      "beats": {
+        "third": "第三台",
+        "min42": "四十二分钟",
+        "levels": "就平了"
+      },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "floor",
+      "text": "平在这儿的，是一成乘百分之一，千分之一：加多少台都去不掉。",
+      "caption": "平在这儿的，是 10% × 1% = 0.1%：加多少台都去不掉。",
+      "beats": {
+        "times": "一成乘",
+        "thousandth": "千分之一",
+        "cant": "去不掉"
+      },
+      "gapAfter": 1.1
+    },
+    {
+      "id": "fix",
+      "text": "再加也没用，得让一起坏的变少：副本跨机架、跨可用区放，发布走灰度。",
+      "beats": {
+        "noUse": "也没用",
+        "fewer": "一起坏的变少",
+        "racks": "跨机架",
+        "zones": "跨可用区",
+        "canary": "灰度"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "cost",
+      "text": "代价是，拆得越开越慢、越费钱；灰度一批批推，发布要等几个小时。",
+      "beats": {
+        "apart": "拆得越开",
+        "slower": "越慢",
+        "money": "越费钱",
+        "batch": "一批批推",
+        "slowShip": "几个小时"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "outro",
+      "text": "下面的实验里，先拖贝塔，再加副本试试。",
+      "caption": "下面的实验里，先拖 β，再加副本试试。",
+      "beats": {
+        "drag": "先拖贝塔",
+        "addMore": "再加副本"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "thump",
+      "send": 0.3
+    },
+    {
+      "at": "together",
+      "kind": "knock",
+      "f": 160
+    },
+    {
+      "at": "power",
+      "offset": 0.3,
+      "kind": "knock",
+      "f": 180
+    },
+    {
+      "at": "thousandth",
+      "kind": "glass",
+      "f": 659,
+      "send": 0.5
+    },
+    {
+      "at": "zones",
+      "offset": 0.3,
+      "kind": "glass",
+      "f": 784,
+      "send": 0.5
+    },
+    {
+      "at": "outro",
+      "offset": -0.4,
+      "kind": "glass",
+      "f": 880,
+      "dur": 1.1,
+      "bright": 0.5,
+      "send": 0.6
+    }
+  ]
+}
