@@ -10,9 +10,9 @@ import { ControlField, Lab, LabControls, LabNote, LabReadouts, LabStage, Plot, R
  * drawing new ones.
  */
 
-const N = 40_000
-const MEAN = 0.04
-const SEED = 11
+export const N = 40_000
+export const MEAN = 0.04
+export const SEED = 11
 /** Histogram range and bins, log-spaced. */
 const XMIN = 0.002
 const XMAX = 10
@@ -21,15 +21,35 @@ const LN_MIN = Math.log(XMIN)
 const STEP = (Math.log(XMAX) - LN_MIN) / BINS
 const EDGES = Array.from({ length: BINS + 1 }, (_, j) => Math.exp(LN_MIN + j * STEP))
 
-const INITIAL = { share: 0.02, factor: 20, cv: 0.5 }
+export const INITIAL = { share: 0.02, factor: 20, cv: 0.5 }
 
-const ms = (s: number) => (s >= 1 ? `${sig(s, 3)} s` : `${sig(s * 1000, s < 0.1 ? 2 : 3)} ms`)
+export const ms = (s: number) => (s >= 1 ? `${sig(s, 3)} s` : `${sig(s * 1000, s < 0.1 ? 2 : 3)} ms`)
 
-function mixtureOf(share: number, factor: number, cv: number) {
+export function mixtureOf(share: number, factor: number, cv: number) {
   return dist.mixture([
     { weight: 1 - share, dist: dist.lognormal(MEAN, cv) },
     { weight: share, dist: dist.lognormal(MEAN * factor, cv) },
   ])
+}
+
+/** Each request's two random numbers, drawn once: which population it falls in (slow if u < share) and where inside it (z). */
+export function drawRequests(n = N, seed = SEED) {
+  const r = rng(seed)
+  const u = new Float64Array(n)
+  const z = new Float64Array(n)
+  for (let i = 0; i < n; i++) {
+    u[i] = r()
+    z[i] = normal(r)
+  }
+  return { u, z }
+}
+
+/** The two populations' lognormal parameters: the fast and slow log-means, and the log-sd they share. */
+export function populations(factor: number, cv: number) {
+  const s2 = Math.log(1 + cv * cv)
+  const s = Math.sqrt(s2)
+  const muFast = Math.log(MEAN) - s2 / 2
+  return { s, muFast, muSlow: muFast + Math.log(factor) }
 }
 
 export function PercentileLab() {
@@ -44,22 +64,10 @@ export function PercentileLab() {
     setScale("linear")
   }
 
-  const draws = React.useMemo(() => {
-    const r = rng(SEED)
-    const u = new Float64Array(N)
-    const z = new Float64Array(N)
-    for (let i = 0; i < N; i++) {
-      u[i] = r()
-      z[i] = normal(r)
-    }
-    return { u, z }
-  }, [])
+  const draws = React.useMemo(() => drawRequests(), [])
 
   const sim = React.useMemo(() => {
-    const s2 = Math.log(1 + cv * cv)
-    const s = Math.sqrt(s2)
-    const muFast = Math.log(MEAN) - s2 / 2
-    const muSlow = muFast + Math.log(factor)
+    const { s, muFast, muSlow } = populations(factor, cv)
     const xs = new Float64Array(N)
     const counts = new Array<number>(BINS).fill(0)
     let sum = 0

@@ -1,0 +1,94 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "一次跨洲往返的时间，够在机房里，挨个查三百次数据库。",
+      "caption": "一次跨洲往返的时间，够在机房里，挨个查 300 次数据库。",
+      "beats": { "ocean": "跨洲往返", "dcIntro": "够在机房里", "oneByOne": "挨个", "n300": "三百次" },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "ruler",
+      "text": "差的不是几倍，是数量级。放到一把尺上，每格差十倍。",
+      "caption": "差的不是几倍，是数量级。放到一把尺上，每格差 10 倍。",
+      "beats": { "notX": "几倍", "orders": "数量级", "rulerOn": "一把尺", "cell": "每格", "ten": "差十倍" },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "local",
+      "text": "本机：读内存一百纳秒，读 SSD 一百微秒。",
+      "caption": "本机：读内存 100 ns，读 SSD 100 μs。",
+      "beats": { "localTier": "本机", "mem": "读内存", "memV": "一百纳秒", "ssd": "读 SSD", "ssdV": "一百微秒" },
+      "gapAfter": 0.4
+    },
+    {
+      "id": "dcLayer",
+      "text": "机房里查一次数据库，零点五毫秒。",
+      "caption": "机房里查一次数据库，0.5 ms。",
+      "beats": { "dcTier": "机房里", "dcV": "零点五毫秒" },
+      "gapAfter": 0.4
+    },
+    {
+      "id": "far",
+      "text": "跨地域：北京到上海三十毫秒，到美国西海岸一百五十毫秒，下限是光速。",
+      "caption": "跨地域：北京到上海 30 ms，到美国西海岸 150 ms，下限是光速。",
+      "beats": { "farTier": "跨地域", "city": "北京到上海", "cityV": "三十毫秒", "oceanRow": "美国西海岸", "oceanV": "一百五十毫秒", "light": "光速" },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "human",
+      "text": "把一纳秒当成一秒：内存不到两分钟，机房快六天，跨洲将近五年。",
+      "caption": "把 1 ns 当成 1 秒：内存不到两分钟，机房快六天，跨洲将近五年。",
+      "beats": { "oneNs": "一纳秒", "hMem": "不到两分钟", "hDc": "快六天", "hOcean": "将近五年" },
+      "gapAfter": 1.0
+    },
+    {
+      "id": "n1",
+      "text": "最常见的浪费是 N 加一查询：先查列表，再一条条查二十次详情。",
+      "caption": "最常见的浪费是 N+1 查询：先查列表，再一条条查 20 次详情。",
+      "beats": { "waste": "最常见", "n1Name": "加一查询", "list": "查列表", "each": "一条条", "twenty": "二十次" },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "dcSum",
+      "text": "同机房里，二十一次才十点五毫秒，监控上不显眼。",
+      "caption": "同机房里，21 次才 10.5 ms，监控上不显眼。",
+      "beats": { "same": "同机房", "n21": "二十一次", "v105": "十点五毫秒", "quiet": "不显眼" },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "moved",
+      "text": "可数据库搬到另一个城市，每次拉长到三十毫秒，一共六百三十毫秒。",
+      "caption": "可数据库搬到另一个城市，每次拉长到 30 ms，一共 630 ms。",
+      "beats": { "move": "搬到", "stretch": "拉长", "v30": "三十毫秒", "sum": "一共", "v630": "六百三十" },
+      "gapAfter": 1.0
+    },
+    {
+      "id": "cure",
+      "text": "治法：二十条同时发，或者合成一次批量查询，都只等两趟。",
+      "caption": "治法：20 条同时发，或者合成一次批量查询，都只等两趟。",
+      "beats": { "together": "同时发", "batch": "批量查询", "two": "两趟" },
+      "gapAfter": 1.8
+    },
+    {
+      "id": "outro",
+      "text": "下面的实验里，先把跨洲往返拖到一次试试。",
+      "caption": "下面的实验里，先把跨洲往返拖到 1 次试试。",
+      "beats": { "dragName": "跨洲往返", "drag": "拖到一次" }
+    }
+  ],
+  "sfx": [
+    { "at": "intro", "offset": -0.5, "kind": "thump", "send": 0.3 },
+    { "at": "n300", "kind": "glass", "f": 659, "send": 0.5 },
+    { "at": "rulerOn", "offset": -0.2, "kind": "air", "dur": 0.7, "f0": 300, "f1": 2400, "send": 0.5 },
+    { "at": "hOcean", "kind": "glass", "f": 784, "send": 0.5 },
+    { "at": "move", "kind": "knock", "f": 160 },
+    { "at": "v630", "kind": "glass", "f": 659, "send": 0.5 },
+    { "at": "outro", "offset": -0.4, "kind": "glass", "f": 880, "dur": 1.1, "bright": 0.5, "send": 0.6 }
+  ]
+}
