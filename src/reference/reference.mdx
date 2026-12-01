@@ -100,6 +100,19 @@ import { NinesTable } from "./tables"
 | 好机器一天被误摘几次 | $\dfrac{86400}{I}(1-q)\,q^F$，$q$ 是一次探测误判的概率 | [健康检查与摘除](/learn/load-balancing/health-checks) |
 | 扩容阈值最高定多少 | $\rho_{\text{目标}} \le \lambda(t-L)/\lambda(t)$；扩容延迟 $L$ 内流量涨成 $k$ 倍，就要低于 $1/k$ | [弹性伸缩](/learn/load-balancing/autoscaling) |
 
+## 缓存
+
+| 问题 | 公式或经验 | 讲它的课 |
+| --- | --- | --- |
+| 打到数据库的读 | $\lambda(1-h)$：命中率 99% 到 90% 是十倍 | [命中率与访问倾斜](/learn/caching/hit-rate) |
+| 访问倾斜 | Zipf：第 $k$ 热的键被读的次数正比于 $1/k^s$；$s=1$、一万个键时最热的 1% 占一半 | [命中率与访问倾斜](/learn/caching/hit-rate) |
+| LRU 的命中率 | Che 近似：$T$ 解 $\sum_i (1-e^{-p_i T}) = C$，命中率 $\sum_i p_i (1-e^{-p_i T})$ | [命中率与访问倾斜](/learn/caching/hit-rate) |
+| 命中率上限（热度不变时） | 只放最热的 $C$ 个键：它们的份额之和，LFU 收敛到这里 | [淘汰策略](/learn/caching/eviction) |
+| TTL 缓存的命中率 | 每个键 $\dfrac{\lambda p\,\tau}{1+\lambda p\,\tau}$；容量先满时按先进先出，同一个式子换成更短的 $T$ | [淘汰策略](/learn/caching/eviction) |
+| 旧值最多活多久 | 一个 TTL；写的顺序只能让漏网的旧值更少，不能没有 | [失效与一致性](/learn/caching/invalidation) |
+| 击穿时同时查库的请求 | 这个键每秒的读 × 查一次的时间 | [击穿、雪崩与冷启动](/learn/caching/stampede) |
+| 数据库扛得住的最低命中率 | $h \ge 1 - \mu/\lambda$；缓存全空时要 $\mu \ge \lambda$ 才保证回得来 | [击穿、雪崩与冷启动](/learn/caching/stampede) |
+
 ## 复制与一致性
 
 | 选择 | 写入要等 | 出事时 |

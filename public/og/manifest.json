@@ -190,6 +190,42 @@
     "约 45 分钟"
    ]
   },
+  "/learn/caching/hit-rate": {
+   "kicker": "缓存 · 第 1 课",
+   "title": "命中率与访问倾斜",
+   "summary": "命中率从 99% 掉到 90%，后端流量变成 10 倍；缓存加大的收益为什么递减。",
+   "meta": [
+    "基础",
+    "约 11 分钟"
+   ]
+  },
+  "/learn/caching/eviction": {
+   "kicker": "缓存 · 第 2 课",
+   "title": "淘汰策略",
+   "summary": "满了先扔谁：LRU、LFU、TTL 各适合什么访问模式。",
+   "meta": [
+    "基础",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/caching/invalidation": {
+   "kicker": "缓存 · 第 3 课",
+   "title": "失效与一致性",
+   "summary": "改了数据库，缓存怎么跟上：旁路缓存、先删还是先写、读到旧值的窗口有多宽。",
+   "meta": [
+    "进阶",
+    "约 12 分钟"
+   ]
+  },
+  "/learn/caching/stampede": {
+   "kicker": "缓存 · 第 4 课",
+   "title": "击穿、雪崩与冷启动",
+   "summary": "缓存是容量的一部分：清空之后后端被打穿、自己恢复不了；请求合并怎么救场。",
+   "meta": [
+    "进阶",
+    "约 12 分钟"
+   ]
+  },
   "/learn/async": {
    "kicker": "第二阶段 · 撑住更多流量和数据",
    "title": "队列与异步",
