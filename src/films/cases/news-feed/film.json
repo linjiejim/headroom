@@ -1,0 +1,149 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "一个人发了一条帖子。他有两百个粉丝，这条要出现在两百个首页上。",
+      "beats": {
+        "post": "发了一条帖子",
+        "fans": "两百个粉丝",
+        "pages": "两百个首页"
+      },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "push",
+      "text": "写时推：发的时候，把它塞进每个粉丝的时间线，写两百次。",
+      "beats": {
+        "pushing": "写时推",
+        "stuff": "塞进",
+        "twohundred": "写两百次"
+      },
+      "gapAfter": 0.4
+    },
+    {
+      "id": "read",
+      "text": "粉丝刷首页，只读自己的那一份，读一次。",
+      "beats": {
+        "refresh": "刷首页",
+        "once": "读一次"
+      },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "pull",
+      "text": "读时拉正好反过来：发帖什么也不做，刷一次首页要读两百份。",
+      "beats": {
+        "opposite": "正好反过来",
+        "pull200": "读两百份"
+      },
+      "gapAfter": 0.5
+    },
+    {
+      "id": "ratio",
+      "text": "刷首页的次数，是发帖的二十倍。把活放在少的那一边，推就划算。",
+      "beats": {
+        "twenty": "二十倍",
+        "fewer": "少的那一边"
+      },
+      "gapAfter": 1.2
+    },
+    {
+      "id": "celeb",
+      "text": "可有人有三百万个粉丝。",
+      "beats": {
+        "million": "三百万个粉丝"
+      },
+      "gapAfter": 0.4
+    },
+    {
+      "id": "slow",
+      "text": "推送集群每秒写二十万条，他的一条，要推十五秒。",
+      "caption": "推送集群每秒写 20 万条，他的一条，要推 15 秒。",
+      "beats": {
+        "rate": "每秒写二十万条",
+        "fifteen": "十五秒"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "blocked",
+      "text": "排在后面的普通帖子，都只能等着。",
+      "beats": {
+        "behind": "排在后面",
+        "waiting": "只能等着"
+      },
+      "gapAfter": 1.2
+    },
+    {
+      "id": "hybrid",
+      "text": "换个做法：大 V 的帖子不推。粉丝刷首页时，顺手去拉一下。",
+      "beats": {
+        "instead": "换个做法",
+        "nopush": "不推",
+        "pullit": "顺手去拉"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "cost",
+      "text": "推送队列马上通了。代价是每次刷首页多读几份，而这几份最热，一直在缓存里。",
+      "beats": {
+        "flows": "马上通了",
+        "extra": "多读几份",
+        "hot": "最热"
+      },
+      "gapAfter": 1.4
+    },
+    {
+      "id": "outro",
+      "text": "下面的实验里，先选写时推，再把日活拖到一千万。",
+      "beats": {
+        "drag": "日活拖到一千万"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "thump",
+      "send": 0.3
+    },
+    {
+      "at": "twohundred",
+      "kind": "glass",
+      "f": 784,
+      "send": 0.5
+    },
+    {
+      "at": "million",
+      "kind": "knock",
+      "f": 150
+    },
+    {
+      "at": "waiting",
+      "kind": "knock",
+      "f": 130
+    },
+    {
+      "at": "flows",
+      "kind": "glass",
+      "f": 659,
+      "send": 0.5
+    },
+    {
+      "at": "outro",
+      "offset": -0.4,
+      "kind": "glass",
+      "f": 880,
+      "dur": 1.1,
+      "bright": 0.5,
+      "send": 0.6
+    }
+  ]
+}
