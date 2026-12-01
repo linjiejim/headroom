@@ -145,6 +145,42 @@
     "约 42 分钟"
    ]
   },
+  "/learn/load-balancing/stateless": {
+   "kicker": "负载均衡与水平扩展 · 第 1 课",
+   "title": "无状态与水平扩展",
+   "summary": "状态放在哪，决定了能不能随手加机器；会话粘滞省了事，也留下了隐患。",
+   "meta": [
+    "入门",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/load-balancing/balancing": {
+   "kicker": "负载均衡与水平扩展 · 第 2 课",
+   "title": "均衡策略",
+   "summary": "轮询、随机、最少连接、随机挑两台：机器快慢不均时，谁的 p99 最好。",
+   "meta": [
+    "基础",
+    "约 12 分钟"
+   ]
+  },
+  "/learn/load-balancing/health-checks": {
+   "kicker": "负载均衡与水平扩展 · 第 3 课",
+   "title": "健康检查与摘除",
+   "summary": "多久能发现一台坏了，摘错了会怎样：探测间隔、阈值和抖动。",
+   "meta": [
+    "基础",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/load-balancing/autoscaling": {
+   "kicker": "负载均衡与水平扩展 · 第 4 课",
+   "title": "弹性伸缩",
+   "summary": "扩容总是慢半拍：按什么指标扩、要提前多少、冷启动有什么坑。",
+   "meta": [
+    "进阶",
+    "约 10 分钟"
+   ]
+  },
   "/learn/caching": {
    "kicker": "第二阶段 · 撑住更多流量和数据",
    "title": "缓存",
