@@ -235,6 +235,42 @@
     "约 46 分钟"
    ]
   },
+  "/learn/replication/leader-follower": {
+   "kicker": "复制与一致性 · 第 1 课",
+   "title": "主从复制与故障切换",
+   "summary": "同步复制慢但不丢，异步复制快，切换时却可能丢掉最后几秒的数据。",
+   "meta": [
+    "基础",
+    "约 11 分钟"
+   ]
+  },
+  "/learn/replication/quorums": {
+   "kicker": "复制与一致性 · 第 2 课",
+   "title": "法定人数",
+   "summary": "N 份副本、写 W 份、读 R 份：R + W > N 才保证读得到最新值。",
+   "meta": [
+    "进阶",
+    "约 12 分钟"
+   ]
+  },
+  "/learn/replication/consistency-models": {
+   "kicker": "复制与一致性 · 第 3 课",
+   "title": "一致性模型",
+   "summary": "线性一致、读己之写、单调读、最终一致：每升一档要付多少延迟。",
+   "meta": [
+    "进阶",
+    "约 12 分钟"
+   ]
+  },
+  "/learn/replication/cap": {
+   "kicker": "复制与一致性 · 第 4 课",
+   "title": "CAP 与 PACELC",
+   "summary": "CAP 只在网络分区时让你二选一；平时的取舍是拿延迟换一致。",
+   "meta": [
+    "进阶",
+    "约 11 分钟"
+   ]
+  },
   "/learn/consensus": {
    "kicker": "第三阶段 · 出错是常态",
    "title": "时间与共识",
