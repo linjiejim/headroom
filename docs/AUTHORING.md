@@ -157,6 +157,8 @@ MDX 的坑：
 | `<ControlField label>` 里放 `<Button onClick>` | 触发一次动作（「清空缓存」「剪断网络」）。按钮文字是动词加对象 |
 | `<PlayButton playback={playback} />` | 放进 `<Lab actions>`，配合 `usePlayback()` |
 
+**滑条要起作用。** 拖到两端，实验里的字、曲线或柱子至少有一处要变，不然学的人只会觉得坏了。暂时不起作用的（选的模式用不上它、要先拍板才能往下走），设成 `disabled`，旁边写一句为什么（限流的「桶的大小」、案例推演开头的滑杆）。只在一段范围里起作用的，出了那段也要在滑条下面说为什么（淘汰策略的 TTL：缓存先满了，再长也一样），范围别比起作用的那段宽太多。`src/tests/sliders.test.tsx` 会把每个没禁用的滑条拖到两端，什么都没变就报错。
+
 ### 画流量图：`<FlowMap>`
 
 这门课的舞台，相当于 Ohmwork 的电路图。节点是客户端、负载均衡、服务器、缓存、队列、数据库，请求是沿管道流动的点。
@@ -457,9 +459,10 @@ npx jim-learn-films frames queueing/utilization --dark
 ```bash
 npx tsc --noEmit
 npx vitest run src/tests/lessons.test.tsx -t "<章 id>/"
+npx vitest run src/tests/sliders.test.tsx -t "<章 id>/"
 npx vitest run src/tests/design
 ```
 
-第二条会渲染这一章的每节课，把每个滑块拖到两端、每个开关和按钮点一遍，检查有没有报错和 `NaN`，并检查至少 1 个实验、2 道小测、以「小结」结尾。三条都要通过。
+第二条会渲染这一章的每节课，把每个滑块拖到两端、每个开关和按钮点一遍，检查有没有报错和 `NaN`，并检查至少 1 个实验、2 道小测、以「小结」结尾。第三条检查每个没禁用的滑条拖到两端时实验里有东西在变（见上面「滑条要起作用」）。四条都要通过。
 
 版面检查（文字重叠、出界、图上标签压在线或点上、横向溢出）：开着开发服务器，`npm run audit -- --prefix <章 id>/`，桌面（1280）和手机（390）宽度各跑一遍，有问题就退出码 1。

@@ -28,7 +28,9 @@ describe.each(Object.keys(films))("%s", (path) => {
     expect(film.timing.lines.map((l) => [l.id, l.text])).toEqual(script!.lines.map((l) => [l.id, l.text]))
   })
 
-  it("draws every moment without NaN, asking only for beats the script names", () => {
+  // one render every half second of film: 2–3 s for the longest film alone, past vitest's 5 s default when the
+  // whole suite runs on a busy machine
+  it("draws every moment without NaN, asking only for beats the script names", { timeout: 20_000 }, () => {
     const { Stage, timing } = film
     const b = new Proxy(timing.beats, {
       get(beats, name) {

@@ -85,7 +85,16 @@ export function EvictionLab() {
       </LabStage>
       <LabControls columns={2}>
         <SliderField label="缓存放多少个键（三种一样大）" value={s.size} onChange={(v) => setS((p) => ({ ...p, size: Math.round(v) }))} min={50} max={2000} log format={(v) => `${formatCount(Math.round(v))} 个`} color={trace.capacity} />
-        <SliderField label="TTL：取回后多久过期" value={s.ttl} onChange={(v) => setS((p) => ({ ...p, ttl: v }))} min={0.2} max={60} log format={(v) => `${sig(v, 2)} 秒`} color={trace.fourth} />
+        {/* When the cache fills before entries expire, a longer TTL changes nothing: say so at the slider, or it looks broken.
+            The range stops at 20 s: past that even the largest cache is full. */}
+        <div className="min-w-0">
+          <SliderField label="TTL：取回后多久过期" value={s.ttl} onChange={(v) => setS((p) => ({ ...p, ttl: v }))} min={0.1} max={20} log format={(v) => `${sig(v, 2)} 秒`} color={trace.fourth} />
+          <p className="mt-1.5 text-small text-muted-foreground">
+            {ttlFull
+              ? "缓存先满了：没到期的条目也按放进来的先后被挤掉，TTL 再长也一样。往短拖，或把缓存调大，才看得到 TTL 的作用。"
+              : `平均只占 ${formatCount(Math.round(ttl.held))} / ${formatCount(d.size)} 个：TTL 越短越省内存，命中也越低。`}
+          </p>
+        </div>
         <SwitchField label="LFU 的计数会衰减" hint="计数每 10 秒减半，旧的热度慢慢淡掉" checked={s.decay} onChange={(v) => setS((p) => ({ ...p, decay: v }))} />
       </LabControls>
       <LabNote>{note}</LabNote>
