@@ -121,6 +121,10 @@ export function CaseLab({ def }: { def: CaseDef }) {
   const choose = (k: number, id: string) => setChoices((c) => [...c.slice(0, k), id])
   const next = firstOpen < 0 ? null : firstOpen
   const nextAt = next == null ? null : milestones[next].at
+  // standing on an open milestone: the slider can't go right until the card is answered. At the very start it
+  // can't go anywhere (every case opens with a decision at its lowest traffic), so it shows as off, with the reason.
+  const blocked = nextAt != null && x >= nextAt
+  const stuck = blocked && x <= traffic.min
   const decided = milestones.map((m, k) => ({ m, k, id: choices[k] })).filter(({ k, id }) => id && def.works(k, id, choices) && (firstOpen < 0 || k < firstOpen))
 
   return (
@@ -145,8 +149,14 @@ export function CaseLab({ def }: { def: CaseDef }) {
           log
           format={traffic.format}
           color={trace.request}
+          disabled={stuck}
         />
-        {nextAt != null && x < nextAt && (
+        {blocked && (
+          <p className="text-small font-medium">
+            {stuck ? "先在下面拍板，滑杆才能往右拖。" : "现在的设计到这里撑不住了：先在下面拍板，选对了滑杆才能接着往右。"}
+          </p>
+        )}
+        {nextAt != null && !blocked && (
           <div className="flex items-center justify-between gap-3 text-small text-muted-foreground">
             <span>到 {traffic.format(nextAt)} 时现在的设计会撑不住，要先拍板。</span>
             <Button size="sm" variant="secondary" onClick={() => setX(nextAt)}>
