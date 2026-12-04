@@ -4,6 +4,8 @@
 
 名字的意思是「余量」：利用率一过 80%、90%，排队就失控，所以平时要留出一截不用满。容量规划和韧性讲的也是这件事：突发、扩容慢半拍、一台机器坏了要别人顶上，靠的都是这截余量。首页那个拖利用率的实验就是名字的由来。
 
+**[开始学 →](https://headroom.linjiejim.com)**
+
 同系列：[Ohmwork](https://ohmwork.linjiejim.com)，交互式电子电路学堂。
 
 ![Headroom 首页：拖动利用率，一台服务器前的队伍和响应时间曲线一起变化](docs/images/home-desktop.png)
@@ -58,7 +60,11 @@ npm run dev           # 纯本地，不连账号服务
 npm run dev:account   # 同上，再起一个本地账号中心 http://127.0.0.1:8787 并连上它（jim-learn 带的 jim-learn-account，数据存在 .account.sqlite）
 ```
 
-线上开通：jim-learn 的 `courses.ts` 已经登记了 Headroom，从 jim-learn 部署一次账号服务；站点上线后在仓库变量里设 `VITE_ACCOUNT_BASE = https://account.jimlin.me`，构建时带上它。
+线上：仓库变量 `VITE_ACCOUNT_BASE = https://account.jimlin.me`，部署时构建带上它，页面上才有登录入口。账号服务按来源放行，`https://headroom.linjiejim.com` 登记在 jim-learn 的 `courses.ts` 里。删掉这个变量再部署一次，就回到纯本地模式。
+
+### 部署
+
+推到 `main` 就上线：`.github/workflows/deploy.yml` 跑测试和构建，把 `dist/` 发到 GitHub Pages，地址 https://headroom.linjiejim.com 。Pull request 上只跑检查，不发布。自定义域名、DNS（腾讯云 DNSPod：`CNAME headroom → linjiejim.github.io.`）和 HTTPS 在仓库的 Pages 设置里配过一次，以后不用动。
 
 ## 内容
 
@@ -69,7 +75,7 @@ npm run dev:account   # 同上，再起一个本地账号中心 http://127.0.0.1
 3. **出错是常态**：韧性、复制与一致性、时间与共识
 4. **把零件拼成系统**：设计方法、案例推演
 
-第一阶段已写完，其余阶段的课在目录里标「编写中」。另有速查页（延迟数量级、几个 9、估算常用数、公式）和术语表，⌘K 搜索全站。
+51 节都已写完（2026-12-02）。第一阶段每节课开头有一段配音动画，后三个阶段每章一段。另有速查页（延迟数量级、几个 9、估算常用数、公式）和术语表，⌘K 搜索全站。
 
 ## 结构
 
