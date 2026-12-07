@@ -34,6 +34,8 @@ jobs:
       - run: npm run build
         env:
           VITE_ACCOUNT_BASE: ${{ vars.VITE_ACCOUNT_BASE }}
+          # Cloudflare Web Analytics, "domain=token" (vite.config.ts → cfWebAnalytics); unset in forks
+          CF_WEB_ANALYTICS: ${{ vars.CF_WEB_ANALYTICS }}
       # without them every deep link is a bare 404: fail here, not in production
       - run: test -f dist/404.html && test -f dist/learn/queueing/utilization.html && test -f dist/learn/queueing/index.html && test -f dist/reference/index.html && test -f dist/sitemap.xml
       - if: github.event_name != 'pull_request'
