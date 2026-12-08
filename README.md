@@ -6,6 +6,8 @@
 
 **[开始学 →](https://headroom.linjiejim.com)**
 
+**[试一节「利用率与等待」→](https://headroom.linjiejim.com/learn/queueing/utilization)**　拖动利用率滑块，看队伍和响应时间曲线怎么变。
+
 同系列：[Ohmwork](https://ohmwork.linjiejim.com)，交互式电子电路学堂。
 
 ![Headroom 首页：拖动利用率，一台服务器前的队伍和响应时间曲线一起变化](docs/images/home-desktop.png)
@@ -31,6 +33,12 @@
 手机上同样能拖：
 
 <img src="docs/images/home-mobile.png" alt="手机上的 Headroom" width="320">
+
+## 许可
+
+- Headroom 的原创项目源代码（包括交互实验、仿真和网站代码）采用 [MIT 许可证](LICENSE)。
+- 课程正文、习题、插图、动画画面、旁白稿、字幕、配音及其他音频、截图、分享卡、标志和其他非代码素材均不在 MIT 授权范围内。除非另有明确的许可标注，相应权利人保留所有权利。此范围也包括嵌在代码里的课程文字和插图。
+- 第三方代码、依赖、字体、图标及其他素材继续适用各自的许可和使用条款。保留的 Ohmwork 代码沿用其上游 MIT 许可，见 [上游版权及许可声明](docs/THIRD_PARTY_NOTICES.md)。
 
 ## 运行
 
