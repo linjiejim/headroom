@@ -8,8 +8,6 @@
 
 **[试一节「利用率与等待」→](https://headroom.linjiejim.com/learn/queueing/utilization)**　拖动利用率滑块，看队伍和响应时间曲线怎么变。
 
-同系列：[Ohmwork](https://ohmwork.linjiejim.com)，交互式电子电路学堂。
-
 ![Headroom 首页：拖动利用率，一台服务器前的队伍和响应时间曲线一起变化](docs/images/home-desktop.png)
 
 ## 为什么做这个
@@ -33,6 +31,14 @@
 手机上同样能拖：
 
 <img src="docs/images/home-mobile.png" alt="手机上的 Headroom" width="320">
+
+## 更多课程
+
+同一系列的其他交互式课程：
+
+- **[Ohmwork](https://ohmwork.linjiejim.com)** · 电子电路：用能动手拨弄的仿真和动画学电子电路，从电压电流到传感器、射频与 PCB。
+- **[Turnery](https://turnery.linjiejim.com/learn)** · 工业建模：讲概念、不绑定软件的 3D 工业建模课，每个概念配一个能亲手操作的 3D 场景，真实零件按特征树一步步重建。
+- **Descent** · AI 原理：从梯度下降讲到大模型和 Agent，亲手训练一个小语言模型，再把它拆开看。（在做）
 
 ## 许可
 
