@@ -2,13 +2,16 @@
 
 交互式系统设计课：每个概念配一个能拖、能调、数值真算的小模型。排队、缓存、重试、复制、分片，讲为什么要它、什么时候需要、代价是什么。不写具体代码，不绑定云厂商。
 
-名字的意思是「余量」：利用率一过 80%、90%，排队就失控，所以平时要留出一截不用满。容量规划和韧性讲的也是这件事：突发、扩容慢半拍、一台机器坏了要别人顶上，靠的都是这截余量。首页那个拖利用率的实验就是名字的由来。
+名字的意思是「余量」：利用率一过 80%、90%，排队就失控，所以平时要留出一截不用满。容量规划和韧性讲的也是这件事：突发、扩容慢半拍、一台机器坏了要别人顶上，靠的都是这截余量。首页那台越来越忙的服务器，就是名字的由来。
 
 **[开始学 →](https://headroom.linjiejim.com)**
 
 **[试一节「利用率与等待」→](https://headroom.linjiejim.com/learn/queueing/utilization)**　拖动利用率滑块，看队伍和响应时间曲线怎么变。
 
-![Headroom 首页：拖动利用率，一台服务器前的队伍和响应时间曲线一起变化](docs/images/home-desktop.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png">
+  <img alt="Headroom 首页：只忙了一点，为什么慢了一倍？一台服务器忙到 80%，前面排着几个请求，平均要等 0.5 秒" src="docs/images/home-light.png">
+</picture>
 
 ## 为什么做这个
 
@@ -30,7 +33,14 @@
 
 手机上同样能拖：
 
-<img src="docs/images/home-mobile.png" alt="手机上的 Headroom" width="320">
+<img src="docs/images/lesson-mobile.png" alt="手机上的一节课：一台服务器前的队伍和响应时间曲线" width="320">
+
+四个阶段、12 章：
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/chapters-dark.png">
+  <img alt="首页的目录：每章一张卡片，一张示意图加一句话，鼠标指着的那张飘出这一章的关键词" src="docs/images/chapters-light.png">
+</picture>
 
 ## 更多课程
 
@@ -38,7 +48,8 @@
 
 - **[Ohmwork](https://ohmwork.linjiejim.com)** · 电子电路：用能动手拨弄的仿真和动画学电子电路，从电压电流到传感器、射频与 PCB。
 - **[Turnery](https://turnery.linjiejim.com/learn)** · 工业建模：讲概念、不绑定软件的 3D 工业建模课，每个概念配一个能亲手操作的 3D 场景，真实零件按特征树一步步重建。
-- **Descent** · AI 原理：从梯度下降讲到大模型和 Agent，亲手训练一个小语言模型，再把它拆开看。（在做）
+- **[Descent](https://descent.linjiejim.com)** · AI 原理：从梯度下降讲到大模型和 Agent，亲手训练一个小语言模型，再把它拆开看。
+- **[Whitespace](https://whitespace.linjiejim.com)** · 界面设计：把难看的界面一步步改好，间距、对齐、字号、颜色、交互和设计系统，每一步都能自己动手，读数当场量。
 
 ## 许可
 

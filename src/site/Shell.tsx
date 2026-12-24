@@ -15,6 +15,9 @@ const search = (): SearchGroup[] => [
   },
 ]
 
+/** The home page takes the whole width, with the sidebar folded away and a top bar of its own (jim-learn/kit's HomePage). */
+const wide = (path: string) => (path === "/" ? { topBar: false } : false)
+
 export function Shell() {
-  return <CourseShell pages={pages} search={search} />
+  return <CourseShell pages={pages} search={search} wide={wide} />
 }

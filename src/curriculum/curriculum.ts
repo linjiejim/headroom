@@ -22,8 +22,9 @@ export const STAGES: Stage[] = [
       {
         id: "request-life",
         title: "一个请求的一生",
-        summary: "从点下按钮到拿到结果：路上经过哪些环节，时间花在哪里，为什么要看 p99 而不是平均。",
+        summary: "从点下按钮到拿到结果，时间花在哪，为什么看 p99 不看平均。",
         icon: Route,
+        terms: ["p99", "往返时间", "扇出", "尾延迟", "握手", "数量级"],
         lessons: [
           { slug: "anatomy", title: "请求经过的环节", summary: "DNS、握手、负载均衡、服务、缓存、数据库：画出一张时间瀑布，看清时间花在哪。", level: "入门", minutes: 10, keywords: ["request lifecycle", "RTT", "往返时延", "DNS", "TCP", "TLS", "握手", "连接复用", "keep-alive", "瀑布图", "waterfall", "CDN"] },
           { slug: "latency-numbers", title: "延迟的数量级", summary: "内存、SSD、机房内、跨大洲差的是几个数量级，它决定了哪些设计行得通。", level: "入门", minutes: 9, keywords: ["latency numbers", "延迟数字", "纳秒", "微秒", "毫秒", "光速", "光纤", "Jeff Dean", "数量级"] },
@@ -34,8 +35,9 @@ export const STAGES: Stage[] = [
       {
         id: "queueing",
         title: "排队",
-        summary: "系统变慢多半不是算得慢，而是在排队。利用率、方差和队伍的排法决定了要等多久。",
+        summary: "系统变慢多半不是算得慢，是在排队。等多久，看有多忙、怎么排。",
         icon: Hourglass,
+        terms: ["利用率", "利特尔定律", "M/M/1", "方差", "合并队列"],
         lessons: [
           { slug: "utilization", title: "利用率与等待：80% 那条线", summary: "利用率越逼近 100%，等待涨得越快：M/M/1 模型告诉你该留多少余量。", level: "基础", minutes: 12, keywords: ["utilization", "利用率", "M/M/1", "queueing theory", "排队论", "排队延迟", "容量规划", "capacity planning", "headroom", "余量", "泊松到达"] },
           { slug: "littles-law", title: "利特尔定律：在途请求有多少", summary: "L = λW：吞吐、延迟、在途数只要知道两个就能算出第三个；连接池和线程池该开多大。", level: "基础", minutes: 9, keywords: ["Little's law", "利特尔定律", "并发数", "in-flight", "在途请求", "连接池", "线程池", "吞吐量", "throughput", "concurrency"] },
@@ -46,8 +48,10 @@ export const STAGES: Stage[] = [
       {
         id: "estimation",
         title: "估算与可用性",
-        summary: "用几个数量级判断要不要上分布式；用几个 9 说清能停多久，以及冗余什么时候不管用。",
+        summary: "先估一估要不要上分布式；几个 9 能停多久，冗余什么时候不管用。",
         icon: Calculator,
+        cover: "series-parallel",
+        terms: ["几个 9", "错误预算", "日活", "冗余", "相关故障"],
         lessons: [
           { slug: "back-of-envelope", title: "估算：哪个数字先越过单机", summary: "从日活算到 QPS、存储和带宽，找出最先撑破一台机器的那个数，再决定要不要拆。", level: "入门", minutes: 11, keywords: ["back-of-the-envelope", "估算", "QPS", "DAU", "日活", "峰值", "peak", "存储量", "带宽", "容量规划", "单机上限"] },
           { slug: "nines", title: "几个 9：可用性与错误预算", summary: "99.9% 和 99.99% 差在哪：一年能停多久，错误预算怎么花在发布和实验上。", level: "入门", minutes: 9, keywords: ["availability", "可用性", "nines", "几个 9", "SLA", "SLO", "SLI", "错误预算", "error budget", "停机时间", "downtime"] },
@@ -67,6 +71,8 @@ export const STAGES: Stage[] = [
         title: "负载均衡与水平扩展",
         summary: "把请求分给多台机器：前提是无状态，难点是分得匀、坏了能及时摘掉。",
         icon: Split,
+        cover: "balancing",
+        terms: ["无状态", "随机挑两台", "健康检查", "弹性伸缩", "冷启动"],
         lessons: [
           { slug: "stateless", title: "无状态与水平扩展", summary: "状态放在哪，决定了能不能随手加机器；会话粘滞省了事，也留下了隐患。", level: "入门", minutes: 10, keywords: ["stateless", "无状态", "horizontal scaling", "水平扩展", "垂直扩展", "scale up", "scale out", "session", "会话粘滞", "sticky session"] },
           { slug: "balancing", title: "均衡策略", summary: "轮询、随机、最少连接、随机挑两台：机器快慢不均时，谁的 p99 最好。", level: "基础", minutes: 12, keywords: ["load balancing", "负载均衡", "round robin", "轮询", "least connections", "最少连接", "power of two choices", "随机挑两台", "加权"] },
@@ -79,6 +85,7 @@ export const STAGES: Stage[] = [
         title: "缓存",
         summary: "少算少查：命中率从哪里来，数据怎么保持新鲜，缓存没了系统会不会跟着倒。",
         icon: Layers,
+        terms: ["命中率", "雪崩", "LRU", "旁路缓存", "过期时间", "请求合并"],
         lessons: [
           { slug: "hit-rate", title: "命中率与访问倾斜", summary: "命中率从 99% 掉到 90%，后端流量变成 10 倍；缓存加大的收益为什么递减。", level: "基础", minutes: 11, keywords: ["cache hit rate", "命中率", "Zipf", "访问倾斜", "热点", "hot key", "工作集", "working set", "Redis", "Memcached"] },
           { slug: "eviction", title: "淘汰策略", summary: "满了先扔谁：LRU、LFU、TTL 各适合什么访问模式。", level: "基础", minutes: 10, keywords: ["eviction", "淘汰", "LRU", "LFU", "TTL", "过期", "缓存大小", "扫描污染"] },
@@ -91,6 +98,7 @@ export const STAGES: Stage[] = [
         title: "队列与异步",
         summary: "先记下来再慢慢做：能削峰，不能救过载；消息会丢，也会重。",
         icon: Inbox,
+        terms: ["削峰", "幂等", "背压", "至少一次", "丢弃"],
         lessons: [
           { slug: "buffering", title: "削峰：队列吸收突发", summary: "短突发被队列吃掉，长突发把队列撑满：队列容量和突发时长的关系。", level: "基础", minutes: 10, keywords: ["message queue", "消息队列", "削峰", "burst", "突发", "缓冲", "buffer", "Kafka", "异步"] },
           { slug: "overload", title: "队列不解决过载", summary: "进来的比处理的多，队列只会一直长；超时之后做的都是白做。", level: "进阶", minutes: 11, keywords: ["overload", "过载", "backpressure", "背压", "load shedding", "丢弃", "goodput", "有效吞吐", "LIFO"] },
@@ -101,8 +109,10 @@ export const STAGES: Stage[] = [
       {
         id: "storage",
         title: "存储扩展",
-        summary: "数据一台机器装不下、读不过来的时候：索引、副本和分片各解决什么，各带来什么麻烦。",
+        summary: "一台机器装不下、读不过来时，索引、副本、分片各解决什么。",
         icon: Database,
+        cover: "consistent-hashing",
+        terms: ["分片", "索引", "只读副本", "复制延迟", "一致性哈希"],
         lessons: [
           { slug: "indexes", title: "索引", summary: "从扫全表到查三层树：索引让读快了多少，又让写慢了多少。", level: "入门", minutes: 10, keywords: ["index", "索引", "B-tree", "B 树", "全表扫描", "LSM", "写放大", "覆盖索引"] },
           { slug: "read-replicas", title: "读写分离与复制延迟", summary: "从库分担读流量，代价是可能读到刚才的旧值：「读己之写」怎么保证。", level: "基础", minutes: 11, keywords: ["read replica", "读写分离", "从库", "复制延迟", "replication lag", "read-your-writes", "读己之写"] },
@@ -122,6 +132,8 @@ export const STAGES: Stage[] = [
         title: "韧性",
         summary: "超时、重试、限流、熔断：每一招都能救命，用错了都会放大故障。",
         icon: LifeBuoy,
+        cover: "circuit-breakers",
+        terms: ["熔断", "重试", "超时", "限流", "抖动", "重试风暴"],
         lessons: [
           { slug: "timeouts", title: "超时", summary: "等多久才放弃：从延迟分布定超时，多层调用怎么分超时预算。", level: "基础", minutes: 10, keywords: ["timeout", "超时", "deadline", "超时预算", "级联超时", "cascading failure"] },
           { slug: "retries", title: "重试、退避与抖动", summary: "重试把负载乘了上去：指数退避、随机抖动和重试预算各管什么。", level: "进阶", minutes: 12, keywords: ["retry", "重试", "exponential backoff", "指数退避", "jitter", "抖动", "retry budget", "重试预算"] },
@@ -135,6 +147,8 @@ export const STAGES: Stage[] = [
         title: "复制与一致性",
         summary: "数据存多份：同步还是异步，读几份写几份，网络断了是答还是不答。",
         icon: Copy,
+        cover: "quorums",
+        terms: ["法定人数", "CAP", "主从", "最终一致", "故障切换"],
         lessons: [
           { slug: "leader-follower", title: "主从复制与故障切换", summary: "同步复制慢但不丢，异步复制快，切换时却可能丢掉最后几秒的数据。", level: "基础", minutes: 11, keywords: ["replication", "主从复制", "leader", "follower", "同步复制", "异步复制", "半同步", "failover", "故障切换", "RPO"] },
           { slug: "quorums", title: "法定人数", summary: "N 份副本、写 W 份、读 R 份：R + W > N 才保证读得到最新值。", level: "进阶", minutes: 12, keywords: ["quorum", "法定人数", "NWR", "Dynamo", "Cassandra", "副本", "sloppy quorum"] },
@@ -147,6 +161,8 @@ export const STAGES: Stage[] = [
         title: "时间与共识",
         summary: "没有可信的全局时钟，多台机器怎么就「谁是主」和「先后顺序」达成一致。",
         icon: Clock,
+        cover: "raft",
+        terms: ["Raft", "脑裂", "租约", "时钟漂移", "两阶段提交"],
         lessons: [
           { slug: "clocks", title: "时钟不可信", summary: "时钟会漂也会跳：按时间戳定先后会丢数据，逻辑时钟怎么帮忙。", level: "进阶", minutes: 11, keywords: ["clock", "时钟", "clock skew", "时钟漂移", "NTP", "last write wins", "Lamport", "逻辑时钟", "向量时钟", "TrueTime"] },
           { slug: "split-brain", title: "脑裂与租约", summary: "两台都以为自己是主：租约、多数派和防护令牌怎么防。", level: "进阶", minutes: 11, keywords: ["split brain", "脑裂", "lease", "租约", "fencing token", "防护令牌", "多数派", "分布式锁"] },
@@ -164,8 +180,10 @@ export const STAGES: Stage[] = [
       {
         id: "method",
         title: "设计方法",
-        summary: "一套拍板的顺序：需求、估算、接口、数据、瓶颈、取舍；再加上看得见出事、算得清花销。",
+        summary: "拍板有顺序：需求、估算、接口、数据、瓶颈、取舍，再看花多少钱。",
         icon: Ruler,
+        cover: "bottlenecks",
+        terms: ["瓶颈", "取舍", "估算", "接口", "可观测", "成本"],
         lessons: [
           { slug: "requirements", title: "从需求到约束", summary: "功能需求之外，把规模、延迟、可用性和一致性写成数字。", level: "入门", minutes: 10, keywords: ["requirements", "需求", "非功能需求", "约束", "SLO", "规模"] },
           { slug: "api-and-data", title: "接口与数据模型", summary: "先定接口和数据怎么存：访问模式决定选什么存储。", level: "基础", minutes: 11, keywords: ["API", "接口", "data model", "数据模型", "access pattern", "访问模式", "SQL", "NoSQL"] },
@@ -179,6 +197,8 @@ export const STAGES: Stage[] = [
         title: "案例推演",
         summary: "同一个系统随流量逐步长大：每一步你来拍板，再看它的后果。",
         icon: Workflow,
+        cover: "news-feed",
+        terms: ["短链接", "信息流", "聊天", "秒杀", "审 AI 的方案"],
         lessons: [
           { slug: "url-shortener", title: "短链接", summary: "读远多于写：ID 生成、缓存和跳转，从一台机器长到每秒十万次。", level: "基础", minutes: 13, keywords: ["URL shortener", "短链接", "ID 生成", "base62", "重定向", "缓存", "雪花算法"] },
           { slug: "news-feed", title: "信息流", summary: "写时推还是读时拉：大 V 发一条，几千万粉丝怎么收到。", level: "进阶", minutes: 14, keywords: ["news feed", "信息流", "fan-out on write", "推模式", "拉模式", "timeline", "大 V"] },
