@@ -21,6 +21,7 @@
 | 这一章的交互组件 | `src/widgets/<章 id>/<组件名>.tsx`，一个组件一个文件，具名导出 |
 | 课程目录（标题、摘要、难度、时长、关键词） | `src/curriculum/curriculum.ts`，标题和 slug 已定，不要改 |
 | 交互工具包 | `src/lab/`，从 `@/lab` 统一导入 |
+| 章节页的示意图 | `src/art/<章 id>.tsx`，一章一个文件，见下文「示意图」 |
 | 术语 | `src/site/glossary-data.ts`，`lesson` 填讲它的那一课 |
 | 速查页 | `src/reference/reference.mdx` |
 
@@ -443,6 +444,16 @@ npx jim-learn-films frames queueing/utilization --dark
 - 按上面「画面的标准」逐个换场看：每个换场有东西接着走，有一处定住、一处连发，没有哪一帧和字幕说的不是一件事。
 - 浅色和深色都看一遍（`--dark`）。
 
+## 示意图
+
+每节课在章节页上是一张卡片，配一张图，画在 `src/art/<章 id>.tsx`，按课的 slug 登记。漏画了 `src/tests/art.test.ts` 会报。
+
+放哪、怎么画、用哪些零件，各门课一样，见 jim-learn 的[示意图](https://github.com/linjiejim/jim-learn/blob/main/docs/kit.md#示意图)。零件从 `jim-learn/kit/art` 引；这门课自己的在 `src/art/parts/`。这门课另外几条：
+
+- 机器、队列、数据库、缓存用 `src/art/parts/` 里的，画法和 `<FlowMap>` 一致；队列右边先出。
+- 请求蓝、延迟橙、错误红、达标绿、容量紫，和正文一样（`src/lab/colors.ts`）。
+- 柱高、面积、曲线按正文的公式和算例算，不估。课里已有的数据和公式直接引用（从具体文件引，不从 `@/lab` 引，不然章节页会把整个实验工具包一起下载）。
+
 ## 设计守则（有自动检查）
 
 本站用 jim-uiux 设计系统，见 `docs/DESIGN.md`。写组件时：
@@ -460,9 +471,10 @@ npx jim-learn-films frames queueing/utilization --dark
 npx tsc --noEmit
 npx vitest run src/tests/lessons.test.tsx -t "<章 id>/"
 npx vitest run src/tests/sliders.test.tsx -t "<章 id>/"
+npx vitest run src/tests/art.test.ts
 npx vitest run src/tests/design
 ```
 
-第二条会渲染这一章的每节课，把每个滑块拖到两端、每个开关和按钮点一遍，检查有没有报错和 `NaN`，并检查至少 1 个实验、2 道小测、以「小结」结尾。第三条检查每个没禁用的滑条拖到两端时实验里有东西在变（见上面「滑条要起作用」）。四条都要通过。
+第二条会渲染这一章的每节课，把每个滑块拖到两端、每个开关和按钮点一遍，检查有没有报错和 `NaN`，并检查至少 1 个实验、2 道小测、以「小结」结尾。第三条检查每个没禁用的滑条拖到两端时实验里有东西在变（见上面「滑条要起作用」）。第四条检查每节课都有示意图。五条都要通过。
 
 版面检查（文字重叠、出界、图上标签压在线或点上、横向溢出）：开着开发服务器，`npm run audit -- --prefix <章 id>/`，桌面（1280）和手机（390）宽度各跑一遍，有问题就退出码 1。
