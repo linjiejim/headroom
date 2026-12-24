@@ -1,5 +1,5 @@
 import type * as React from "react"
-import { defineCourse } from "jim-learn/kit"
+import { defineCourse, type ChapterArt } from "jim-learn/kit"
 import { curriculum } from "@/curriculum/curriculum"
 import { DEFAULT_SIGNAL, SERIES_COLORS } from "@/lab/colors"
 import { Guess, Predict } from "@/lab/Guess"
@@ -22,6 +22,7 @@ export const course = defineCourse({
   glossary: GLOSSARY,
   content: import.meta.glob("/src/content/*/*.mdx") as Modules,
   films: import.meta.glob("/src/films/*/*/Film.tsx") as Modules,
+  art: import.meta.glob<{ default: ChapterArt }>("/src/art/*.tsx"),
   // without VITE_ACCOUNT_BASE sign-in is off and the site is local-only, in development too (`npm run dev:account` sets it)
   accountBase: import.meta.env.VITE_ACCOUNT_BASE,
   accountApp: import.meta.env.VITE_ACCOUNT_APP,

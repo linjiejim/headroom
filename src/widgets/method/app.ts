@@ -1,4 +1,4 @@
-import { rate } from "@/lab"
+import { rate } from "@/lab/sim"
 
 /*
  * 拾光, the photo-sharing app the method chapter designs from requirements to a bill. Every lesson in the
