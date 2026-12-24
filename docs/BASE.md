@@ -36,7 +36,7 @@ Headroom 的底座最早从 Ohmwork 的 `aea0a01` 原样复制（本仓库 `ffa9
 | `src/site/text.ts` | 和 kit 文案不同的地方：搜索框、术语表的例子、页面描述 |
 | `src/site/seo.ts` | kit 的 `createSeo` 加上速查、术语表两页，和它们分享卡上的图 |
 | `src/course.ts` | `defineCourse`：上面这些、术语表、正文和动画的 glob、账号中心地址、颜色、`Guess` / `Predict` |
-| `src/site/Shell.tsx`、`HomePage.tsx` | 速查进侧栏和 ⌘K；首页的话、演示实验、随手查 |
+| `src/site/Shell.tsx`、`HomePage.tsx` | 速查进侧栏和 ⌘K；首页的话。首屏那个实验在 `Opening.tsx` |
 | `design-guard.config.json` | 设计守卫扫 `src`，对比度检查的主题是 kit 的 `theme.css` |
 
 本地账号中心和另外两门课共用 8787：两门课同时 `npm run dev:account` 时，后起的直接用先起的那个。

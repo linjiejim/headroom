@@ -1,23 +1,26 @@
 import * as React from "react"
-import { BookA, TableProperties } from "lucide-react"
 import { HomePage as CourseHome } from "jim-learn/kit"
 
-// The demo widget brings the lab toolkit and KaTeX with it; keep them out of the first download.
-const UtilizationLab = React.lazy(() => import("@/widgets/queueing/UtilizationLab").then((m) => ({ default: m.UtilizationLab })))
+const Opening = React.lazy(() => import("./Opening"))
 
-const SHORTCUTS = [
-  { to: "/reference", icon: TableProperties, title: "速查", text: "延迟数量级、几个 9 对应的停机时间、估算常用数和公式，估算时摆在手边。" },
-  { to: "/glossary", icon: BookA, title: "术语表", text: "遇到没见过的词和缩写，来这里查一句话解释。" },
-]
-
-/** The kit's home page with this course's pitch, its demo (the utilization lab the name comes from) and its reference pages. */
+/** The series' home page with this course's words and its opening: how a server that is nearly busy falls apart. */
 export function HomePage() {
   return (
     <CourseHome
-      title="拖一拖，看懂系统为什么会慢、会挂"
-      lead="一节课、一个小模型、一条规律。排队、缓存、重试、复制、分片：仿真算出来的数字旁边列着公式给的理论值，讲清为什么要它、什么时候需要、代价是什么。"
-      demo={<UtilizationLab compact />}
-      shortcuts={SHORTCUTS}
+      title={
+        <>
+          <span className="inline-block">只忙了一点，</span>
+          <span className="inline-block">为什么慢了一倍？</span>
+        </>
+      }
+      lead="一台服务器前排着队。点一下，让它再忙一点。"
+      demo={<Opening />}
+      demoHeight={480}
+      point={{
+        title: "平时要留出来的那一截，就叫 headroom",
+        text: "系统为什么会突然变慢、突然垮掉，该在哪留余量，留多少。每节课一个能拖的小模型，数字都是真算的。",
+      }}
+      links={[{ to: "/reference", label: "速查" }]}
     />
   )
 }

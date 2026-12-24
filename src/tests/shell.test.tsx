@@ -24,7 +24,8 @@ const setOs = (dark: boolean) =>
     osListeners.forEach((l) => l())
   })
 
-function renderShell(url = "/") {
+/** On a page that shows the sidebar: the home page folds it away. */
+function renderShell(url = "/glossary") {
   return render(
     <TooltipProvider>
       <CourseProvider course={course}>
