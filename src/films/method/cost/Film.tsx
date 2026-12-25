@@ -161,7 +161,7 @@ function Stage({ t, b, still }: StageProps) {
   )
 }
 
-export const film: FilmDef = { title: "成本", audio, timing, poster: 36, Stage }
+export const film: FilmDef = { title: "成本", audio, timing, poster: 14, Stage }
 
 export default function CostFilm() {
   return <FilmPlayer film={film} />

@@ -131,7 +131,7 @@ function Stage({ t, b, still }: StageProps) {
   )
 }
 
-export const film: FilmDef = { title: "熔断与降级", audio, timing, poster: 27, Stage }
+export const film: FilmDef = { title: "熔断与降级", audio, timing, poster: 22, Stage }
 
 export default function CircuitBreakersFilm() {
   return <FilmPlayer film={film} />

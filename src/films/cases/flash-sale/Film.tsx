@@ -200,7 +200,7 @@ function Stage({ t, b, still }: StageProps) {
   )
 }
 
-export const film: FilmDef = { title: "秒杀", audio, timing, poster: 22, Stage }
+export const film: FilmDef = { title: "秒杀", audio, timing, poster: 47, Stage }
 
 export default function FlashSaleFilm() {
   return <FilmPlayer film={film} />

@@ -151,7 +151,7 @@ function Stage({ t, b, still }: StageProps) {
   )
 }
 
-export const film: FilmDef = { title: "超时", audio, timing, poster: 23, Stage }
+export const film: FilmDef = { title: "超时", audio, timing, poster: 19, Stage }
 
 export default function TimeoutsFilm() {
   return <FilmPlayer film={film} />

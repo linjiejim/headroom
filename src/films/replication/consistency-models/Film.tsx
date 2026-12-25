@@ -135,7 +135,7 @@ function Stage({ t, b, still }: StageProps) {
   )
 }
 
-export const film: FilmDef = { title: "一致性模型", audio, timing, poster: 27, Stage }
+export const film: FilmDef = { title: "一致性模型", audio, timing, poster: 14.5, Stage }
 
 export default function ConsistencyModelsFilm() {
   return <FilmPlayer film={film} />

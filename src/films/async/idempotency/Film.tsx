@@ -144,7 +144,7 @@ function Stage({ t, b, still }: StageProps) {
   )
 }
 
-export const film: FilmDef = { title: "幂等", audio, timing, poster: 14.5, Stage }
+export const film: FilmDef = { title: "幂等", audio, timing, poster: 42, Stage }
 
 export default function IdempotencyFilm() {
   return <FilmPlayer film={film} />

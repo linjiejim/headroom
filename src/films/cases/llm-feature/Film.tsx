@@ -210,7 +210,7 @@ function Stage({ t, b, still }: StageProps) {
   )
 }
 
-export const film: FilmDef = { title: "给系统接上大模型", audio, timing, poster: 30, Stage }
+export const film: FilmDef = { title: "给系统接上大模型", audio, timing, poster: 28, Stage }
 
 export default function LlmFeatureFilm() {
   return <FilmPlayer film={film} />

@@ -121,7 +121,7 @@ function Stage({ t, b, still }: StageProps) {
   )
 }
 
-export const film: FilmDef = { title: "隔离级别", audio, timing, poster: 22, Stage }
+export const film: FilmDef = { title: "隔离级别", audio, timing, poster: 34, Stage }
 
 export default function IsolationFilm() {
   return <FilmPlayer film={film} />
