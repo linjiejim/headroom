@@ -1,0 +1,139 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "下游挂了。可你还在每秒敲它一百次门。",
+      "caption": "下游挂了。可你还在每秒敲它 100 次门。",
+      "beats": {
+        "dead": "挂了",
+        "knock": "敲它一百次门"
+      }
+    },
+    {
+      "id": "wait",
+      "text": "每敲一次，都要等满一秒才知道没人应，线程全耗在等上。",
+      "caption": "每敲一次，都要等满 1 秒才知道没人应，线程全耗在等上。",
+      "beats": {
+        "one": "一秒",
+        "stuck": "耗在等上"
+      }
+    },
+    {
+      "id": "fuse",
+      "text": "家里的电闸，短路了会自己跳开。熔断器也是这么想的。",
+      "beats": {
+        "trip": "自己跳开",
+        "breaker": "熔断器"
+      },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "open",
+      "text": "最近的调用失败了一半以上，它就断开。后面的请求马上得到一个替代的回答。",
+      "beats": {
+        "half": "一半以上",
+        "cut": "断开",
+        "instant": "马上得到"
+      }
+    },
+    {
+      "id": "probe",
+      "text": "过五秒，放一个过去试试。还是没人应，就再断五秒。",
+      "caption": "过 5 秒，放 1 个过去试试。还是没人应，就再断 5 秒。",
+      "beats": {
+        "single": "一个",
+        "again": "再断五秒"
+      }
+    },
+    {
+      "id": "saved",
+      "text": "下游挨的敲门，从两千下降到一百多。",
+      "caption": "下游挨的敲门，从 2000 下降到 100 多。",
+      "beats": {
+        "fewer": "降到一百多"
+      },
+      "gapAfter": 1.1
+    },
+    {
+      "id": "heal",
+      "text": "等哪一次试成了，它就重新合上，一切照旧。",
+      "beats": {
+        "works": "试成了",
+        "shut": "重新合上"
+      }
+    },
+    {
+      "id": "wrong",
+      "text": "它也会误伤。线划得太低，下游好好的，偶然几次失败，就把它吓跳了。",
+      "beats": {
+        "noise": "偶然几次失败",
+        "scare": "吓跳了"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "plan",
+      "text": "还有，替代的回答平时就要想好，别等出了事才写。",
+      "beats": {
+        "ahead": "平时就要想好"
+      },
+      "gapAfter": 1.1
+    },
+    {
+      "id": "outro",
+      "text": "下面的实验里，把阈值往下拖，看它什么时候乱跳。",
+      "beats": {
+        "drag": "往下拖"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "thump",
+      "send": 0.3
+    },
+    {
+      "at": "dead",
+      "kind": "knock",
+      "f": 150
+    },
+    {
+      "at": "cut",
+      "kind": "knock",
+      "f": 200
+    },
+    {
+      "at": "fewer",
+      "kind": "glass",
+      "f": 784,
+      "send": 0.5
+    },
+    {
+      "at": "shut",
+      "kind": "glass",
+      "f": 880,
+      "send": 0.5
+    },
+    {
+      "at": "scare",
+      "kind": "knock",
+      "f": 180
+    },
+    {
+      "at": "outro",
+      "offset": -0.4,
+      "kind": "glass",
+      "f": 880,
+      "dur": 1.1,
+      "bright": 0.5,
+      "send": 0.6
+    }
+  ]
+}
