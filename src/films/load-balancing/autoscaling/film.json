@@ -1,0 +1,138 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "忙了加机器，闲了减机器，全自动。听着真好。",
+      "beats": {
+        "auto": "全自动"
+      }
+    },
+    {
+      "id": "late",
+      "text": "可它总要先看见流量涨了，才动手；新机器还得开机、热身。",
+      "beats": {
+        "see": "看见",
+        "act": "动手",
+        "boot": "开机、热身"
+      }
+    },
+    {
+      "id": "three",
+      "text": "这一来一回，三分多钟过去了。",
+      "caption": "这一来一回，3 分多钟过去了。",
+      "beats": {
+        "minutes": "三分多钟"
+      }
+    },
+    {
+      "id": "surge",
+      "text": "而流量，两分钟就翻了一倍。这段空档，全靠原来那几台硬扛。",
+      "caption": "而流量，2 分钟就翻了 1 倍。这段空档，全靠原来那几台硬扛。",
+      "beats": {
+        "double": "翻了一倍",
+        "old": "原来那几台"
+      }
+    },
+    {
+      "id": "over",
+      "text": "它们平时跑六成，一翻倍，就要跑百分之一百二。队伍排起来了。",
+      "caption": "它们平时跑 60%，一翻倍，就要跑 120%。队伍排起来了。",
+      "beats": {
+        "pct": "百分之一百二",
+        "queue": "队伍"
+      },
+      "gapAfter": 1.2
+    },
+    {
+      "id": "fifty",
+      "text": "想不排队，平时就只能跑到五成，空着一半等它来。",
+      "caption": "想不排队，平时就只能跑到 50%，空着一半等它来。",
+      "beats": {
+        "half": "五成",
+        "spare": "空着一半"
+      }
+    },
+    {
+      "id": "insure",
+      "text": "这空着的一半，就是你为突发买的保险。",
+      "beats": {
+        "ins": "保险"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "faster",
+      "text": "或者让机器起得更快。三十秒就能干活，跑六成也扛得住。",
+      "caption": "或者让机器起得更快。30 秒就能干活，跑 60% 也扛得住。",
+      "beats": {
+        "quick": "起得更快",
+        "fine": "扛得住"
+      },
+      "gapAfter": 0.9
+    },
+    {
+      "id": "known",
+      "text": "至于每天都来的晚高峰，别等它反应，提前加好。",
+      "beats": {
+        "react": "反应",
+        "ahead": "提前加好"
+      },
+      "gapAfter": 1.2
+    },
+    {
+      "id": "outro",
+      "text": "下面的实验里，先拖目标利用率，再拖机器的启动时间。",
+      "beats": {
+        "drag": "目标利用率"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "thump",
+      "send": 0.3
+    },
+    {
+      "at": "double",
+      "offset": -0.2,
+      "kind": "air",
+      "dur": 0.7,
+      "f0": 2400,
+      "f1": 300,
+      "send": 0.5
+    },
+    {
+      "at": "queue",
+      "kind": "knock",
+      "f": 150
+    },
+    {
+      "at": "half",
+      "kind": "glass",
+      "f": 659,
+      "send": 0.5
+    },
+    {
+      "at": "fine",
+      "kind": "glass",
+      "f": 784,
+      "send": 0.5
+    },
+    {
+      "at": "outro",
+      "offset": -0.4,
+      "kind": "glass",
+      "f": 880,
+      "dur": 1.1,
+      "bright": 0.5,
+      "send": 0.6
+    }
+  ]
+}

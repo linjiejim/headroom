@@ -1,0 +1,133 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "队列里有一条消息：给用户发短信。消费者取走它，做到一半，崩了。",
+      "beats": {
+        "sms": "发短信",
+        "crash": "做到一半，崩了"
+      }
+    },
+    {
+      "id": "ask",
+      "text": "重启以后，这条短信，还发不发？",
+      "beats": {
+        "again": "还发不发"
+      }
+    },
+    {
+      "id": "when",
+      "text": "要看它是什么时候告诉队列的：这条，我做完了。",
+      "beats": {
+        "tell": "什么时候告诉队列"
+      },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "first",
+      "text": "先说做完，再动手。崩在中间，这条就丢了。",
+      "beats": {
+        "sayfirst": "先说做完",
+        "lost": "丢了"
+      }
+    },
+    {
+      "id": "after",
+      "text": "先动手，再说做完。崩在中间，这条就会再做一遍。",
+      "beats": {
+        "dofirst": "先动手",
+        "twice": "再做一遍"
+      }
+    },
+    {
+      "id": "pick",
+      "text": "只能二选一：要么可能丢，要么可能重复。",
+      "beats": {
+        "maylose": "可能丢",
+        "mayrepeat": "可能重复"
+      },
+      "gapAfter": 1.1
+    },
+    {
+      "id": "rather",
+      "text": "一般宁可重复。再让处理的那一边认得出来：这条做过了，跳过。",
+      "beats": {
+        "know": "认得出来",
+        "skip": "跳过"
+      }
+    },
+    {
+      "id": "equal",
+      "text": "大家说的恰好一次，其实就是允许重复，再加上去重。",
+      "beats": {
+        "sum": "允许重复，再加上去重"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "batch",
+      "text": "为了省事，常常攒一批再说一次。那崩一下，平均就有半批要重来。",
+      "beats": {
+        "pile": "攒一批",
+        "half": "半批"
+      },
+      "gapAfter": 1.1
+    },
+    {
+      "id": "outro",
+      "text": "下面的实验里，把每批的条数拖大，看崩一次要重来多少。",
+      "beats": {
+        "drag": "每批的条数"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "thump",
+      "send": 0.3
+    },
+    {
+      "at": "crash",
+      "kind": "knock",
+      "f": 150
+    },
+    {
+      "at": "lost",
+      "kind": "knock",
+      "f": 180
+    },
+    {
+      "at": "twice",
+      "kind": "knock",
+      "f": 200
+    },
+    {
+      "at": "skip",
+      "kind": "glass",
+      "f": 784,
+      "send": 0.5
+    },
+    {
+      "at": "sum",
+      "kind": "glass",
+      "f": 659,
+      "send": 0.5
+    },
+    {
+      "at": "outro",
+      "offset": -0.4,
+      "kind": "glass",
+      "f": 880,
+      "dur": 1.1,
+      "bright": 0.5,
+      "send": 0.6
+    }
+  ]
+}

@@ -7,13 +7,14 @@ import type { CaseDef, Choices } from "@/widgets/cases/CaseLab"
 import { CHAT, offlineTheory, phoneAboveTheory, simulateGroup, simulateOffline } from "@/widgets/cases/chat"
 import { FEED, pipelineTheory, pipelineWaitSim, rates, slowestSim, slowestTheory } from "@/widgets/cases/feed"
 import { FLASH_SALE, oversellTheory, simulateOversell } from "@/widgets/cases/flashsale"
+import { ANSWER, LLM_FEATURE, capacity, hammering, inFlightTheory, limiterTheory, monthly, simulateInFlight, simulateLimiter } from "@/widgets/cases/llm"
 import { CLAIMS } from "@/widgets/cases/review"
 import { ACTIVE, SHORTENER, duplicates, hitSim, hitTheory, linksAfter3y, movedTheory, movedTraffic } from "@/widgets/cases/shortener"
 
 const close = (a: number, b: number, rel: number) => expect(Math.abs(a - b) / Math.abs(b), `${a} vs ${b}`).toBeLessThan(rel)
 
 describe("growing a case", () => {
-  for (const def of [SHORTENER, FEED, CHAT, FLASH_SALE] as CaseDef[]) {
+  for (const def of [SHORTENER, FEED, CHAT, FLASH_SALE, LLM_FEATURE] as CaseDef[]) {
     it(`${def.title}: every decision has a right and a wrong option, and the right ones reach the end`, () => {
       const choices: Choices = []
       def.milestones.forEach((m, k) => {
@@ -81,5 +82,21 @@ describe("review", () => {
       expect(k.line.length).toBeGreaterThan(20)
       expect(k.line).not.toMatch(/NaN|Infinity|undefined/)
     }
+  })
+})
+
+describe("llm feature", () => {
+  it("answers in flight are λT; the limiter answers capacity ÷ λ; retries can't make capacity; the bill matches the lesson", () => {
+    expect(ANSWER).toBe(21)
+    for (const x of [0.5, 5, 10]) close(simulateInFlight(x), inFlightTheory(x), 0.06)
+    close(simulateLimiter(10), limiterTheory(10), 0.03)
+    close(simulateLimiter(4), 1, 0.02)
+    close(capacity(), 6.67, 0.001)
+    const h = hammering(10)
+    close(h.fail, 1 / 3, 0.001)
+    // the tries that get through are the capacity, whatever is thrown at it
+    close(h.tries * (1 - h.fail ** 0.25), capacity(), 1e-9)
+    close(monthly(30, "big"), 498_000, 0.01)
+    close(monthly(30, "route"), 84_000, 0.01)
   })
 })

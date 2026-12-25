@@ -1,0 +1,141 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "说好每秒最多一百个请求。可是怎么数，差别很大。",
+      "caption": "说好每秒最多 100 个请求。可是怎么数，差别很大。",
+      "beats": {
+        "limit": "一百个",
+        "how": "差别很大"
+      }
+    },
+    {
+      "id": "fixed",
+      "text": "最省事的，是按整秒来算，到点就清零。",
+      "beats": {
+        "reset": "清零"
+      }
+    },
+    {
+      "id": "edge",
+      "text": "第一秒的末尾来了一百个，放行。一过整秒，计数归零，又来一百个，还是放行。",
+      "caption": "第 1 秒的末尾来了 100 个，放行。一过整秒，计数归零，又来 100 个，还是放行。",
+      "beats": {
+        "first": "一百个",
+        "second": "又来一百个"
+      }
+    },
+    {
+      "id": "double",
+      "text": "零点二秒里，下游挨了将近两百个，是说好的两倍。",
+      "caption": "0.2 秒里，下游挨了将近 200 个，是说好的两倍。",
+      "beats": {
+        "window": "零点二秒",
+        "twice": "两百个"
+      },
+      "gapAfter": 1.2
+    },
+    {
+      "id": "slide",
+      "text": "换个算法：任何时刻都往回看一秒，边界上就没有空子了。",
+      "beats": {
+        "look": "往回看一秒",
+        "nogap": "没有空子"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "token",
+      "text": "还有一种，是发令牌。桶里每秒滴进一百个，来一个请求，拿走一个。",
+      "caption": "还有一种，是发令牌。桶里每秒滴进 100 个，来一个请求，拿走一个。",
+      "beats": {
+        "coin": "令牌",
+        "take": "拿走一个"
+      }
+    },
+    {
+      "id": "saved",
+      "text": "闲的时候攒下一些，忙起来先花掉，短短一阵突发就不会误伤。",
+      "beats": {
+        "save": "攒下一些",
+        "spend": "先花掉"
+      }
+    },
+    {
+      "id": "price",
+      "text": "代价是，桶有多大，就可能多放过多少。",
+      "beats": {
+        "loose": "多放过多少"
+      },
+      "gapAfter": 1.1
+    },
+    {
+      "id": "tell",
+      "text": "被拦下的，要告诉它过多久再来，不然它马上又来敲门。",
+      "beats": {
+        "later": "过多久再来"
+      },
+      "gapAfter": 1.0
+    },
+    {
+      "id": "outro",
+      "text": "下面的实验里，同一阵突发，换四种算法看看。",
+      "beats": {
+        "drag": "换四种算法"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "thump",
+      "send": 0.3
+    },
+    {
+      "at": "reset",
+      "offset": -0.2,
+      "kind": "air",
+      "dur": 0.7,
+      "f0": 2400,
+      "f1": 300,
+      "send": 0.5
+    },
+    {
+      "at": "twice",
+      "kind": "knock",
+      "f": 150
+    },
+    {
+      "at": "nogap",
+      "kind": "glass",
+      "f": 784,
+      "send": 0.5
+    },
+    {
+      "at": "coin",
+      "kind": "glass",
+      "f": 659,
+      "send": 0.5
+    },
+    {
+      "at": "loose",
+      "kind": "knock",
+      "f": 200
+    },
+    {
+      "at": "outro",
+      "offset": -0.4,
+      "kind": "glass",
+      "f": 880,
+      "dur": 1.1,
+      "bright": 0.5,
+      "send": 0.6
+    }
+  ]
+}

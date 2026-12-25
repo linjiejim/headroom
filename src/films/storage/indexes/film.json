@@ -1,0 +1,146 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "一张表，一亿行。要找其中一行，没有索引，就只能从头翻到尾。",
+      "caption": "一张表，1 亿行。要找其中一行，没有索引，就只能从头翻到尾。",
+      "beats": {
+        "rows": "一亿行",
+        "scan": "从头翻到尾"
+      }
+    },
+    {
+      "id": "slow",
+      "text": "二十个 G，再快的硬盘，也要好几秒。",
+      "caption": "20 GB，再快的硬盘，也要好几秒。",
+      "beats": {
+        "secs": "好几秒"
+      },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "tree",
+      "text": "索引是一棵树。最上面一页，记着七百个路标，告诉你下一步翻哪一页。",
+      "caption": "索引是一棵树。最上面一页，记着 700 个路标，告诉你下一步翻哪一页。",
+      "beats": {
+        "seven": "七百个",
+        "down": "翻哪一页"
+      }
+    },
+    {
+      "id": "third",
+      "text": "翻过去，又是七百个。再翻一页，就找到了。",
+      "caption": "翻过去，又是 700 个。再翻一页，就找到了。",
+      "beats": {
+        "again": "再翻一页",
+        "found": "找到了"
+      }
+    },
+    {
+      "id": "cube",
+      "text": "七百乘七百，再乘七百，三亿多。三层，就管得住这张表。",
+      "caption": "700 × 700 × 700，3 亿多。三层，就管得住这张表。",
+      "beats": {
+        "three": "三亿多",
+        "enough": "管得住"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "grow",
+      "text": "表再大一千倍，也不过是多翻一两页。",
+      "caption": "表再大 1000 倍，也不过是多翻一两页。",
+      "beats": {
+        "thousand": "一千倍",
+        "one": "多翻一两页"
+      },
+      "gapAfter": 1.1
+    },
+    {
+      "id": "cost",
+      "text": "快不是白来的。每写一行，每个索引都得跟着改。",
+      "beats": {
+        "each": "每个索引"
+      }
+    },
+    {
+      "id": "four",
+      "text": "建了三个索引，写一次，就要改四个地方。",
+      "caption": "建了 3 个索引，写一次，就要改 4 个地方。",
+      "beats": {
+        "write": "写一次",
+        "places": "改四个地方"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "order",
+      "text": "键要是随机的，写起来东一页西一页；要是递增的，就总接在最后。",
+      "beats": {
+        "jump": "东一页西一页",
+        "tail": "接在最后"
+      },
+      "gapAfter": 1.1
+    },
+    {
+      "id": "outro",
+      "text": "下面的实验里，把表拖到更多行，看层数变不变。",
+      "beats": {
+        "drag": "更多行"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "thump",
+      "send": 0.3
+    },
+    {
+      "at": "secs",
+      "kind": "knock",
+      "f": 180
+    },
+    {
+      "at": "tree",
+      "offset": -0.2,
+      "kind": "air",
+      "dur": 0.7,
+      "f0": 2400,
+      "f1": 300,
+      "send": 0.5
+    },
+    {
+      "at": "found",
+      "kind": "glass",
+      "f": 784,
+      "send": 0.5
+    },
+    {
+      "at": "one",
+      "kind": "glass",
+      "f": 659,
+      "send": 0.5
+    },
+    {
+      "at": "places",
+      "kind": "knock",
+      "f": 150
+    },
+    {
+      "at": "outro",
+      "offset": -0.4,
+      "kind": "glass",
+      "f": 880,
+      "dur": 1.1,
+      "bright": 0.5,
+      "send": 0.6
+    }
+  ]
+}

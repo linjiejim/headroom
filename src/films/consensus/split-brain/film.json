@@ -1,0 +1,126 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "主库卡住了十几秒。大家以为它死了，另选了一个。",
+      "beats": {
+        "stall": "卡住了",
+        "elect": "另选了一个"
+      }
+    },
+    {
+      "id": "wakes",
+      "text": "结果它醒了。它不知道自己被换掉，接着写。两个主库，各写各的。",
+      "beats": {
+        "wake": "醒了",
+        "both": "各写各的"
+      },
+      "gapAfter": 1.1
+    },
+    {
+      "id": "name",
+      "text": "这叫脑裂。它比真死了还糟：死了只是停，这个会把数据写乱。",
+      "beats": {
+        "brain": "脑裂",
+        "mess": "写乱"
+      }
+    },
+    {
+      "id": "majority",
+      "text": "第一道防线，要多数票才能当主。网断成两半，最多只有一半凑得够。",
+      "beats": {
+        "most": "要多数票",
+        "onehalf": "只有一半"
+      }
+    },
+    {
+      "id": "lease",
+      "text": "第二道，给主库发一张有期限的牌子。醒来先看牌子，过期了，就自己退下。",
+      "beats": {
+        "ticket": "有期限的牌子",
+        "quit": "自己退下"
+      }
+    },
+    {
+      "id": "gapline",
+      "text": "可还有一种巧：它刚看完牌子，还没写，就卡住了。醒来直接就写。",
+      "beats": {
+        "freeze": "卡住了",
+        "straight": "直接就写"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "fence",
+      "text": "所以第三道，放在存储这边。牌子上有号码，一次比一次大；拿着旧号码来写的，一律挡掉。",
+      "beats": {
+        "num": "号码",
+        "oldnum": "旧号码",
+        "block": "一律挡掉"
+      },
+      "gapAfter": 1.2
+    },
+    {
+      "id": "outro",
+      "text": "下面的实验里，一道一道地加上去，看旧主库还能不能写进来。",
+      "beats": {
+        "drag": "一道一道"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "thump",
+      "send": 0.3
+    },
+    {
+      "at": "both",
+      "kind": "knock",
+      "f": 150
+    },
+    {
+      "at": "mess",
+      "kind": "knock",
+      "f": 180
+    },
+    {
+      "at": "onehalf",
+      "kind": "glass",
+      "f": 659,
+      "send": 0.5
+    },
+    {
+      "at": "quit",
+      "kind": "glass",
+      "f": 784,
+      "send": 0.5
+    },
+    {
+      "at": "straight",
+      "kind": "knock",
+      "f": 200
+    },
+    {
+      "at": "block",
+      "kind": "glass",
+      "f": 784,
+      "send": 0.5
+    },
+    {
+      "at": "outro",
+      "offset": -0.4,
+      "kind": "glass",
+      "f": 880,
+      "dur": 1.1,
+      "bright": 0.5,
+      "send": 0.6
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "价格从一百降到八十，数据库改好了，页面上却还是一百。",
+      "caption": "价格从 100 降到 80，数据库改好了，页面上却还是 100。",
+      "beats": {
+        "dbnew": "改好了",
+        "page": "还是一百"
+      }
+    },
+    {
+      "id": "two",
+      "text": "页面读的是缓存。改一次要动两处，中间有空隙。",
+      "beats": {
+        "cache": "缓存",
+        "gapw": "有空隙"
+      },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "del",
+      "text": "先删缓存，再写库。刚删掉，就有人来读，没命中，去库里读到旧的一百。",
+      "caption": "先删缓存，再写库。刚删掉，就有人来读，没命中，去库里读到旧的 100。",
+      "beats": {
+        "gone": "删掉",
+        "miss": "没命中",
+        "old": "旧的一百"
+      }
+    },
+    {
+      "id": "cross",
+      "text": "这边才把八十写进去，那边已经把一百放回了缓存。",
+      "caption": "这边才把 80 写进去，那边已经把 100 放回了缓存。",
+      "beats": {
+        "write": "写进去",
+        "refill": "放回了缓存"
+      }
+    },
+    {
+      "id": "stay",
+      "text": "旧价格就这么留了下来。热门的键，三成的改动会这样。",
+      "beats": {
+        "stuck": "留了下来",
+        "third": "三成"
+      },
+      "gapAfter": 1.2
+    },
+    {
+      "id": "flip",
+      "text": "反过来，先写库，再删缓存：旧的多活几毫秒，就被清掉了。",
+      "beats": {
+        "first": "先写库",
+        "then": "再删缓存"
+      }
+    },
+    {
+      "id": "rare",
+      "text": "还会出错，只是要好几件事凑在一起，一千次里不到一次。",
+      "caption": "还会出错，只是要好几件事凑在一起，1000 次里不到 1 次。",
+      "beats": {
+        "coincide": "凑在一起",
+        "per": "不到一次"
+      }
+    },
+    {
+      "id": "ttl",
+      "text": "所以再兜个底：给每条缓存定一个过期时间，最坏也就旧这么久。",
+      "beats": {
+        "expire": "过期时间",
+        "worst": "旧这么久"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "must",
+      "text": "结账这种非最新不可的，就直接读数据库。",
+      "beats": {
+        "direct": "直接读数据库"
+      },
+      "gapAfter": 1.3
+    },
+    {
+      "id": "outro",
+      "text": "下面的实验里，换换先后，看旧值留下来几次。",
+      "beats": {
+        "drag": "换换先后"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "thump",
+      "send": 0.3
+    },
+    {
+      "at": "page",
+      "kind": "knock",
+      "f": 180
+    },
+    {
+      "at": "refill",
+      "kind": "knock",
+      "f": 150
+    },
+    {
+      "at": "then",
+      "kind": "glass",
+      "f": 659,
+      "send": 0.5
+    },
+    {
+      "at": "expire",
+      "kind": "glass",
+      "f": 784,
+      "send": 0.5
+    },
+    {
+      "at": "direct",
+      "kind": "glass",
+      "f": 880,
+      "send": 0.5
+    },
+    {
+      "at": "outro",
+      "offset": -0.4,
+      "kind": "glass",
+      "f": 880,
+      "dur": 1.1,
+      "bright": 0.5,
+      "send": 0.6
+    }
+  ]
+}

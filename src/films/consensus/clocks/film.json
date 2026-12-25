@@ -1,0 +1,132 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "你在一台服务器上改了昵称，马上又在另一台上改了一次。留下来的，却是第一次改的。",
+      "beats": {
+        "again": "改了一次",
+        "firstone": "第一次"
+      }
+    },
+    {
+      "id": "rule",
+      "text": "数据库按时间留最新的，看的是各台机器自己的钟。",
+      "beats": {
+        "stamp": "各台机器自己的钟"
+      }
+    },
+    {
+      "id": "slow",
+      "text": "可后一台的钟，慢了二十毫秒。你明明后改，盖的戳却更早，就被扔掉了。",
+      "caption": "可后一台的钟，慢了 20 毫秒。你明明后改，盖的戳却更早，就被扔掉了。",
+      "beats": {
+        "behind": "慢了二十毫秒",
+        "early": "却更早",
+        "drop": "扔掉了"
+      },
+      "gapAfter": 1.0
+    },
+    {
+      "id": "silent",
+      "text": "没有报错，也没有记录。写得勤的时候，二十次里就要丢掉一次。",
+      "caption": "没有报错，也没有记录。写得勤的时候，20 次里就要丢掉 1 次。",
+      "beats": {
+        "lost": "丢掉一次"
+      }
+    },
+    {
+      "id": "drift",
+      "text": "钟是不可能完全准的：它会走偏，对时的时候，还会往回跳。",
+      "beats": {
+        "off": "走偏",
+        "jump": "往回跳"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "count",
+      "text": "那就不看钟，改成数数。每改一次，先问一声现在数到几了，再加一。",
+      "beats": {
+        "number": "数数",
+        "ask": "现在数到几了"
+      }
+    },
+    {
+      "id": "order",
+      "text": "这样，看见过别人的，号码一定更大，钟慢多少都不要紧。",
+      "beats": {
+        "bigger": "更大",
+        "nomatter": "不要紧"
+      }
+    },
+    {
+      "id": "price",
+      "text": "代价是每次改，多跑一个来回。而且号码只管先后，不管几点。",
+      "beats": {
+        "trip": "多跑一个来回",
+        "notime": "不管几点"
+      },
+      "gapAfter": 1.1
+    },
+    {
+      "id": "outro",
+      "text": "下面的实验里，把两台钟的差距拖大，看线什么时候交叉。",
+      "beats": {
+        "drag": "差距"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "thump",
+      "send": 0.3
+    },
+    {
+      "at": "firstone",
+      "kind": "knock",
+      "f": 180
+    },
+    {
+      "at": "drop",
+      "kind": "knock",
+      "f": 150
+    },
+    {
+      "at": "number",
+      "offset": -0.2,
+      "kind": "air",
+      "dur": 0.7,
+      "f0": 2400,
+      "f1": 300,
+      "send": 0.5
+    },
+    {
+      "at": "bigger",
+      "kind": "glass",
+      "f": 784,
+      "send": 0.5
+    },
+    {
+      "at": "trip",
+      "kind": "glass",
+      "f": 659,
+      "send": 0.5
+    },
+    {
+      "at": "outro",
+      "offset": -0.4,
+      "kind": "glass",
+      "f": 880,
+      "dur": 1.1,
+      "bright": 0.5,
+      "send": 0.6
+    }
+  ]
+}

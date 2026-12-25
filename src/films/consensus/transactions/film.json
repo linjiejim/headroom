@@ -1,0 +1,135 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "下一单，要动三个地方：建订单，扣库存，扣钱。要么都成，要么都不成。",
+      "caption": "下一单，要动 3 个地方：建订单，扣库存，扣钱。要么都成，要么都不成。",
+      "beats": {
+        "o1": "建订单",
+        "o2": "扣库存",
+        "o3": "扣钱",
+        "none": "都不成"
+      }
+    },
+    {
+      "id": "ask",
+      "text": "一个办法，是先问一圈：能不能做？都说能，就先把各自那份锁住。",
+      "beats": {
+        "poll": "问一圈",
+        "hold": "锁住"
+      }
+    },
+    {
+      "id": "commit",
+      "text": "再一起动手，然后放开。",
+      "beats": {
+        "go": "一起动手"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "crash",
+      "text": "可要是刚问完，牵头的自己崩了呢？三家谁也不敢动，就这么一直锁着。",
+      "beats": {
+        "dies": "自己崩了",
+        "stuck": "不敢动",
+        "waiting": "一直锁着"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "queue",
+      "text": "锁十秒，这件商品就十秒一单也卖不出去。",
+      "caption": "锁 10 秒，这件商品就 10 秒一单也卖不出去。",
+      "beats": {
+        "nosale": "一单也卖不出去"
+      },
+      "gapAfter": 1.5
+    },
+    {
+      "id": "saga",
+      "text": "另一个办法：一步一步来，每一步做完，就放手。",
+      "beats": {
+        "each": "一步一步",
+        "letgo": "放手"
+      }
+    },
+    {
+      "id": "undo",
+      "text": "后面哪一步失败了，就倒着补回去：钱没扣成，就把库存加回来，把订单取消。",
+      "beats": {
+        "backward": "倒着补回去",
+        "addback": "加回来"
+      }
+    },
+    {
+      "id": "seen",
+      "text": "谁也不会被锁住。代价是中间那一会儿，别人看得见：库存少了，订单却还没定。",
+      "beats": {
+        "see": "看得见",
+        "unsure": "还没定"
+      },
+      "gapAfter": 1.2
+    },
+    {
+      "id": "outro",
+      "text": "下面的实验里，让牵头的在不同时候崩，看库存被锁多久。",
+      "beats": {
+        "drag": "在不同时候"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "thump",
+      "send": 0.3
+    },
+    {
+      "at": "dies",
+      "kind": "knock",
+      "f": 150
+    },
+    {
+      "at": "nosale",
+      "kind": "knock",
+      "f": 180
+    },
+    {
+      "at": "saga",
+      "offset": -0.2,
+      "kind": "air",
+      "dur": 0.7,
+      "f0": 2400,
+      "f1": 300,
+      "send": 0.5
+    },
+    {
+      "at": "addback",
+      "kind": "glass",
+      "f": 784,
+      "send": 0.5
+    },
+    {
+      "at": "letgo",
+      "kind": "glass",
+      "f": 659,
+      "send": 0.5
+    },
+    {
+      "at": "outro",
+      "offset": -0.4,
+      "kind": "glass",
+      "f": 880,
+      "dur": 1.1,
+      "bright": 0.5,
+      "send": 0.6
+    }
+  ]
+}
