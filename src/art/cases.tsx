@@ -108,6 +108,24 @@ export default {
     </>
   ),
 
+  // to scale: 50 ms of an ordinary request beside the 21 s of an answer, and the 105 that are open at once at five a second
+  "llm-feature": (
+    <>
+      <Bar x={24} y={30} w={2} h={14} r={1} color={trace.request} tone="ink" />
+      <Word x={34} y={37} size={13} middle start tone="mid">
+        50 ms
+      </Word>
+      <Bar x={24} y={58} w={274} h={14} r={3} color={trace.latency} tone="mid" />
+      <Bar x={24} y={58} w={13} h={14} r={3} color={trace.latency} tone="ink" />
+      <Word x={298} y={86} size={16} middle end color={trace.latency}>
+        21 s
+      </Word>
+      {range(105).map((i) => (
+        <Dot key={i} x={27.5 + (i % 35) * 7.85} y={118 + Math.floor(i / 35) * 14} r={2.8} color={trace.request} tone="ink" />
+      ))}
+    </>
+  ),
+
   // nine claims, all of them sure of themselves; checked one by one, two hold
   "review-ai-design": (
     <Paper x={70} y={12} w={180} h={156} r={5}>

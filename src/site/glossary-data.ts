@@ -212,5 +212,8 @@ export const GLOSSARY: GlossaryEntry[] = [
   { term: "超卖", en: "Overselling", text: "卖出去的比库存多。常见原因是先查库存、再按查到的数写回：两步之间别的请求读到了同一个数。", lesson: "cases/flash-sale" },
   { term: "条件更新", en: "Conditional update", text: "在一条语句里同时判断和修改，比如 UPDATE … SET stock = stock − 1 WHERE stock > 0：数据库保证两步之间没有别人插进来。", lesson: "cases/flash-sale" },
   { term: "假售罄", en: "False sold-out", text: "库存分在几处时，有一处先扣光，扣到它的请求被告知售罄，其实别处还有货。", lesson: "cases/flash-sale" },
+  { term: "流式输出", en: "Streaming", text: "写出一点就发一点，不等全部写完。用户早看到第一个字，总时间、占着的连接和费用都不变。", lesson: "cases/llm-feature" },
+  { term: "首字延迟", en: "Time to first token, TTFT", text: "从发出请求到收到第一个 token 的时间。流式输出时，用户等的主要是它。", lesson: "cases/llm-feature" },
+  { term: "token 限额", en: "Tokens per minute, TPM", text: "大模型供应商按每分钟读、写多少 token 限流，不只看请求次数。超了返回 429。", lesson: "cases/llm-feature" },
   { term: "架构评审", en: "Design review", text: "逐条核对一份设计：数字从哪来、平均还是峰值、能扛多少、分担的是读还是写、失败了会怎样、代价写了没有。", lesson: "cases/review-ai-design" },
 ]
