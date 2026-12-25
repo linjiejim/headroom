@@ -12,7 +12,8 @@
     "audit": "jim-learn-audit",
     "og": "jim-learn-og cards",
     "films": "jim-learn-films",
-    "films:draft": "node scripts/films/draft.ts"
+    "films:draft": "node scripts/films/draft.ts",
+    "minutes": "node scripts/minutes.ts"
   },
   "private": true,
   "type": "module",

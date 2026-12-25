@@ -81,6 +81,14 @@ import { SomethingLab } from "@/widgets/<章 id>/SomethingLab"
 
 `explain` 写清为什么，带数字的给出算式。
 
+### 时长怎么算
+
+`curriculum.ts` 里的 `minutes` 不手填：改完内容跑 `npm run minutes -- --write`，算出来写回目录，`src/tests/length.test.ts` 会查两边一致。
+
+> 分钟 = 片长 + 要读的字 ÷ 260 + 每个实验 2 分钟（案例的实验 5 分钟），四舍五入
+
+要读的字是正文、表格和题目（连选项和解释），标题和折起来的 `Deeper` 不算。260 的出处、为什么这么定，在 `scripts/minutes.ts` 开头。Descent 用同一套算法。
+
 ### 核对来源
 
 写之前对照可靠来源核对概念和数字，用自己的话写，不抄原文：
@@ -369,7 +377,7 @@ upAt(run.faults, i, t)   // 还有 linkUp(faults, a, b, t)、pauseAt、clockAt
 
 ## 课前动画讲解
 
-课文开头可以放一段一分钟左右的配音动画，把这节课的要点先讲一遍。它是网页动画，不是视频文件：画面实时绘制，跟着声音走；声音只在点播放时才下载（一分钟约 500 KB）。示例有四段，画面各是一种做法：
+每节课开头放一段一分钟左右的动画，把这节课的要点先讲一遍。它是网页动画，不是视频文件：画面实时绘制，跟着声音走；声音只在点播放时才下载（一分钟约 500 KB）。示例有四段，画面各是一种做法：
 
 | 示例 | 主角 | 怎么接下去 |
 | --- | --- | --- |
@@ -393,9 +401,19 @@ set -a; source ~/.config/letpot-film/minimax.env; set +a
 npx jim-learn-films build src/films/queueing/utilization   # 管线在 jim-learn/kit 里
 ```
 
+**先用静音草稿做画面，配音留到最后。** 配音按字数收费，旁白和画面又总要来回改，所以先估一条时间轴：
+
+```bash
+npm run films:draft src/films/queueing/utilization   # 不联网，不花钱
+```
+
+它按字数和标点估出每句、每个 beat 的时间，写一份带 `"draft": true` 的 `timing.json` 和等长的静音 `audio.mp3`；有真配音的目录它拒绝覆盖。草稿照样能播，播放器下面会写「这段还没有配音，看字幕就行」。以后用上面的 `build` 配音会直接覆盖草稿；真配音的停顿和估的不一样，配完要重看一遍帧。
+
 - 旁白用口语写。数字写成要念的汉字（「百分之八十」「一百毫秒」），屏幕上要显示成 80%、100 ms 的句子另写 `caption`。
 - `beats` 用句子里的词给画面定时：`"wait": "等待"` 就是念到「等待」的那一刻（同一个词出现两次，按顺序往后找）。画面里写 `b.wait`，音效也挂在 `"at": "wait"` 上，改了旁白两边一起跟着动。
 - 画面只能是 `t` 的函数，不用 state、不用定时器，这样拖进度条、暂停、重播都对。工具在 `jim-learn/kit/films`（片子里照旧 `import … from "../../kit"`）：`enter` / `span` / `glide` 管时间，`spring` 给落点一点回弹，`pulse` 闪一下，`camera` + `World` 是镜头（推近、拉远、平移，`still` 时直接切），`T` 放文字，`Svg` + `Draw` 画线，`V` / `M` / `Frac` 拼公式（和课文的 KaTeX 用同一套字体）。坐标是舞台宽度的百分比（100 × 56.25）。
+- 服务器、数据库、用户、队列、请求流、坐标轴、落下来的大数字、结尾那张卡片，用 `src/films/parts.tsx` 里现成的，形状和 `<FlowMap>` 一致。
+- 同一页会同时画很多帧，SVG 里不要用 `id`（`clipPath`、`mask`、渐变会互相串）；要遮挡就用底色盖。
 - 颜色和课文一致：请求蓝、延迟橙、错误红。一屏一个重点，但下一个重点要从这一屏里长出来，见下面的「画面的标准」。
 - 能用课文实验的模型就用同一个（`simulateQueue`、`@/widgets/…` 里的函数），旁白指着的那一刻（「这台闲着，那台排了三个」）从仿真里搜出来，不手摆。
 - `src/tests/films.test.tsx` 会检查 `timing.json` 是否已按最新的 `film.json` 生成、每一帧有没有 `NaN`、画面有没有用到没定义的 beat。

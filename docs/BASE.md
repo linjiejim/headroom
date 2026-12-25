@@ -32,7 +32,7 @@ Headroom 的底座最早从 Ohmwork 的 `aea0a01` 原样复制（本仓库 `ffa9
 
 | 文件 | 内容 |
 | --- | --- |
-| `src/site/site.config.ts` | 名字、线上地址（预计 `https://headroom.linjiejim.com`）、标题和描述、存储键前缀 `headroom`、账号 app id `headroom`、仓库、作者、标志、开发端口 5283（Ohmwork 是 5273）、英文是否发布 |
+| `src/site/site.config.ts` | 名字、线上地址（`https://headroom.linjiejim.com`）、标题和描述、存储键前缀 `headroom`、账号 app id `headroom`、仓库、作者、标志、开发端口 5283（Ohmwork 是 5273）、英文是否发布 |
 | `src/site/text.ts` | 和 kit 文案不同的地方：搜索框、术语表的例子、页面描述 |
 | `src/site/seo.ts` | kit 的 `createSeo` 加上速查、术语表两页，和它们分享卡上的图 |
 | `src/course.ts` | `defineCourse`：上面这些、术语表、正文和动画的 glob、账号中心地址、颜色、`Guess` / `Predict` |
@@ -45,9 +45,12 @@ Headroom 的底座最早从 Ohmwork 的 `aea0a01` 原样复制（本仓库 `ffa9
 
 | 位置 | 内容 |
 | --- | --- |
-| `src/curriculum/curriculum.ts` | 四个阶段、12 章、51 节的目录 |
+| `src/curriculum/curriculum.ts` | 四个阶段、12 章、53 节的目录 |
 | `src/content/`、`src/widgets/` | 课程正文和各章的交互组件 |
-| `src/films/<章>/<课>/` | 各课的配音动画 |
+| `src/films/<章>/<课>/` | 各课的课前动画 |
+| `src/films/parts.tsx`、`FilmPlayer.tsx` | 片子里反复画的零件（服务器、数据库、队列、请求流）；播放器外面包一层，还没配音的片子写明「看字幕就行」 |
+| `scripts/films/draft.ts`（`npm run films:draft`） | 静音草稿：按字数估出时间轴，画面先做，以后再配音 |
+| `scripts/minutes.ts`（`npm run minutes`） | 课时：按片长、字数和实验算出来，写回目录 |
 | `src/lab/flow.tsx` | 流量图：客户端、负载均衡、服务器、缓存、队列、数据库节点，管道和请求点（相当于 Ohmwork 的电路图） |
 | `src/lab/random.ts` | 种子随机数和分布（指数、对数正态、混合、Zipf），统计小工具 |
 | `src/lab/sim.ts` | 离散事件仿真：泊松到达、c 台服务器、共享队列或各自排队、队列上限、任一时刻的快照 |
