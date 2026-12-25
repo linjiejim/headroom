@@ -110,7 +110,7 @@ function Stage({ t, b, still }: StageProps) {
               可能丢
             </T>
             <T x={92} y={35} size={3.4} weight={600} color={LAT} o={enter(t, b.mayrepeat - 0.1)} scale={land(t, b.mayrepeat, still)}>
-              可能重
+              可能重复
             </T>
             <Svg>
               <g opacity={known}>

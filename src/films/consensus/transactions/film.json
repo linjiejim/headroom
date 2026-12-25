@@ -49,7 +49,7 @@
       "beats": {
         "nosale": "一单也卖不出去"
       },
-      "gapAfter": 1.0
+      "gapAfter": 1.5
     },
     {
       "id": "saga",

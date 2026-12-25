@@ -129,7 +129,7 @@ function Stage({ t, b, still }: StageProps) {
         </T>
       </Scene>
       <Outro t={t} at={b.outro} drag={b.drag} still={still}>
-        换着看三种承诺，数数红点
+        换着看三种承诺，比一比红点
       </Outro>
     </>
   )

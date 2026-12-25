@@ -129,7 +129,7 @@ function Stage({ t, b, still }: StageProps) {
         </World>
       </Scene>
       <Outro t={t} at={b.outro} drag={b.drag} still={still}>
-        同一阵突发，换四种数法
+        同一阵突发，换四种算法
       </Outro>
     </>
   )

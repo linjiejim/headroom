@@ -151,7 +151,7 @@ function Stage({ t, b, still }: StageProps) {
   )
 }
 
-export const film: FilmDef = { title: "审一份 AI 给的架构", audio, timing, poster: 43, Stage }
+export const film: FilmDef = { title: "审一份 AI 给的架构", audio, timing, poster: 45, Stage }
 
 export default function ReviewAiDesignFilm() {
   return <FilmPlayer film={film} />

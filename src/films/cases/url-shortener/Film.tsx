@@ -190,7 +190,7 @@ function Stage({ t, b, still }: StageProps) {
   )
 }
 
-export const film: FilmDef = { title: "短链接", audio, timing, poster: 28, Stage }
+export const film: FilmDef = { title: "短链接", audio, timing, poster: 29, Stage }
 
 export default function UrlShortenerFilm() {
   return <FilmPlayer film={film} />
