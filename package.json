@@ -11,7 +11,8 @@
     "dev:account": "jim-learn-account vite",
     "audit": "jim-learn-audit",
     "og": "jim-learn-og cards",
-    "films": "jim-learn-films"
+    "films": "jim-learn-films",
+    "films:draft": "node scripts/films/draft.ts"
   },
   "private": true,
   "type": "module",
