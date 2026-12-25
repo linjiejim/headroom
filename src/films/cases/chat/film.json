@@ -1,0 +1,139 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "聊天要同时做到三件事：马上收到，顺序一样，一条不丢。",
+      "caption": "聊天要同时做到 3 件事：马上收到，顺序一样，一条不丢。",
+      "beats": {
+        "fast": "马上收到",
+        "same": "顺序一样",
+        "none": "一条不丢"
+      }
+    },
+    {
+      "id": "poll",
+      "text": "先说马上。手机每五秒问一次有没有新的，十次有九次白问，平均还要晚两秒半。",
+      "caption": "先说马上。手机每 5 秒问一次有没有新的，10 次有 9 次白问，平均还要晚 2.5 秒。",
+      "beats": {
+        "ask": "问一次",
+        "empty": "白问",
+        "late": "晚两秒半"
+      }
+    },
+    {
+      "id": "open",
+      "text": "所以连接要一直开着，有消息就直接推下去。",
+      "beats": {
+        "keep": "一直开着",
+        "push": "推下去"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "clock",
+      "text": "再说顺序。各台手机的钟，差上一两秒很常见。按钟排，回答就会跑到问题上面。",
+      "beats": {
+        "skew": "差上一两秒",
+        "above": "跑到问题上面"
+      }
+    },
+    {
+      "id": "seq",
+      "text": "改成服务器给每条发一个号，大家都按号排，就都一样了。",
+      "beats": {
+        "num": "发一个号",
+        "agree": "都一样了"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "off",
+      "text": "最难的是第三件：对方不在线。隔几秒再推一次没用，他一走就是几十分钟。",
+      "beats": {
+        "away": "不在线",
+        "fifty": "几十分钟"
+      }
+    },
+    {
+      "id": "store",
+      "text": "那就先存下来，再推。等他回来，说一声看到了几号，后面的一次补齐。",
+      "beats": {
+        "save": "存下来",
+        "last": "看到了几号",
+        "pull": "一次补齐"
+      },
+      "gapAfter": 1.1
+    },
+    {
+      "id": "outro",
+      "text": "下面的实验里，把在线人数往上拖，三道坎，由你拍板。",
+      "beats": {
+        "drag": "在线人数"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "thump",
+      "send": 0.3
+    },
+    {
+      "at": "empty",
+      "kind": "knock",
+      "f": 150
+    },
+    {
+      "at": "keep",
+      "offset": -0.2,
+      "kind": "air",
+      "dur": 0.7,
+      "f0": 2400,
+      "f1": 300,
+      "send": 0.5
+    },
+    {
+      "at": "push",
+      "kind": "glass",
+      "f": 659,
+      "send": 0.5
+    },
+    {
+      "at": "above",
+      "kind": "knock",
+      "f": 180
+    },
+    {
+      "at": "agree",
+      "kind": "glass",
+      "f": 784,
+      "send": 0.5
+    },
+    {
+      "at": "away",
+      "kind": "knock",
+      "f": 150
+    },
+    {
+      "at": "pull",
+      "kind": "glass",
+      "f": 880,
+      "send": 0.5
+    },
+    {
+      "at": "outro",
+      "offset": -0.4,
+      "kind": "glass",
+      "f": 880,
+      "dur": 1.1,
+      "bright": 0.5,
+      "send": 0.6
+    }
+  ]
+}
