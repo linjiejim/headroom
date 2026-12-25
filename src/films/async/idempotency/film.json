@@ -1,0 +1,131 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "你点了支付，转圈，没反应。手机自动又发了一次。",
+      "beats": {
+        "pay": "支付",
+        "nothing": "没反应",
+        "resend": "又发了一次"
+      }
+    },
+    {
+      "id": "done",
+      "text": "其实第一次已经扣了钱，只是回信慢了。第二次一到，又扣一次。",
+      "beats": {
+        "charged": "扣了钱",
+        "slow": "回信慢了",
+        "twice": "又扣一次"
+      },
+      "gapAfter": 1.1
+    },
+    {
+      "id": "blind",
+      "text": "手机分不清：是没送到，还是回信丢了。它只能重发。",
+      "beats": {
+        "notarrive": "没送到",
+        "lostreply": "回信丢了"
+      }
+    },
+    {
+      "id": "key",
+      "text": "那就让服务端认得出来。每笔付款，带一个编号；重发，带的还是同一个。",
+      "beats": {
+        "idkey": "编号",
+        "same": "同一个"
+      }
+    },
+    {
+      "id": "book",
+      "text": "第一次见到，扣钱，再把编号和结果记下来。第二次见到，直接把结果还回去。",
+      "beats": {
+        "note": "记下来",
+        "reply": "直接把结果还回去"
+      },
+      "gapAfter": 0.9
+    },
+    {
+      "id": "howlong",
+      "text": "记多久呢？自动重试，几十秒就结束了。可要是手机没电，几小时后开机再发呢？",
+      "beats": {
+        "secs": "几十秒",
+        "hours": "几小时后"
+      }
+    },
+    {
+      "id": "expired",
+      "text": "记录早就过期了。它又成了一笔新的，再扣一次。",
+      "beats": {
+        "gone": "过期了",
+        "again": "再扣一次"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "keep",
+      "text": "所以要记得比最晚的重发还要久。最稳的，是让编号跟着订单一直留着。",
+      "beats": {
+        "longer": "还要久",
+        "live": "跟着订单一直留着"
+      },
+      "gapAfter": 1.1
+    },
+    {
+      "id": "outro",
+      "text": "下面的实验里，把去重窗口拖长，看重复扣款什么时候没有了。",
+      "beats": {
+        "drag": "去重窗口"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "thump",
+      "send": 0.3
+    },
+    {
+      "at": "twice",
+      "kind": "knock",
+      "f": 150
+    },
+    {
+      "at": "idkey",
+      "kind": "glass",
+      "f": 659,
+      "send": 0.5
+    },
+    {
+      "at": "reply",
+      "kind": "glass",
+      "f": 784,
+      "send": 0.5
+    },
+    {
+      "at": "again",
+      "kind": "knock",
+      "f": 180
+    },
+    {
+      "at": "live",
+      "kind": "glass",
+      "f": 880,
+      "send": 0.5
+    },
+    {
+      "at": "outro",
+      "offset": -0.4,
+      "kind": "glass",
+      "f": 880,
+      "dur": 1.1,
+      "bright": 0.5,
+      "send": 0.6
+    }
+  ]
+}
