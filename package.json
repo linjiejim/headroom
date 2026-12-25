@@ -23,7 +23,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
-    "jim-learn": "https://github.com/linjiejim/jim-learn/releases/download/v0.4.0/jim-learn-0.4.0.tgz",
+    "jim-learn": "https://github.com/linjiejim/jim-learn/releases/download/v0.6.1/jim-learn-0.6.1.tgz",
     "katex": "^0.16.47",
     "lucide-react": "^1.78.0",
     "radix-ui": "^1.8.1",
