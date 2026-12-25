@@ -1,0 +1,131 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "你发了条评论，刷新，没了。再刷，又回来了。",
+      "beats": {
+        "gone": "没了",
+        "back": "回来了"
+      }
+    },
+    {
+      "id": "copies",
+      "text": "因为数据有好几份，每一份落后得不一样，你每次问到的，也不是同一份。",
+      "beats": {
+        "behind": "落后得不一样"
+      }
+    },
+    {
+      "id": "promise",
+      "text": "所谓一致性，就是数据库答应你：读，能读到什么。",
+      "beats": {
+        "vow": "答应你"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "ryw",
+      "text": "最常用的一条：自己刚写的，自己马上看得到。做法是带上版本号，那份没追上，就等一等。",
+      "beats": {
+        "own": "自己刚写的",
+        "catch": "没追上，就等一等"
+      }
+    },
+    {
+      "id": "mono",
+      "text": "还有一条：看过新的，就不会再退回旧的。做法更省事，老是问同一份。",
+      "beats": {
+        "noback": "不会再退回旧的",
+        "pin": "老是问同一份"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "linear",
+      "text": "最强的一条：好像只有一份数据，谁写完，所有人立刻都看得到。",
+      "beats": {
+        "single": "只有一份数据",
+        "everyone": "所有人"
+      }
+    },
+    {
+      "id": "price",
+      "text": "它也最贵：每次读，都要跑到主库确认。跨个地域，就是六十毫秒。",
+      "caption": "它也最贵：每次读，都要跑到主库确认。跨个地域，就是 60 毫秒。",
+      "beats": {
+        "far": "跑到主库",
+        "sixty": "六十毫秒"
+      },
+      "gapAfter": 1.0
+    },
+    {
+      "id": "choose",
+      "text": "大多数的刚写就不见，用第一条就够了，不用上最贵的。",
+      "beats": {
+        "enough": "第一条"
+      },
+      "gapAfter": 1.1
+    },
+    {
+      "id": "outro",
+      "text": "下面的实验里，换着看三种承诺，数数红点有几个。",
+      "caption": "下面的实验里，换着看 3 种承诺，数数红点有几个。",
+      "beats": {
+        "drag": "三种承诺"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "thump",
+      "send": 0.3
+    },
+    {
+      "at": "gone",
+      "kind": "knock",
+      "f": 180
+    },
+    {
+      "at": "vow",
+      "offset": -0.2,
+      "kind": "air",
+      "dur": 0.7,
+      "f0": 2400,
+      "f1": 300,
+      "send": 0.5
+    },
+    {
+      "at": "noback",
+      "kind": "glass",
+      "f": 659,
+      "send": 0.5
+    },
+    {
+      "at": "sixty",
+      "kind": "knock",
+      "f": 150
+    },
+    {
+      "at": "enough",
+      "kind": "glass",
+      "f": 784,
+      "send": 0.5
+    },
+    {
+      "at": "outro",
+      "offset": -0.4,
+      "kind": "glass",
+      "f": 880,
+      "dur": 1.1,
+      "bright": 0.5,
+      "send": 0.6
+    }
+  ]
+}
