@@ -1,0 +1,142 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "网站火了，一台机器扛不住，那就再加三台。",
+      "caption": "网站火了，一台机器扛不住，那就再加 3 台。",
+      "beats": {
+        "busy": "扛不住",
+        "add": "再加三台"
+      }
+    },
+    {
+      "id": "round",
+      "text": "请求轮着发。你刚在第一台上登了录，下一次点击，就到了另一台。",
+      "caption": "请求轮着发。你刚在第 1 台上登了录，下一次点击，就到了另一台。",
+      "beats": {
+        "login": "登了录",
+        "where": "到了另一台"
+      }
+    },
+    {
+      "id": "who",
+      "text": "它不认识你：你的登录信息，还在第一台的内存里。",
+      "caption": "它不认识你：你的登录信息，还在第 1 台的内存里。",
+      "beats": {
+        "unknown": "不认识你",
+        "first": "第一台"
+      }
+    },
+    {
+      "id": "miss",
+      "text": "四台机器，点四次，三次会被赶出来。",
+      "caption": "4 台机器，点 4 次，3 次会被赶出来。",
+      "beats": {
+        "three": "三次"
+      },
+      "gapAfter": 0.9
+    },
+    {
+      "id": "stick",
+      "text": "那就总把你送回同一台。能用。可那台一坏，上面的人全得重新登录。",
+      "beats": {
+        "back": "送回同一台",
+        "alldown": "全得重新登录"
+      }
+    },
+    {
+      "id": "grow",
+      "text": "加机器更糟：按人头取模，加一台，八成的人换了地方，一起掉线。",
+      "caption": "加机器更糟：按人头取模，加 1 台，80% 的人换了地方，一起掉线。",
+      "beats": {
+        "eighty": "八成的人",
+        "out": "一起掉线"
+      },
+      "gapAfter": 1.1
+    },
+    {
+      "id": "move",
+      "text": "真正的办法，是把登录信息搬出来，放到大家都能查的地方。",
+      "beats": {
+        "lift": "搬出来",
+        "store": "大家都能查"
+      }
+    },
+    {
+      "id": "free",
+      "text": "这下哪台都一样，随便加，随便坏。",
+      "beats": {
+        "any": "随便加"
+      },
+      "gapAfter": 0.7
+    },
+    {
+      "id": "still",
+      "text": "它没有消失，只是换了个地方：那个库要是挂了，所有人一起掉线。",
+      "beats": {
+        "place": "换了个地方",
+        "allout": "所有人"
+      },
+      "gapAfter": 1.1
+    },
+    {
+      "id": "outro",
+      "text": "下面的实验里，先看坏掉一台，再换成加一台。",
+      "beats": {
+        "drag": "坏掉一台"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "thump",
+      "send": 0.3
+    },
+    {
+      "at": "unknown",
+      "kind": "knock",
+      "f": 180
+    },
+    {
+      "at": "alldown",
+      "kind": "knock",
+      "f": 150
+    },
+    {
+      "at": "out",
+      "kind": "knock",
+      "f": 160
+    },
+    {
+      "at": "lift",
+      "offset": -0.2,
+      "kind": "air",
+      "dur": 0.7,
+      "f0": 2400,
+      "f1": 300,
+      "send": 0.5
+    },
+    {
+      "at": "any",
+      "kind": "glass",
+      "f": 784,
+      "send": 0.5
+    },
+    {
+      "at": "outro",
+      "offset": -0.4,
+      "kind": "glass",
+      "f": 880,
+      "dur": 1.1,
+      "bright": 0.5,
+      "send": 0.6
+    }
+  ]
+}

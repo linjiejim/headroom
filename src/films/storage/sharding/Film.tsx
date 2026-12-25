@@ -113,7 +113,7 @@ function Stage({ t, b, still }: StageProps) {
         <T x={70} y={8} size={3.2} weight={600} anchor="start" color={LAT} o={scanning ? enter(t, b.all - 0.1) : 0} scale={land(t, b.all, still)}>
           问遍 <M>10</M> 台
         </T>
-        <T x={bx(HOT)} y={BASE - HASH[HOT] * K - 2.6} size={3} weight={600} color={ERR} o={during(t, b.busy - 0.1, b.pick)} scale={land(t, b.busy, still)}>
+        <T x={bx(HOT)} y={BASE - HASH[HOT] * K - 3.4} size={3} weight={600} color={ERR} o={during(t, b.busy - 0.1, b.pick)} scale={land(t, b.busy, still)}>
           一条太火
         </T>
         <T x={50} y={12} size={3.8} weight={600} o={during(t, b.query - 0.1, b.late)}>
