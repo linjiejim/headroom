@@ -1,0 +1,140 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "你刚改了头像，刷新一下，还是旧的。再刷一次，又好了。",
+      "beats": {
+        "ref": "刷新一下",
+        "oldp": "还是旧的",
+        "newp": "好了"
+      }
+    },
+    {
+      "id": "split",
+      "text": "写，只写进一台主库。读太多，就分给几台从库。",
+      "beats": {
+        "primary": "主库",
+        "replicas": "从库"
+      }
+    },
+    {
+      "id": "lag",
+      "text": "改动从主库传过去，要花时间。这一会儿，叫复制延迟。",
+      "beats": {
+        "takes": "要花时间",
+        "name": "复制延迟"
+      }
+    },
+    {
+      "id": "range",
+      "text": "平时只有几毫秒，忙起来，能拖到好几秒。",
+      "beats": {
+        "usual": "几毫秒",
+        "slow": "好几秒"
+      },
+      "gapAfter": 0.6
+    },
+    {
+      "id": "quarter",
+      "text": "就算平均只落后半秒，你过一秒再刷，四次里还有一次是旧的。",
+      "caption": "就算平均只落后 0.5 秒，你过 1 秒再刷，4 次里还有 1 次是旧的。",
+      "beats": {
+        "one": "一次"
+      },
+      "gapAfter": 1.1
+    },
+    {
+      "id": "self",
+      "text": "别人晚点看到，没关系。自己刚改的，得马上看得到。",
+      "beats": {
+        "own": "自己刚改的"
+      }
+    },
+    {
+      "id": "primaryread",
+      "text": "一个办法：刚改完那一阵，你的读都去主库。代价是主库又忙了一点。",
+      "beats": {
+        "toprim": "都去主库",
+        "busier": "又忙了一点"
+      }
+    },
+    {
+      "id": "waitfor",
+      "text": "另一个办法：带上你改到了哪，从库追上了才回答。代价是得等一等。",
+      "beats": {
+        "mark": "你改到了哪",
+        "caught": "追上了",
+        "slower": "得等一等"
+      },
+      "gapAfter": 0.9
+    },
+    {
+      "id": "tail",
+      "text": "延迟总拖着一条长尾巴，别指望它变成零。",
+      "beats": {
+        "long": "长尾巴"
+      },
+      "gapAfter": 1.1
+    },
+    {
+      "id": "outro",
+      "text": "下面的实验里，先拖复制延迟，再换换读的去处。",
+      "beats": {
+        "drag": "复制延迟"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "thump",
+      "send": 0.3
+    },
+    {
+      "at": "oldp",
+      "kind": "knock",
+      "f": 180
+    },
+    {
+      "at": "replicas",
+      "offset": -0.2,
+      "kind": "air",
+      "dur": 0.7,
+      "f0": 2400,
+      "f1": 300,
+      "send": 0.5
+    },
+    {
+      "at": "one",
+      "kind": "knock",
+      "f": 150
+    },
+    {
+      "at": "toprim",
+      "kind": "glass",
+      "f": 659,
+      "send": 0.5
+    },
+    {
+      "at": "caught",
+      "kind": "glass",
+      "f": 784,
+      "send": 0.5
+    },
+    {
+      "at": "outro",
+      "offset": -0.4,
+      "kind": "glass",
+      "f": 880,
+      "dur": 1.1,
+      "bright": 0.5,
+      "send": 0.6
+    }
+  ]
+}

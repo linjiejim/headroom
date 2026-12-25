@@ -1,0 +1,142 @@
+{
+  "voice": "Chinese (Mandarin)_Sincere_Adult",
+  "speed": 1.0,
+  "lead": 0.9,
+  "gap": 0.5,
+  "tail": 1.6,
+  "lines": [
+    {
+      "id": "intro",
+      "text": "数据多到一台装不下，只好切开，分给十台。",
+      "caption": "数据多到一台装不下，只好切开，分给 10 台。",
+      "beats": {
+        "full": "装不下",
+        "cut": "切开",
+        "ten": "十台"
+      }
+    },
+    {
+      "id": "range",
+      "text": "怎么切？最顺手的，是按编号，一段给一台。",
+      "beats": {
+        "order": "按编号"
+      }
+    },
+    {
+      "id": "hot",
+      "text": "可编号是跟着时间长的，最新的那些，偏偏最热。",
+      "beats": {
+        "newest": "最新",
+        "hottest": "最热"
+      }
+    },
+    {
+      "id": "last",
+      "text": "于是九台闲着，最后那台，一个扛了八成。再加机器，也没用。",
+      "caption": "于是 9 台闲着，最后那台，一个扛了 80%。再加机器，也没用。",
+      "beats": {
+        "eighty": "八成",
+        "useless": "也没用"
+      },
+      "gapAfter": 1.2
+    },
+    {
+      "id": "hash",
+      "text": "换个切法。把编号打散了再分，每台就差不多忙了。",
+      "beats": {
+        "mix": "打散",
+        "even": "差不多忙"
+      }
+    },
+    {
+      "id": "scan",
+      "text": "可要连着查一百条，原来问一台就行，现在十台都得问。",
+      "caption": "可要连着查 100 条，原来问 1 台就行，现在 10 台都得问。",
+      "beats": {
+        "hundred": "连着查一百条",
+        "all": "十台都得问"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "star",
+      "text": "有一种病，打散也治不了：某一条特别火，它落在哪台，哪台就忙。",
+      "beats": {
+        "one": "某一条",
+        "busy": "哪台就忙"
+      },
+      "gapAfter": 0.8
+    },
+    {
+      "id": "pick",
+      "text": "所以先想清楚，平时最常怎么查。老是按人查，就按人来切。",
+      "beats": {
+        "query": "平时最常怎么查",
+        "user": "按人来切"
+      }
+    },
+    {
+      "id": "late",
+      "text": "以后再想换，就得把数据全搬一遍。",
+      "beats": {
+        "moveall": "全搬一遍"
+      },
+      "gapAfter": 1.1
+    },
+    {
+      "id": "outro",
+      "text": "下面的实验里，先看最后那一片，再切到按哈希。",
+      "beats": {
+        "drag": "最后那一片"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "at": "intro",
+      "offset": -0.5,
+      "kind": "thump",
+      "send": 0.3
+    },
+    {
+      "at": "cut",
+      "kind": "knock",
+      "f": 200
+    },
+    {
+      "at": "eighty",
+      "kind": "knock",
+      "f": 150
+    },
+    {
+      "at": "mix",
+      "offset": -0.2,
+      "kind": "air",
+      "dur": 0.7,
+      "f0": 2400,
+      "f1": 300,
+      "send": 0.5
+    },
+    {
+      "at": "even",
+      "kind": "glass",
+      "f": 784,
+      "send": 0.5
+    },
+    {
+      "at": "user",
+      "kind": "glass",
+      "f": 659,
+      "send": 0.5
+    },
+    {
+      "at": "outro",
+      "offset": -0.4,
+      "kind": "glass",
+      "f": 880,
+      "dur": 1.1,
+      "bright": 0.5,
+      "send": 0.6
+    }
+  ]
+}
