@@ -115,6 +115,7 @@ export const STAGES: Stage[] = [
         terms: ["分片", "索引", "只读副本", "复制延迟", "一致性哈希"],
         lessons: [
           { slug: "indexes", title: "索引", summary: "从扫全表到查三层树：索引让读快了多少，又让写慢了多少。", level: "入门", minutes: 10, keywords: ["index", "索引", "B-tree", "B 树", "全表扫描", "LSM", "写放大", "覆盖索引"] },
+          { slug: "isolation", title: "隔离级别", summary: "两个事务同时跑会读到什么：丢失更新、写偏斜，每个级别挡住哪些，又要付什么。", level: "进阶", minutes: 10, keywords: ["isolation level", "隔离级别", "事务", "transaction", "丢失更新", "lost update", "写偏斜", "write skew", "快照隔离", "snapshot isolation", "可串行化", "serializable", "读已提交", "可重复读", "MVCC", "FOR UPDATE"] },
           { slug: "read-replicas", title: "读写分离与复制延迟", summary: "从库分担读流量，代价是可能读到刚才的旧值：「读己之写」怎么保证。", level: "基础", minutes: 11, keywords: ["read replica", "读写分离", "从库", "复制延迟", "replication lag", "read-your-writes", "读己之写"] },
           { slug: "sharding", title: "分片", summary: "按什么切：范围分片、哈希分片，以及热点分片和跨分片查询的代价。", level: "进阶", minutes: 12, keywords: ["sharding", "分片", "partitioning", "分区", "hot shard", "热点", "shard key", "分片键", "跨分片查询"] },
           { slug: "consistent-hashing", title: "一致性哈希", summary: "加一台机器，取模要搬走几乎所有键，哈希环只搬一小份；虚拟节点让负载更匀。", level: "进阶", minutes: 11, keywords: ["consistent hashing", "一致性哈希", "哈希环", "virtual node", "虚拟节点", "rebalancing", "数据迁移", "取模"] },

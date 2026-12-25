@@ -3,6 +3,7 @@
  */
 import { describe, expect, it } from "vitest"
 import { buildTree, fillTheory, heightTheory } from "@/widgets/storage/btree"
+import { hotTheory, runScene, simulateHotRow, type Level, type SceneId } from "@/widgets/storage/isolation"
 import { hashing, hashingTheory } from "@/widgets/storage/hashing"
 import { replicaTheory, simulateReplicas } from "@/widgets/storage/replicas"
 import { shardTheory, simulateShards } from "@/widgets/storage/sharding"
@@ -63,5 +64,40 @@ describe("consistent hashing", () => {
     expect(ring.spread.cv).toBeLessThan(0.15)
     const one = hashing({ placement: "ring", change: "add", nodes: 10, vnodes: 1 })
     expect(one.spread.cv).toBeGreaterThan(3 * ring.spread.cv)
+  })
+})
+
+describe("isolation", () => {
+  const delays = Array.from({ length: 21 }, (_, i) => i * 5)
+  const wrong = (id: SceneId, level: Level) => delays.filter((d) => !runScene(id, level, d).right)
+
+  it("each level lets through exactly what the lesson's table says, and nothing goes wrong once the two don't overlap", () => {
+    for (const id of ["report", "lost", "skew"] as const) {
+      expect(wrong(id, "rc").length, id).toBeGreaterThan(5)
+      expect(wrong(id, "ser"), id).toEqual([])
+      for (const level of ["rc", "si", "ser"] as const) expect(wrong(id, level).filter((d) => d > 60)).toEqual([])
+    }
+    expect(wrong("report", "si")).toEqual([])
+    expect(wrong("lost", "si")).toEqual([])
+    expect(wrong("skew", "si").length).toBeGreaterThan(5)
+  })
+
+  it("a transaction that only reads is never refused; a refused one ends right after one more run", () => {
+    for (const level of ["si", "ser"] as const) for (const d of delays) expect(runScene("report", level, d).attempts.filter((a) => a.txn === 0)).toHaveLength(1)
+    expect(runScene("lost", "si", 20)).toMatchObject({ right: true, retries: 1, rows: { a: 180 } })
+    expect(runScene("skew", "ser", 20)).toMatchObject({ right: true, retries: 1 })
+    expect(runScene("lost", "rc", 20).rows.a).toBe(130)
+    // the second write waits for the first one's lock, then goes over it all the same
+    expect(runScene("lost", "rc", 5).attempts[1].wait).toBeTruthy()
+  })
+
+  it("on one hot row, updates are lost at 1 − e^(−λg), retried 1/(1 − λg) times, or wait as an M/D/1", () => {
+    for (const [lambda, g] of [[20, 0.02], [36, 0.02], [36, 0.025], [10, 0.01]]) {
+      expect(Math.abs(simulateHotRow("rc", lambda, g).lost - hotTheory("rc", lambda, g).lost)).toBeLessThan(0.015)
+      const runs = hotTheory("si", lambda, g).runs
+      expect(Math.abs(simulateHotRow("si", lambda, g).runs - runs) / runs, `${lambda} × ${g}`).toBeLessThan(0.08)
+      const wait = hotTheory("lock", lambda, g).wait
+      expect(Math.abs(simulateHotRow("lock", lambda, g).wait - wait) / wait).toBeLessThan(0.12)
+    }
   })
 })

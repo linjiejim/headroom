@@ -1,4 +1,4 @@
-import { Arrow, Bar, INK, Line, STROKE, Word, range, type ChapterArt } from "jim-learn/kit/art"
+import { Arrow, Bar, Box, INK, Line, STROKE, Word, range, type ChapterArt } from "jim-learn/kit/art"
 import { trace } from "@/lab/colors"
 import { hash32 } from "@/lab/random"
 import { hashRing } from "@/lab/ring"
@@ -55,6 +55,35 @@ export default {
           ×700
         </Word>
       ))}
+    </>
+  ),
+
+  // two transactions side by side: both read 100, one writes 150, the other 130 over it, and the 50 is gone
+  isolation: (
+    <>
+      {[
+        { y: 44, x: 24, wrote: "150" },
+        { y: 100, x: 62, wrote: "130" },
+      ].map(({ y, x, wrote }, i) => (
+        <g key={i}>
+          <Bar x={x} y={y - 5} w={196} h={10} r={5} tone="soft" />
+          <Box x={x} y={y - 17} w={52} h={34} size={16}>
+            100
+          </Box>
+          <Box x={x + 144} y={y - 17} w={52} h={34} size={16} color={i ? trace.error : trace.request}>
+            {wrote}
+          </Box>
+        </g>
+      ))}
+      <Line d="M24 146H298" tone="mid" />
+      <Line d="M194 65V146" color={trace.request} dash />
+      <Line d="M232 121V146" color={trace.error} dash />
+      <Word x={24} y={160} size={13} start middle tone="mid">
+        100
+      </Word>
+      <Word x={298} y={160} size={16} end middle color={trace.error}>
+        130
+      </Word>
     </>
   ),
 
